@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 660 601" role="img" aria-labelledby="title description">
+  <title id="title">普通数组、固定缓冲区与 InlineArray 的内存布局</title>
+  <desc id="description">普通 uint[] 字段存放引用，指向包含对象头、长度和元素的独立堆数组。fixed 与 InlineArray 每个都在外层结构体内保存 70 个连续的 uint，共 280 字节。InlineArray 声明的唯一字段 _element0 对应第 0 个元素。</desc>
+  <defs>
+    <style>
+      .panel { fill: #fff; stroke: #cbd5e1; }
+      .label { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif; fill: #19263b; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .detail { font-size: 18px; }
+      .metadata { font-size: 15px; }
+      .code { font-family: Consolas, 'SFMono-Regular', monospace; font-size: 20px; fill: #173058; }
+      .slots { fill: #e6f0ff; stroke: #7291bc; }
+      .rule { fill: none; stroke: #7291bc; }
+      .arrow { fill: none; stroke: #285999; stroke-width: 2; }
+    </style>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#285999"/>
+    </marker>
+    <g id="elements">
+      <rect width="316" height="44" rx="6" class="slots"/>
+      <path d="M 76 0 V 44 M 152 0 V 44 M 232 0 V 44" class="rule"/>
+      <g class="code" text-anchor="middle">
+        <text x="38" y="29">[0]</text>
+        <text x="114" y="29">[1]</text>
+        <text x="192" y="29">…</text>
+        <text x="274" y="29">[69]</text>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="660" height="601" rx="14" fill="#f1f5f9"/>
+
+  <rect x="12" y="12" width="636" height="191" rx="11" class="panel"/>
+  <text x="34" y="47" class="label heading">普通数组 <tspan class="code">uint[]</tspan></text>
+  <text x="34" y="76" class="code">uint[] data = new uint[70];</text>
+  <rect x="34" y="120" width="117" height="44" rx="6" fill="#f4f7fb" stroke="#9caec4"/>
+  <text x="92.5" y="148" text-anchor="middle" class="label detail">data 引用</text>
+  <path d="M 151 142 H 176" class="arrow" marker-end="url(#arrowhead)"/>
+  <rect x="181" y="89" width="438" height="84" rx="8" fill="#fff5ed" stroke="#b98258"/>
+  <text x="194" y="111" class="label detail">堆上的独立数组对象</text>
+  <rect x="192" y="120" width="103" height="44" rx="6" fill="#f9e3d0" stroke="#b98258"/>
+  <text x="243.5" y="148" text-anchor="middle" class="label metadata">对象头与长度</text>
+  <use x="292" y="120" xlink:href="#elements"/>
+  <text x="34" y="190" class="label detail">每次 new 额外分配一个数组对象</text>
+
+  <rect x="12" y="215" width="636" height="151" rx="11" class="panel"/>
+  <text x="34" y="250" class="label heading">固定缓冲区</text>
+  <text x="34" y="279" class="code">fixed uint data[70];</text>
+  <text x="34" y="319" class="label detail">外层结构体的 data 字段</text>
+  <text x="34" y="343" class="label detail">70 × 4 字节 = 280 字节</text>
+  <use x="292" y="302" xlink:href="#elements"/>
+
+  <rect x="12" y="378" width="636" height="211" rx="11" class="panel"/>
+  <text x="34" y="414" class="label heading">InlineArray 缓冲区</text>
+  <text x="34" y="445" class="code">[InlineArray(70)]</text>
+  <text x="34" y="474" class="code">private uint _element0;</text>
+  <text x="303" y="474" class="label detail">唯一声明的实例字段</text>
+  <path d="M 330 480 V 505" class="arrow" marker-end="url(#arrowhead)"/>
+  <text x="34" y="527" class="label detail">外层结构体的 _data 字段</text>
+  <text x="34" y="551" class="label detail">70 × 4 字节 = 280 字节</text>
+  <use x="292" y="509" xlink:href="#elements"/>
+  <rect x="293" y="510" width="74" height="42" rx="5" fill="none" stroke="#285999" stroke-width="2.5"/>
+  <text x="34" y="575" class="label detail">固定缓冲区和 InlineArray 的元素均随外层结构体存放</text>
+</svg>

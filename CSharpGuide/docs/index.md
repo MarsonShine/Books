@@ -14,6 +14,7 @@
 - [GetHashCode 设计指南](Guidelines-And-Rules-For-GetHashCode.md)
 - [向量化编程指南](vectorization-guidelines.md)
 - [编写高效安全的代码](Write_Safe_And_Efficient_Code.md)
+- [用 `InlineArray` 替代 `fixed` 缓冲区](inline-array.md)
 
 ## 扩展主题
 

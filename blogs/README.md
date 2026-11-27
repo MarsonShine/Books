@@ -4,6 +4,7 @@
         - [Andrew Lock 原文中译：用 `[InterpolatedStringHandler]` 实现固定区域性的字符串插值](2026/invariant-culture-string-interpolation-notes-zh.md)
     - [C# `Lazy<T>` 的三种线程安全模式与异常缓存](2026/lazy-thread-safety-modes-notes.md)
         - [Andrew Lock 原文中译：理解 `Lazy<T>` 的线程安全模式](2026/lazy-thread-safety-modes-notes-zh.md)
+    - [C# 固定缓冲区的隐藏陷阱（Kevin Gosse 原文中译）](2026/the-hidden-trap-of-fixed-buffers-in-csharp-zh.md)
 - 2021
     - [actor 模型](2021/actor-model.md)
     - [循环对齐（loop alignment）](2021/loop-alignment.md)
