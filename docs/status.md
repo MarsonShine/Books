@@ -1,16 +1,35 @@
 # 当前状态
 
-更新：2026-11-18
+更新：2026-11-27
 Status: idle
 Task: none
 Next: 等待下一项任务。
 
 ## 结果
 
+- [2026 年博客索引](../blogs/README.md)收录 `Lazy<T>`、字符串插值的独立笔记及对应译文，以及固定缓冲区译文。[C# 指南索引](../CSharpGuide/docs/index.md)收录 `InlineArray` 指南，指南与固定缓冲区译文互相链接。内容、索引和配图已按三个主题提交。
+- [C# 内联数组指南的内存布局图](../CSharpGuide/docs/asserts/fixed-buffer-vs-inline-array.svg) 对照了普通数组、固定缓冲区和 `InlineArray`，标明独立的堆数组对象、内嵌的 280 字节以及 `_element0` 对应的槽位。
+- [C# 用 `InlineArray` 替代 `fixed` 缓冲区](../CSharpGuide/docs/inline-array.md) 已加入 C# 指南索引，并与[固定缓冲区博文](../blogs/2026/the-hidden-trap-of-fixed-buffers-in-csharp-zh.md) 双向链接。新文说明单个声明字段与 70 个实际元素的关系，以及索引、Span 和默认初始化的差异。
+- [C# `Lazy<T>` 的三种线程安全模式与异常缓存](../blogs/2026/lazy-thread-safety-modes-notes.md) 已重写。先用查找表演示默认写法、复用和服务字段，再解释选型、异常缓存和失败后重试。
+- [C# 字符串插值中的 `InvariantCulture` 与自定义处理器](../blogs/2026/invariant-culture-string-interpolation-notes.md) 已调整顺序。现代 .NET、旧框架和单个数值的常用写法放在文首，跨目标处理器放在后面。两篇均标明 Andrew Lock 与原文链接，并已列入 [2026 年博客索引](../blogs/README.md)。
+
+## 验证
+
+- 在 `8304741` 的 Git 归档快照上运行 `python -m mkdocs build --site-dir <临时目录>` 成功。核对了 10 处生成页面链接、两个译文子入口和 13 张本地图片。52 条构建警告均未来自本次内容和索引页面。
+- SVG 已渲染为 660 和 380 像素宽预览并检查排版。`python -m mkdocs build --site-dir <临时目录>` 通过，并确认生成文章的图片路径、SVG 内容和替代文字。构建的 61 条警告均未来自该文章或 SVG。
+- 用 `dotnet run -c Release --no-restore` 在 .NET 10 x64 上验证同一堆对象里的三种字段。1 万次 `new uint[70]` 共分配 3,040,000 字节，两种内联字段各赋默认值 1 万次均增加 0 字节托管分配。
+- 从新文提取的示例在 C# 12 的 `net8.0` 和 `net10.0` 项目中通过 `dotnet run --project <临时项目> -c Release --no-restore`，均输出 `280`、`0`、`42`、`0`。另行验证了两种字段布局的缓冲区均为 280 字节、外层构造函数的默认清零、只读 Span、值复制、动态越界异常和常量越界诊断 `CS9166`。
+- `python -m mkdocs build --site-dir <临时目录>` 通过。检查了指南索引到新文、原博文到新文、新文到原博文的源链接和三处生成 HTML 正文链接。构建的 58 条警告均未涉及这三个页面。
+- 两篇笔记的全部 C# 代码块均从 Markdown 提取后执行。`dotnet run --project <临时项目> -c Release --no-restore` 在 `net10.0` 上验证了顺序读取示例在三种模式下均只构建一次，以及 `LazyInitializer` 第一次失败、第二次成功。在 `net6.0` 上核对了插值输出和 `de-DE` 下已经格式化的文本。跨目标处理器在 `net6.0`、`net10.0` 和 `net48` 上都输出 `samples=  08 mean=1.25`，`net48` 版用 `dotnet build -c Release --no-restore` 构建后直接运行。
+- 索引的全部本地链接均存在，两篇笔记的索引文字与一级标题一致。初版另行验证了无参构造函数失败后的重试、缓存异常的对象同一性和 `PublicationOnly` 并发发布后的两种结果。
+- `git diff --check` 和 `python "$HOME/.agents/harness/harness.py" check` 通过，后者提示托管基线版本较旧。
+
+## 2026-11-18 结果
+
 - 仓库首页、站点首页和 C# 指南已加入 .NET 11 学习示例入口。专题索引补充了 CBOR 与管道的阅读内容（`b02053c`）。
 - 根据 `b88612d` 同步了五项目解决方案、控制台单项目构建命令以及 Web 启动配置和实际监听地址。
 
-## 验证
+## 2026-11-18 验证
 
 - `python -m mkdocs build` 成功。验证了首页、C# 指南及专题 13 页，共 15 个本地路由均返回 HTTP 200。专题正文的 28 个本地链接目标均存在。其他页面有 52 条构建警告。
 - 在 `CSharpGuide/dotnet11-features` 下，`dotnet sln dotnet11-features.slnx list` 列出 5 个项目，`dotnet build dotnet11-features.slnx -c Release` 输出 0 个警告、0 个错误。

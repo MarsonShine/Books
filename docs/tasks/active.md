@@ -6,4 +6,16 @@ Next: 等待下一项任务。
 
 ## 最近完成
 
+2026-11-27 同步 2026 年博客和 C# 指南索引，分主题提交笔记、译文及配图（`T-DOCS-INDEX-PUBLISH`）。完整内容快照的构建与链接检查见[验收记录](../status.md)。
+
+2026-11-27 为 C# 内联数组指南加入三种缓冲区的 SVG 布局图（`T-INLINE-ARRAY-LAYOUT-SVG`）。渲染、分配与站点验证见[验收记录](../status.md)。
+
+2026-11-27 新增 [C# 内联数组指南](../../CSharpGuide/docs/inline-array.md)（`T-CSHARP-INLINE-ARRAY`），并接入 C# 指南索引与固定缓冲区博文。示例运行和站点链接检查见[验收记录](../status.md)。
+
+2026-11-27 重写 `Lazy<T>` 和字符串插值技术笔记的使用说明（`T-BLOG-NOTES-READABILITY`），把可直接使用的代码放到文首。示例运行结果见[验收记录](../status.md)。
+
+2026-11-27 完成 [C# 字符串插值技术笔记](../../blogs/2026/invariant-culture-string-interpolation-notes.md)（`T-INVARIANT-INTERPOLATION-NOTES`），将它与 `Lazy<T>` 笔记加入 [2026 年博客索引](../../blogs/README.md)。示例运行和链接检查见[验收记录](../status.md)。
+
+2026-11-27 完成 [C# `Lazy<T>` 技术笔记](../../blogs/2026/lazy-thread-safety-modes-notes.md)（`T-LAZY-THREAD-SAFETY-NOTES`）。示例输出和并发行为见[验收记录](../status.md)。
+
 2026-11-18 已同步 .NET 11 专题入口、构建命令和 Web 启动说明。站点链接、解决方案构建和运行结果见[验收记录](../status.md)。
