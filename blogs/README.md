@@ -1,5 +1,7 @@
 - 2026
     - [读懂 .NET 11 性能改进：从 JIT 到异步、集合与网络](2026/performance-improvements-in-net-11.md)
+    - [C# 字符串插值中的 `InvariantCulture` 与自定义处理器](2026/invariant-culture-string-interpolation-notes.md)
+        - [Andrew Lock 原文中译：用 `[InterpolatedStringHandler]` 实现固定区域性的字符串插值](2026/invariant-culture-string-interpolation-notes-zh.md)
     - [C# `Lazy<T>` 的三种线程安全模式与异常缓存](2026/lazy-thread-safety-modes-notes.md)
         - [Andrew Lock 原文中译：理解 `Lazy<T>` 的线程安全模式](2026/lazy-thread-safety-modes-notes-zh.md)
 - 2021
