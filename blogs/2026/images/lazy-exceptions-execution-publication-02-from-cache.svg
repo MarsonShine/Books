@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="180" viewBox="-10 -10 690 200" role="img" aria-labelledby="title desc" style="background-color:#ffffff">
+  <title>线程 A、B、C 都从缓存中拿到同一个异常</title><desc>后续访问 Value 的线程都会重新抛出缓存的异常。</desc>
+  <defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#dff2ff"/><stop offset="1" stop-color="#b9e0fb"/></linearGradient><linearGradient id="b" x2="1" y2="1"><stop stop-color="#dcf6e8"/><stop offset="1" stop-color="#bde9d1"/></linearGradient><linearGradient id="c" x2="1" y2="1"><stop stop-color="#ebe1ff"/><stop offset="1" stop-color="#d7c4fb"/></linearGradient><marker id="gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#aebbc6"/></marker></defs>
+  <g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,Arial,sans-serif" font-size="14" text-anchor="middle">
+    <g font-weight="700"><rect x="4" y="8" width="130" height="44" rx="22" fill="url(#a)"/><text x="69" y="36" fill="#0b4e95">线程 A</text><rect x="4" y="68" width="130" height="44" rx="22" fill="url(#b)"/><text x="69" y="96" fill="#135a3b">线程 B</text><rect x="4" y="128" width="130" height="44" rx="22" fill="url(#c)"/><text x="69" y="156" fill="#473291">线程 C</text></g>
+    <g stroke="#aebbc6" stroke-width="1.5" stroke-dasharray="6 6" marker-end="url(#gray)"><path d="M144 30H318"/><path d="M144 90H318"/><path d="M144 150H318"/></g>
+    <g fill="#fffafa" stroke="#ee4f5d" stroke-width="1.5" stroke-dasharray="6 6"><rect x="328" y="4" width="336" height="52" rx="9"/><rect x="328" y="64" width="336" height="52" rx="9"/><rect x="328" y="124" width="336" height="52" rx="9"/></g>
+    <g><circle cx="375" cy="30" r="13" fill="#ff4f5a"/><text x="375" y="36" fill="#fff" font-size="19" font-weight="700">!</text><circle cx="375" cy="90" r="13" fill="#ff4f5a"/><text x="375" y="96" fill="#fff" font-size="19" font-weight="700">!</text><circle cx="375" cy="150" r="13" fill="#ff4f5a"/><text x="375" y="156" fill="#fff" font-size="19" font-weight="700">!</text></g>
+    <g fill="#a51e2c" font-weight="700"><text x="510" y="36">异常（来自缓存）</text><text x="510" y="96">异常（来自缓存）</text><text x="510" y="156">异常（来自缓存）</text></g>
+  </g>
+</svg>

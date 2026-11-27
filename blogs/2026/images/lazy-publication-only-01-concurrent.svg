@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="190" viewBox="-10 -10 670 210" role="img" aria-labelledby="title desc" style="background-color:#ffffff">
+  <title>三个线程同时运行值工厂</title><desc>线程 A、B、C 各自运行一个值工厂，并各自产出一个结果。</desc>
+  <defs>
+    <linearGradient id="a" x2="1" y2="1"><stop stop-color="#dff2ff"/><stop offset="1" stop-color="#b9e0fb"/></linearGradient>
+    <linearGradient id="b" x2="1" y2="1"><stop stop-color="#dcf6e8"/><stop offset="1" stop-color="#bde9d1"/></linearGradient>
+    <linearGradient id="c" x2="1" y2="1"><stop stop-color="#ebe1ff"/><stop offset="1" stop-color="#d7c4fb"/></linearGradient>
+    <marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#1674bd"/></marker>
+  </defs>
+  <g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,Arial,sans-serif" font-size="14" text-anchor="middle">
+    <g fill="#0b4e95" font-weight="700"><rect x="8" y="10" width="122" height="44" rx="22" fill="url(#a)"/><text x="69" y="38">线程 A</text></g>
+    <g fill="#135a3b" font-weight="700"><rect x="8" y="73" width="122" height="44" rx="22" fill="url(#b)"/><text x="69" y="101">线程 B</text></g>
+    <g fill="#473291" font-weight="700"><rect x="8" y="136" width="122" height="44" rx="22" fill="url(#c)"/><text x="69" y="164">线程 C</text></g>
+    <g fill="none" stroke="#1674bd" stroke-width="1.8" marker-end="url(#blue)"><path d="M140 32H193"/><path d="M140 95H193"/><path d="M140 158H193"/><path d="M405 32H458"/><path d="M405 95H458"/><path d="M405 158H458"/></g>
+    <g fill="#f8fcff" stroke="#1674bd" stroke-width="1.6"><rect x="202" y="4" width="195" height="56" rx="9"/><rect x="202" y="67" width="195" height="56" rx="9"/><rect x="202" y="130" width="195" height="56" rx="9"/></g>
+    <g fill="#092e5c" font-weight="700"><text x="299" y="27">值工厂</text><text x="299" y="47" font-size="13" font-weight="400">（并发执行）</text><text x="299" y="90">值工厂</text><text x="299" y="110" font-size="13" font-weight="400">（并发执行）</text><text x="299" y="153">值工厂</text><text x="299" y="173" font-size="13" font-weight="400">（并发执行）</text></g>
+    <g fill="#fbfdff" stroke-width="1.5" stroke-dasharray="6 6"><rect x="468" y="8" width="152" height="48" rx="9" stroke="#358bca"/><rect x="468" y="71" width="152" height="48" rx="9" stroke="#48ad79"/><rect x="468" y="134" width="152" height="48" rx="9" stroke="#926bd0"/></g>
+    <text x="544" y="38" fill="#0b5b9f" font-weight="700">结果 A</text><text x="544" y="101" fill="#176443" font-weight="700">结果 B</text><text x="544" y="164" fill="#6242a2" font-weight="700">结果 C</text>
+  </g>
+</svg>

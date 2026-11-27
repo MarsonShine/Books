@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="105" viewBox="-10 -10 690 125" role="img" aria-labelledby="title desc" style="background-color:#ffffff">
+  <title>仍在抛出的异常照常抛出，被丢弃的结果不再使用</title><desc>值一旦发布，后续调用直接返回该值，不再运行工厂。</desc>
+  <defs><linearGradient id="pub" x2="1" y2="1"><stop stop-color="#2daf7e"/><stop offset="1" stop-color="#11875f"/></linearGradient></defs>
+  <g font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans SC,Arial,sans-serif" font-size="14" text-anchor="middle">
+    <rect x="5" y="5" width="180" height="45" rx="8" fill="#fffafa" stroke="#ee4f5d" stroke-width="1.5" stroke-dasharray="6 6"/><text x="95" y="33" fill="#a51e2c" font-weight="700">异常</text>
+    <rect x="216" y="5" width="180" height="45" rx="8" fill="#fbfdff" stroke="#926bd0" stroke-width="1.5" stroke-dasharray="6 6"/><text x="306" y="33" fill="#6242a2" font-weight="700">结果值（被忽略）</text>
+    <g fill="#ef5350"><circle cx="34" cy="26" r="12" fill="#ff4f5a"/><text x="34" y="32" fill="#fff" font-size="19">!</text> <circle cx="40" cy="72" r="10"/><path d="m36 68 8 8m0-8-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="58" y="78" text-anchor="start">工厂抛出异常</text><circle cx="251" cy="72" r="10"/><path d="m247 68 8 8m0-8-8 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="269" y="78" text-anchor="start">已丢弃</text></g>
+    <rect x="430" y="5" width="230" height="45" rx="8" fill="url(#pub)"/><circle cx="458" cy="28" r="11" fill="#fff"/><path d="m453 28 4 4 7-9" fill="none" stroke="#159465" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><text x="557" y="33" fill="#fff" font-weight="700">已发布的值</text><text x="545" y="78" fill="#14734f" font-weight="700">使用此值</text>
+  </g>
+</svg>
