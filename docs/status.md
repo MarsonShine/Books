@@ -1,12 +1,14 @@
 # 当前状态
 
-更新：2026-11-27
+更新：2026-11-28
 Status: idle
 Task: none
 Next: 等待下一项任务。
 
 ## 结果
 
+- [C# 15 实战文档](../CSharpGuide/dotnet11-features/docs/csharp15/index.md) 新增六页：总览、联合类型、封闭层次、标签跳转、集合表达式参数、升级迁移。素材取自 `knowledge_graph`（`d3605c7`、`0501785`、`deb81df`）与 `MS.Microservice`（`6e8f637`、`cee8881`、`9466209`、`469a76a`）的实际改动，逐条说明语法、编译器行为与取舍。
+- 文档已接入 [C# 指南索引](../CSharpGuide/docs/index.md) 与 mkdocs 导航；[C# 15 语言示例页](../CSharpGuide/dotnet11-features/docs/csharp15.md) 增加与实战文档的互链。
 - [2026 年博客索引](../blogs/README.md)收录 `Lazy<T>`、字符串插值的独立笔记及对应译文，以及固定缓冲区译文。[C# 指南索引](../CSharpGuide/docs/index.md)收录 `InlineArray` 指南，指南与固定缓冲区译文互相链接。内容、索引和配图已按三个主题提交。
 - [C# 内联数组指南的内存布局图](../CSharpGuide/docs/asserts/fixed-buffer-vs-inline-array.svg) 对照了普通数组、固定缓冲区和 `InlineArray`，标明独立的堆数组对象、内嵌的 280 字节以及 `_element0` 对应的槽位。
 - [C# 用 `InlineArray` 替代 `fixed` 缓冲区](../CSharpGuide/docs/inline-array.md) 已加入 C# 指南索引，并与[固定缓冲区博文](../blogs/2026/the-hidden-trap-of-fixed-buffers-in-csharp-zh.md) 双向链接。新文说明单个声明字段与 70 个实际元素的关系，以及索引、Span 和默认初始化的差异。
@@ -15,6 +17,8 @@ Next: 等待下一项任务。
 
 ## 验证
 
+- 用 SDK `11.0.100` 的 `csc` 直接编译验证四个特性的关键代码（`net11.0` + C# 15），复现 `CS8509`、`CS8510`、`CS8121`、`CS9354`、`CS9381`、`CS9394`，并运行得到 union 默认值、封闭层次穷举 `switch`、标签 `continue` 的迭代次数与 `with(...)` 的容量/去重结果。
+- `python -m mkdocs build --site-dir <临时目录>` 通过。新页面没有链接或锚点警告，六个生成页面与迁移页的 `#not-adopted` 锚点已核对。
 - 在 `8304741` 的 Git 归档快照上运行 `python -m mkdocs build --site-dir <临时目录>` 成功。核对了 10 处生成页面链接、两个译文子入口和 13 张本地图片。52 条构建警告均未来自本次内容和索引页面。
 - SVG 已渲染为 660 和 380 像素宽预览并检查排版。`python -m mkdocs build --site-dir <临时目录>` 通过，并确认生成文章的图片路径、SVG 内容和替代文字。构建的 61 条警告均未来自该文章或 SVG。
 - 用 `dotnet run -c Release --no-restore` 在 .NET 10 x64 上验证同一堆对象里的三种字段。1 万次 `new uint[70]` 共分配 3,040,000 字节，两种内联字段各赋默认值 1 万次均增加 0 字节托管分配。
