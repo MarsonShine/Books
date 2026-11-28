@@ -71,6 +71,13 @@ nav:
     - GetHashCode 指南: CSharpGuide/docs/Guidelines-And-Rules-For-GetHashCode.md
     - 向量化指南: CSharpGuide/docs/vectorization-guidelines.md
     - 高效安全代码: CSharpGuide/docs/Write_Safe_And_Efficient_Code.md
+    - C# 15 实战:
+      - 总览: CSharpGuide/dotnet11-features/docs/csharp15/index.md
+      - 联合类型: CSharpGuide/dotnet11-features/docs/csharp15/unions.md
+      - 封闭层次: CSharpGuide/dotnet11-features/docs/csharp15/closed-hierarchies.md
+      - 标签跳转: CSharpGuide/dotnet11-features/docs/csharp15/labeled-jumps.md
+      - 集合表达式参数: CSharpGuide/dotnet11-features/docs/csharp15/collection-expression-arguments.md
+      - 升级迁移: CSharpGuide/dotnet11-features/docs/csharp15/migration.md
   - 深入理解计算机系统 (CSAPP): CSAPP/README.md
   - 深入理解 C#: CSharpInDepth/Readme.md
   - 设计模式: DesignPattern/DesignPatternCore/README.md

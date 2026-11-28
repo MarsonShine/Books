@@ -8,6 +8,7 @@
 - [C# 8.0](8.0/)
 - [C# 10.0](10.0/)
 - [C# 15：联合类型、封闭类型层次与扩展索引器](../dotnet11-features/docs/csharp15.md)
+- [C# 15 实战：两个 .NET 11 仓库的改造记录](../dotnet11-features/docs/csharp15/index.md)
 
 ## 技术文章
 
@@ -22,3 +23,4 @@
 - [Roslyn 编译器](roslyn/)
 - [Source Generators](sourcegenerators/)
 - [诊断工具](diagnostics/)
+
