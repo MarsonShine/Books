@@ -99,8 +99,8 @@ namespace chapter_3
             public T Left() => item1;
             public IMini PopLeft() => new Two(item2, item3);
             public IMini PopRight() => new Two(item1, item2);
-            public IMini PushLeft(T item) => throw new InvalidOperationException();
-            public IMini PushRight(T item) => throw new InvalidOperationException();
+            public IMini PushLeft(T item) => new Four(item, item1, item2, item3);
+            public IMini PushRight(T item) => new Four(item1, item2, item3, item);
             public T Right() => item3;
             public IEnumerable<IMini> TwosAndThrees(IMini mini) => mini switch
             {
@@ -140,9 +140,9 @@ namespace chapter_3
 
             public IEnumerable<IMini> TwosAndThrees(IMini mini) => mini switch
             {
-                One => [PopRight(), mini.PushLeft(Right())],
-                Two or Three => [this, mini],
-                _ => [this, mini.PopRight().PopRight(), mini.PopLeft().PopLeft()]
+                One or Two => [PopRight(), mini.PushLeft(Right())],
+                Three => [new Two(item1, item2), new Two(item3, item4), mini],
+                _ => [new Two(item1, item2), new Three(item3, item4, mini.Left()), mini.PopLeft()]
             };
 
             IEnumerator IEnumerable.GetEnumerator()
@@ -153,10 +153,7 @@ namespace chapter_3
 
         private sealed class EmptyDeque : IDeque<T>
         {
-            public IDeque<T> Concatenate(IDeque<T> items)
-            {
-                throw new NotImplementedException();
-            }
+            public IDeque<T> Concatenate(IDeque<T> items) => items;
 
             public IEnumerator<T> GetEnumerator()
             {
@@ -187,10 +184,7 @@ namespace chapter_3
 
         private record SingleDeque(T item) : IDeque<T>
         {
-            public IDeque<T> Concatenate(IDeque<T> items)
-            {
-                throw new NotImplementedException();
-            }
+            public IDeque<T> Concatenate(IDeque<T> items) => items.PushLeft(item);
             public IEnumerator<T> GetEnumerator()
             {
                 yield return item;
@@ -249,7 +243,7 @@ namespace chapter_3
             if (!middle.IsEmpty())
                 return new Deque<T>(middle.Left(), middle.PopLeft(), right);
             if (right.Size > 1)
-                return new Deque<T>(new One(right.Right()), middle, right.PopLeft());
+                return new Deque<T>(new One(right.Left()), middle, right.PopLeft());
             return new SingleDeque(right.Left());
         }
 

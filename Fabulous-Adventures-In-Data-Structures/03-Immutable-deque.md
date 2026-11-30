@@ -1,5 +1,12 @@
 # 一个不可变的双端队列
 
+在仓库根目录使用 .NET 10 SDK 或兼容版本运行本章示例。程序按正文的顺序插入字母，最终输出 `EFGHIJKLMNOPQRSTUVWXYZ`。第二条命令验证两端操作、拼接顺序和旧版本的内容。
+
+```sh
+dotnet run -c Release --project "Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 3" -p:RestoreSources=https://api.nuget.org/v3/index.json
+dotnet run -c Release --project "Fabulous-Adventures-In-Data-Structures/tests/Chapter3.DequeChecks" -p:RestoreSources=https://api.nuget.org/v3/index.json
+```
+
 **本章内容包括**
 
 -  一个双端队列（deque）很容易想象，但实现起来却更难
