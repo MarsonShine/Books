@@ -8,4 +8,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Chapter6.CombinationChecks" />
+  </ItemGroup>
+
 </Project>

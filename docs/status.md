@@ -1,9 +1,13 @@
 # 当前状态
 
 更新：2026-11-30
-Status: idle
-Task: none
-Next: 等待下一项任务。
+Status: in_progress
+Task: T-COMBINATION-BST
+Next: 集成两个模块的修复和回归测试。
+
+## 2026-11-30 第 6 章组合枚举与搜索树映射
+
+- 第 6 章的迭代枚举原先把末位上限写作 `k + 1`，`7 选 2` 回归实得 6 组。改用 `n - 1` 后得到 21 组；`3 选 3` 得到 1 组，`2 选 4` 得到 0 组。迭代与递归实现均已逐项与升序位掩码表示的子集比对，覆盖空组合、不可选范围、顺序和结果快照；计数也验证了超过有符号 64 位的大数。验收命令为 `dotnet run -c Release --project Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks`，第 6 章默认示例仍输出原有的 15 组。
 
 ## 2026-11-30 示例回归（T-SAMPLE-REGRESSIONS）
 

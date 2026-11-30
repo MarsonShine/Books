@@ -50,14 +50,14 @@ internal class Combinations
      * 如果 i 不是最后一位：c[i] + 1 < c[i+1]
      * 意味着加 1 后仍然 小于右边，递增性不被破坏。
      * 例：[0,2,4]，看 i=1：2+1 < 4 ✅ 可增。
-     * 如果 i 是最后一位：理论上应检查 c[i] < n-1（最后一位最大是 n-1）。
+     * 如果 i 是最后一位，只有小于 n-1 时还能增加。
      * */
     static bool NextLexiCombination(int n, IList<int> c)
     {
         int k = c.Count; // 组合长度
         // 判断第 i 位还能不能加？
         bool Increasable(int i) =>
-            i == k - 1 ? c[i] < k + 1 : c[i] + 1 < c[i + 1];
+            i == k - 1 ? c[i] < n - 1 : c[i] + 1 < c[i + 1];
 
         // 找最左边第一个能增长的位置 i
         int i = 0;
@@ -76,14 +76,10 @@ internal class Combinations
         return true;
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="n"></param>
-    /// <param name="k"></param>
-    /// <returns>返回所有 n 选 k 的组合</returns>
-    static IEnumerable<IList<int>> Combinations1(int n, int k)
+    internal static IEnumerable<IList<int>> Combinations1(int n, int k)
     {
+        if (k > n || k < 0)
+            yield break;
         var c = Enumerable.Range(0, k).ToArray();
         do
             yield return c.ToList();
@@ -99,7 +95,7 @@ n = 5, k = 3
 不选 4 → C(4,3)
 选 4 → C(4,2) + [4]
      */
-    static IEnumerable<IDeque<int>> Combinations2(int n, int k)
+    internal static IEnumerable<IDeque<int>> Combinations2(int n, int k)
     {
         if (k > n || k < 0)
             yield break;
@@ -146,7 +142,7 @@ public static partial class Extensions
     {
         public BigInteger Choose(int k)
         {
-            if (k > n) return 0;
+            if (k > n || k < 0) return 0;
             if (k > n / 2)
                 k = n - k;
             BigInteger result = 1;

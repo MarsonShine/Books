@@ -1,8 +1,8 @@
 # 当前任务
 
-Status: idle
-Task: none
-Next: 等待下一项任务。
+Status: in_progress
+Task: T-COMBINATION-BST
+Next: 分别复现并验证组合枚举、搜索树映射的修复。
 
 ## 最近完成
 

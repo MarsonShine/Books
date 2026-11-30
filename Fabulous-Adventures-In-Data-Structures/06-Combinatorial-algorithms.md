@@ -970,6 +970,12 @@ Console.WriteLine(foods.Combine([1, 2]).Space());
 
 ### 带一点小花样的字典序组合
 
+本章的[组合示例源码](sourcecode/chapter%206/Combinations.cs)包含迭代和递归两种实现。在仓库根目录用 .NET 10 SDK 运行下列命令，可以核对两者生成的组合、顺序和数量。
+
+```sh
+dotnet run -c Release --project Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks -p:RestoreSources=https://api.nuget.org/v3/index.json
+```
+
 我们之前是通过“从第一个排列开始，一直原地修改得到下一个排列”来按字典序生成排列的；同样地，我们也可以按字典序生成所有组合，不过我们会在排序方式上做一点小小的改动：**我们约定按“从右往左”读组合时的字典序来枚举组合**。
 
 也就是说，当 n=6、k=4 时，我们会按下面这个顺序枚举组合：
@@ -982,12 +988,12 @@ Console.WriteLine(foods.Combine([1, 2]).Space());
 也就是说，我们先列出所有“最右边的数字是 3 的组合”，然后列出所有“最右边是 4 的组合”，最后以“最右边是 5 的组合”收尾，等等。这仍然是一种字典序排序，只不过“起点”换成了右端。
 
 > 注意
-> 另一种表示组合的方式是用比特串：如果某个比特位置属于组合，则该位为 1，否则为 0。比特串的高位在左，因此如果我们把 n=6、k=4 的组合用比特串表示，并按“从左到右”的字典序来排列，就会得到 `001111, 010111, 0010111, …, 111100`。按这种字典序来生成组合会很方便；同时，用“长度为 k 的递增整数序列”来表示组合比用“长度为 n 的比特串”也更方便。综合起来，就造成一个略微“别扭”的结果：我们将按“从右往左的字典序”来枚举“用整数序列表示的组合”。
+> 另一种表示组合的方式是用比特串：如果某个比特位置属于组合，则该位为 1，否则为 0。比特串的高位在左，因此如果我们把 n=6、k=4 的组合用比特串表示，并按“从左到右”的字典序来排列，就会得到 `001111, 010111, 011011, …, 111100`。按这种字典序来生成组合会很方便；同时，用“长度为 k 的递增整数序列”来表示组合比用“长度为 n 的比特串”也更方便。综合起来，就造成一个略微“别扭”的结果：我们将按“从右往左的字典序”来枚举“用整数序列表示的组合”。
 
 我们先走一个例子，再来写代码。假设 n=6，因此我们有序列 012345，并希望生成上面列出的 k=4 的组合。问题是：在这些组合中，紧跟在 1245 后面的“下一个字典序组合”是什么？算法如下：
 
 - 在一个组合中，如果某个数字小于 n-1，并且在它加 1 之后仍然小于其右边的数字（如果存在右边数字的话），那么这个数字就是“可递增的”。在上面的例子中，1 和 4 都不可递增，因为它们一旦自增，就会和右边的数相等；而 5 已经等于 n-1，也不可递增。
-- 找到最右边那个可递增的数字。如果不存在这样的数字，则说明我们处在字典序中的最后一个组合，可以停止了。在例子中，2 就是最右边的可递增数字。
+- 从左往右找到第一个可递增的数字。如果不存在这样的数字，则说明我们处在字典序中的最后一个组合，可以停止了。在例子中，2 就是第一个可递增的数字。
 - 把这个数字加 1。此时组合变为 1345。
 - 把刚刚自增的这个数字左侧的所有数字都设置成“尽可能小”的值：在例子中得到 0345。这就是下一个字典序组合。
 
@@ -1000,23 +1006,25 @@ static bool NextLexiCombination(int n, IList<int> c)
 {
     int k = c.Count;
     bool Increasable(int i) =>
-        i == k - 1 ? c[i] < k + 1 : c[i] + 1 < c[i + 1];
+        i == k - 1 ? c[i] < n - 1 : c[i] + 1 < c[i + 1];
     int i = 0;
-    while (i < k && !Increasable(i)) #A
+    while (i < k && !Increasable(i))
         i += 1;
-    if (i == k) #B
+    if (i == k)
         return false;
-    c[i] += 1; #C
+    c[i] += 1;
     for (int j = 0; j < i; j += 1)
-        c[j] = j; #D
+        c[j] = j;
     return true;
 }
 static IEnumerable<IList<int>> Combinations1(int n, int k)
 {
-    var c = Enumerable.Range(0, k).ToArray(); #E
+    if (k > n || k < 0)
+        yield break;
+    var c = Enumerable.Range(0, k).ToArray();
     do
-        yield return c.ToList(); #F
-    while(NextLexiCombination(n, c));
+        yield return c.ToList();
+    while (NextLexiCombination(n, c));
 }
 ```
 
@@ -1052,16 +1060,16 @@ foreach (var comb in Combinations1(6, 4))
 static IEnumerable<IDeque<int>> Combinations2(int n, int k)
 {
     if (k > n || k < 0)
-        yield break; #A
+        yield break;
     if (k == 0)
     {
-        yield return Deque<int>.Empty; #B
+        yield return Deque<int>.Empty;
         yield break;
     }
-    foreach (var r in Combinations2(n - 1, k)) #C
+    foreach (var r in Combinations2(n - 1, k))
         yield return r;
-    foreach (var r in Combinations2(n - 1, k - 1)) #D
-        yield return r.PushRight(n-1);
+    foreach (var r in Combinations2(n - 1, k - 1))
+        yield return r.PushRight(n - 1);
 }
 ```
 
@@ -1075,8 +1083,8 @@ static IEnumerable<IDeque<int>> Combinations2(int n, int k)
 
 对于“从数字 0 到 n-1 中选出 k 个元素有多少种组合？”这一操作，有多种标准记号。我将在这里使用一个新的二元运算符 **C**：从 n 个元素中选出 k 个元素的组合数记作 **n C k**。该运算符读作“n choose k（n 选 k）”。我们可以从中推导出以下一些性质：
 
-- 如果 **k > n**，则 **n C k = 0**。从一个序列中选出的元素个数不能多于序列中的元素个数，因此组合数为零。
-- 对所有 n，**n C 0 = 1**。选择零个元素只有一种方式，即空组合。
+- 如果 **k > n** 或 **k < 0**，则 **n C k = 0**。这两种情况下都没有满足条件的子集。
+- 当 **n ≥ 0** 时，**n C 0 = 1**。选择零个元素只有一种方式，即空组合。
 - **n C k = n C (n – k)**。从 n 个可能性中选 n-k 个元素与选 k 个元素的方式数相同。
 
 我们可以通过再次观察 n=6、k=4 的组合，并在旁边写出未被选中的数字，来理解这一点：
@@ -1113,13 +1121,13 @@ static class Extensions
 {
     public static BigInteger Choose(this int n, int k)
     {
-        if (k > n)
-            return 0;                 #A
-        if (k > n / 2)                 #B
+        if (k > n || k < 0)
+            return 0;
+        if (k > n / 2)
             k = n - k;
-        BigInteger result = 1;         #C
+        BigInteger result = 1;
         for (int i = 1; i <= k; i += 1)
-            result = result * (n - k + i) / i;   #D
+            result = result * (n - k + i) / i;
         return result;
     }
 }
@@ -1149,8 +1157,8 @@ n C k 的规模可能非常大；那这个操作有多昂贵？最坏情况是 k
  因此一个生成第 p 个组合的递归算法也自然遵循这个结构。给定 n、k 和组合编号 p（范围 0 到 n C k - 1）：
 
 若 k 为 0 或 k > n，则组合为空。
- 若 p < (n C (k-1))，则该组合不以 n-1 结尾。递归生成从 0 到 n-2 中选 k 个元素的第 p 个组合。
- 否则，递归生成从 0 到 n-2 中选 k-1 个元素的第 p - (n C (k-1)) 个组合，并在末尾附加 n-1。
+ 若 p < ((n-1) C k)，则该组合不以 n-1 结尾。递归生成从 0 到 n-2 中选 k 个元素的第 p 个组合。
+ 否则，递归生成从 0 到 n-2 中选 k-1 个元素的第 p - ((n-1) C k) 个组合，并在末尾附加 n-1。
 
 代码如下：
 

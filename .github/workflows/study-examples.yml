@@ -1,4 +1,4 @@
-name: Check design patterns, async examples and immutable deques
+name: Check study examples
 
 on:
   pull_request:
@@ -10,6 +10,8 @@ on:
       - AsyncInCSharp/tests/**
       - Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 3/**
       - Fabulous-Adventures-In-Data-Structures/tests/Chapter3.DequeChecks/**
+      - Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 6/**
+      - Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks/**
       - .github/workflows/study-examples.yml
   push:
     branches: [master]
@@ -20,6 +22,8 @@ on:
       - AsyncInCSharp/tests/**
       - Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 3/**
       - Fabulous-Adventures-In-Data-Structures/tests/Chapter3.DequeChecks/**
+      - Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 6/**
+      - Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks/**
       - .github/workflows/study-examples.yml
 
 permissions:
@@ -55,6 +59,8 @@ jobs:
         run: dotnet run --project AsyncInCSharp/tests/ExceptionObservation -c Release
       - name: Check immutable deque operations
         run: dotnet run --project Fabulous-Adventures-In-Data-Structures/tests/Chapter3.DequeChecks -c Release
+      - name: Check combination counts and enumeration order
+        run: dotnet run --project Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks -c Release
       - name: Check the chapter 3 example output
         run: |
           output=$(dotnet run --no-build -c Release --project "Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 3")
