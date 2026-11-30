@@ -245,3 +245,16 @@ while (p != q)
 alloc_string.deallocate(p, n);
 ```
 
+## 用 shared_ptr 保存文本查询结果
+
+[TextQuery](../src/12-dynamic-allocate-momery/query_word.cpp) 从输入流逐行建立索引。它保留原文，用集合记录每个词出现在哪些行。同一行里的重复词只算一行，输出行号从 1 开始。索引和查询都区分大小写，并在默认 C 区域设置下去除词中的 ASCII 标点。例如，查询 `book` 能匹配 `book!`，查询 `Book` 则只匹配大写开头的词。
+
+[QueryResult](../src/12-dynamic-allocate-momery/query_word.h) 与索引共享原文和命中的行号集。构造索引的文件流可以先关闭，索引本身也可以先离开作用域，查询结果仍能打印对应的原始行。
+
+在仓库根目录编译并运行[回归测试](../tests/text_query_test.cpp)，即可核对重复词、多个命中行、缺词和结果的生命周期。
+
+```sh
+g++ -std=c++11 -Wall -Wextra -pedantic CPPPrimer/tests/text_query_test.cpp CPPPrimer/src/12-dynamic-allocate-momery/query_word.cpp -o text_query_test
+./text_query_test
+```
+

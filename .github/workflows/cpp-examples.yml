@@ -1,0 +1,28 @@
+name: Check C++ examples
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - CPPPrimer/src/12-dynamic-allocate-momery/query_word.*
+      - CPPPrimer/tests/text_query_test.cpp
+      - .github/workflows/cpp-examples.yml
+  push:
+    branches: [master]
+    paths:
+      - CPPPrimer/src/12-dynamic-allocate-momery/query_word.*
+      - CPPPrimer/tests/text_query_test.cpp
+      - .github/workflows/cpp-examples.yml
+
+permissions:
+  contents: read
+
+jobs:
+  text-query:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check text query results and their lifetime
+        run: |
+          g++ -std=c++11 -Wall -Wextra -pedantic CPPPrimer/tests/text_query_test.cpp CPPPrimer/src/12-dynamic-allocate-momery/query_word.cpp -o text_query_test
+          ./text_query_test

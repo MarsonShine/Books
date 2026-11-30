@@ -1,27 +1,45 @@
-#include <sstream>
-#include <algorithm>
 #include "query_word.h"
 
-TextQuery::TextQuery(std::ifstream &fileStream) : content(new vector<string>()) { 
-    // 读取文件内容复制到content中
-    LineNumber ln(0);
-    for (string line; std::getline(fileStream, line); ++ln) {
+#include <algorithm>
+#include <cctype>
+#include <sstream>
+
+static string word_key(string word)
+{
+    word.erase(std::remove_if(word.begin(), word.end(),
+                              [](unsigned char ch) { return std::ispunct(ch); }), word.end());
+    return word;
+}
+
+TextQuery::TextQuery(istream &input) : content(std::make_shared<vector<string>>())
+{
+    for (string line; std::getline(input, line);) {
+        LineNumber line_number = content->size();
         content->push_back(line);
         std::istringstream line_stream(line);
-        // 读取每个单词，记录重复的次数与行号
-        for (string text,word; line_stream >> text; word.clear()) {
-            std::remove_copy_if(text.cbegin(), text.cend(), std::back_inserter(word), ispunct);
+        for (string token; line_stream >> token;) {
+            string word = word_key(token);
+            if (word.empty()) continue;
             auto &nos = wordInLineMap[word];
-            if (!nos) nos.reset(new set<LineNumber>);
-            nos->insert(ln);
+            if (!nos) nos = std::make_shared<set<LineNumber>>();
+            nos->insert(line_number);
         }
     }
 }
 
-QueryResult TextQuery::query(const string& s) const 
+QueryResult TextQuery::query(const string& s) const
 {
-    auto found = wordInLineMap.find(s);
-    auto nos = std::make_shared<set<LineNumber>>(new set<LineNumber>);
-    if (found == wordInLineMap.end()) return QueryResult(s, nos, content);
-    else return QueryResult(s, found->second, content);
+    static const auto no_lines = std::make_shared<const set<LineNumber>>();
+    auto found = wordInLineMap.find(word_key(s));
+    if (found == wordInLineMap.end()) return QueryResult(s, no_lines, content);
+    return QueryResult(s, found->second, content);
+}
+
+ostream& print(ostream &out, const QueryResult &result)
+{
+    auto count = result.nos->size();
+    out << result.word << ": " << count << (count == 1 ? " matching line\n" : " matching lines\n");
+    for (LineNumber n : *result.nos)
+        out << "\t(line " << n + 1 << ") " << (*result.input)[n] << '\n';
+    return out;
 }
