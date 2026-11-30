@@ -14,6 +14,8 @@ on:
       - Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks/**
       - FunctionalCSharp/src/Marsonshine.Functional.Data/**
       - FunctionalCSharp/tests/BstMapChecks/**
+      - WHPerformanceDotNet/src/GCPool/**
+      - WHPerformanceDotNet/tests/GCPoolChecks/**
       - .github/workflows/study-examples.yml
   push:
     branches: [master]
@@ -28,6 +30,8 @@ on:
       - Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks/**
       - FunctionalCSharp/src/Marsonshine.Functional.Data/**
       - FunctionalCSharp/tests/BstMapChecks/**
+      - WHPerformanceDotNet/src/GCPool/**
+      - WHPerformanceDotNet/tests/GCPoolChecks/**
       - .github/workflows/study-examples.yml
 
 permissions:
@@ -67,6 +71,8 @@ jobs:
         run: dotnet run --project Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks -c Release
       - name: Check mapped search trees
         run: dotnet run --project FunctionalCSharp/tests/BstMapChecks -c Release
+      - name: Check object pool reuse and capacity
+        run: dotnet run --project WHPerformanceDotNet/tests/GCPoolChecks -c Release
       - name: Check the chapter 3 example output
         run: |
           output=$(dotnet run --no-build -c Release --project "Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 3")

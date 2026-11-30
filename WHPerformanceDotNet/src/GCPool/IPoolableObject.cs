@@ -6,8 +6,10 @@ using System;
 /// </summary>
 namespace GCPool {
     public interface IPoolableObject : IDisposable {
+        // Retained storage in bytes, measured after Reset when returning to the pool.
         int Size { get; }
         void Reset();
+        // The manager is set on rent and cleared on return.
         void SetPoolManager(PoolManager poolManager);
     }
 }

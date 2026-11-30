@@ -1,12 +1,13 @@
 # 当前状态
 
 更新：2026-11-30
-Status: in_progress
-Task: T-LIBRARY-EXAMPLE-CONTRACTS
-Next: 集成四个教学示例的修复、回归和 CI。
+Status: idle
+Task: none
+Next: 等待下一项任务。
 
 ## 2026-11-30 新专题示例回归
 
+- **.NET 对象池**（`T-DOTNET-GCPOOL`）。旧版拒收 16 KiB 缓冲，4 KiB 缓冲租还三轮便从池中消失，重复归还还会让两个租借者拿到同一实例。修复后按运行时类型限制留存的字节数，借出时扣回原记账值，同一次租借的重复归还只计一次。`dotnet run -c Release --project WHPerformanceDotNet/tests/GCPoolChecks` 覆盖复用、归还时重置、恰好 10 MiB、超额和各类型独立计量。示例保留单线程约定及原 .NET Core 3.1 目标，测试运行于 .NET 8。使用说明见[内存分配笔记](../WHPerformanceDotNet/docs/MomeryAllocation.md)。
 - **C++ Primer 文本查询**（`T-CPP-TEXTQUERY`）。旧版未命中时错误地用指针构造 `set`，修完后再调用公开的 `print` 仍会因缺少定义而链接失败。C++11 回归通过输入流驱动建索引、查询与打印，验证重复词只计一个命中行、空行与原文行号、未命中，以及销毁索引后结果仍能打印。构建和运行命令见[动态内存章节](../CPPPrimer/docs/dynamic-allocate-memory.md)。
 - **Thinking in Java 邮局**（`T-JAVA-POSTOFFICE`）。旧版生成的邮件缺少可读性字段，默认处理第一封信就抛出空指针异常；依次尝试处理器时还会提前打印死信。现在每封信只打印一个终态。`enumerated.PostOfficeChecks` 运行真实入口，核对十封信、五种处理结果、迭代器独立性及耗尽行为。编译与运行命令见[邮局示例](../ThinkingInJava/README.md)。
 - **Effective Java 日期区间**。旧版 `getStart().setTime(3000)` 把已构造的 `[1000, 2000]` 区间起点改成了 3000。只修访问器时，构造器仍会接受一对实际已倒序的副本，因为比较时读了外部的结束日期。原生 JDK 回归 `suggests.PeriodChecks` 覆盖两种访问器、传入日期、相等端点和构造时变化的输入。运行命令见 [Effective Java](../EffectiveJava/README.md)。

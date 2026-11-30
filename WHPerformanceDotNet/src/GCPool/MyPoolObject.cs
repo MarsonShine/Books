@@ -6,7 +6,7 @@ namespace GCPool {
         public int Size => Data != null?Data.Length : 0;
 
         public void Dispose() {
-            this.poolManager.ReturnObject(this);
+            poolManager?.ReturnObject(this);
         }
 
         public void Reset() {

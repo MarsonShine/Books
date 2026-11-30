@@ -1,10 +1,12 @@
 # 当前任务
 
-Status: in_progress
-Task: T-LIBRARY-EXAMPLE-CONTRACTS
-Next: 分模块验证日期区间、邮件投递、文本查询与对象池的修复。
+Status: idle
+Task: none
+Next: 等待下一项任务。
 
 ## 最近完成
+
+2026-11-30 修复 C++ 文本查询、Java 邮局与日期区间、.NET 对象池（`T-LIBRARY-EXAMPLE-CONTRACTS`）。各模块的复现、测试和运行说明见[验收记录](../status.md)。
 
 2026-11-30 修复第 6 章组合枚举的范围和 FunctionalCSharp 搜索树映射后的查找（`T-COMBINATION-BST`）。两个独立回归项目的命令和结果见[验收记录](../status.md)。
 

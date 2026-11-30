@@ -268,6 +268,18 @@ ilGenerator.EmitCall(OpCodes.Call, methodInfo, null);
 ilGenerator.Emit(OpCodes.Ret);
 ```
 
+## 对象池怎样计算空闲容量
+
+示例按对象的实际类型分别保留最多 10 MiB 的空闲缓冲区。归还时先调用 `Reset()` 清除本次使用的状态，按此时的 `Size` 字节数检查剩余额度。再次借出时扣除上次登记的大小。同一块缓冲区反复借还，只在它留在池中时占用额度。[对象池实现](../src/GCPool/PoolManager.cs)
+
+`MyPoolObject.Dispose()` 会把对象归还给借出它的管理器，也可以直接调用管理器的 `ReturnObject`。完成归还后应放弃原引用，后续使用须重新借出。这个例子用于单线程访问。多个线程共享同一管理器时需要自行同步。
+
+在仓库根目录可运行下面的检查，验证复用、重复归还、不同类型的容量和达到上限时的行为。
+
+```sh
+dotnet run --project WHPerformanceDotNet/tests/GCPoolChecks -c Release -p:RestoreSources=https://api.nuget.org/v3/index.json
+```
+
 ## 使用 RecyclableMemoryStream 代替  MemoryStream 
 
 使用 `RecyclableMemoryStream` 代替 `MemoryStream` 能减少内存分配，我们之前一直在用的 `MemoryStream` 其实都是要临时开辟一个空间来存储我们的 IO 流的。这些对象在各个地方被分配和调整内存大小：入字符串编码，封送（marshall），解封（unmarshall），临时缓冲区等。这样会频繁导致应用程序需要花多部份的时间来执行 GC。
