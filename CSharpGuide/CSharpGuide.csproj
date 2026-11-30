@@ -4,6 +4,9 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>.net7</TargetFramework>
+    <LangVersion>11.0</LangVersion>
+    <RestoreSources Condition="'$(RestoreSources)' == '' and '$(RestoreConfigFile)' == ''">https://api.nuget.org/v3/index.json</RestoreSources>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <ApplicationIcon />
     <StartupObject />
     <Nullable>enable</Nullable>
@@ -18,6 +21,19 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   
+  <ItemGroup>
+    <!-- 有独立项目的示例使用各自的编译设置。此处列出本控制台的课件目录。 -->
+    <Compile Include="*.cs" />
+    <Compile Include="async/*.cs;generics/*.cs;is-operator/*.cs;performance/*.cs" />
+    <Compile Include="random/*.cs;serializes/*.cs;threads/*.cs;valuetask/*.cs" />
+    <Compile Include="LanguageVersions/4.0/*.cs;LanguageVersions/6.0/*.cs" />
+    <Compile Include="LanguageVersions/7.0/*.cs;LanguageVersions/7.2/*.cs" />
+    <Compile Include="LanguageVersions/8.0/*.cs;LanguageVersions/8.0/demo/*.cs" />
+    <Compile Include="LanguageVersions/9.0/*.cs;LanguageVersions/9.0/init/*.cs" />
+    <Compile Include="LanguageVersions/10.0/*.cs;LanguageVersions/10.0/Internal/*.cs" />
+    <Compile Include="LanguageVersions/10.0/StringInterpolate/*.cs;LanguageVersions/10.0/Structs/*.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <Folder Include="docs\7.0\" />
   </ItemGroup>

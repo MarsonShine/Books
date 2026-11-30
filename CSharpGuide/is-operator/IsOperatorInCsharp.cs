@@ -10,7 +10,7 @@ namespace CSharpGuide.is_operator
     {
         public static bool IsFirstFridayOfOctober(DateTime date) => date is { Month:5, Day: <= 7, DayOfWeek: DayOfWeek.Friday };
 
-        public static bool Pattern()
+        public static void Pattern()
         {
             int[] empty = { };
             int[] one = { 1 };

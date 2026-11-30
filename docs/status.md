@@ -1,9 +1,16 @@
 # 当前状态
 
-更新：2026-11-28
+更新：2026-11-30
 Status: idle
 Task: none
 Next: 等待下一项任务。
+
+## 2026-11-30 Pages 与 CSharpGuide 验收
+
+- 解析 Pages 工作流，确认 `push.branches` 为 `[master]`，与远端默认分支一致，并保留 `workflow_dispatch`。
+- `python -m mkdocs build` 通过。生成首页的 18 个正文链接均有落地页，修复的 C#、Linux、Java 入口均显示对应文章。构建有 67 条警告，均未涉及首页或这三个目标。
+- `dotnet build CSharpGuide/CSharpGuide.sln -c Release` 通过，0 个错误。用 `dotnet msbuild CSharpGuide/CSharpGuide.csproj -getItem:Compile` 核对了父工程所属的 54 个源码文件，28 个独立子工程的源码均已排除。父控制台运行输出 `42`、`0` 和 `是否第一个周五:True`。
+- .NET 11 控制台 Release 构建通过，`dotnet run --project CSharpGuide/dotnet11-features -c Release --no-build -- all` 在可写的临时目录中运行并正常退出。
 
 ## 结果
 

@@ -9,12 +9,12 @@
 6. [C# 指南](CSharpGuide/docs/)
     - [.NET 11 学习示例](CSharpGuide/dotnet11-features/README.md)
 7. [深入理解计算机系统（CSAPP）](CSAPP/)
-8. [深入理解C#](CSharpInDepth/)
+8. [深入理解C#](CSharpInDepth/Readme.md)
 9. [设计模式](DesignPattern/DesignPatternCore/)
 10. [EffectiveJava](EffectiveJava/)
-11. [Linux 相关](linux/doc/)
+11. [Linux 相关](linux/doc/linux-guiding.md)
 12. [TCPIP](TCPIP/)
-13. [Java 编程思想](ThinkingInJava/docs/)
+13. [Java 编程思想](ThinkingInJava/README.md)
 14. [Typescript](ts/)
 15. [DDIA](DDIA/)
 16. [垃圾回收算法与实现](GarbageCollection/)
@@ -54,4 +54,4 @@ mkdocs build
 
 ### 部署到 GitHub Pages
 
-推送到 `main` 分支后，GitHub Actions 工作流（`.github/workflows/pages.yml`）将自动构建并部署到 GitHub Pages，无需手动操作。
+推送到 `master` 分支后，GitHub Actions 工作流（`.github/workflows/pages.yml`）将自动构建并部署到 GitHub Pages，无需手动操作。
