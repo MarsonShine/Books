@@ -1,18 +1,25 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace ExceptionInAsync {
     public class MultipleException {
         public async Task HandleException() {
-            var task = new Task<int>(() => 2);
-            Task<int[]> allTask = Task.WhenAll(task);
-            try {
-                await allTask;
-            } catch {
-                foreach (Exception ex in allTask.Exception.InnerExceptions) {
-                    //Do something with exception
-                }
+            var first = Task.FromException(new InvalidOperationException("First operation failed."));
+            var second = Task.FromException(new FormatException("Second operation failed."));
+            foreach (var error in await CollectFailuresAsync(first, second)) {
+                Console.WriteLine(error.Message);
             }
+        }
+
+        public static async Task<IReadOnlyList<Exception>> CollectFailuresAsync(params Task[] tasks) {
+            Task all = Task.WhenAll(tasks);
+            try {
+                await all;
+            } catch when (all.IsFaulted) {
+                return all.Exception.InnerExceptions;
+            }
+            return Array.Empty<Exception>();
         }
     }
 }

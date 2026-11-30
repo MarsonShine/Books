@@ -76,41 +76,39 @@ try {
 
 ## 只一次触发（Fire And Forget）
 
-这种情况非常罕见，你无需关心方法是否成功，也不关心等待它的是不是很复杂。这种情况下，我的建议是任然是返回一个 Task，但是传递 Task 到这个方法的目的是处理异常。下面这个拓展方法对于我来说就非常好：
+如果调用方决定让任务在后台运行，仍然需要有人观察失败。下面的扩展方法给任务注册一个只在失败时运行的延续，读取 `Exception` 并写入标准错误。任务成功或取消时不会打印故障。
 
-```c#
+```csharp
 public static void ForgetSafety(this Task task) {
-    task.ContinuWith(HandleException);
+    _ = task.ContinueWith(failed => Console.Error.WriteLine(failed.Exception),
+        CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
 }
 ```
 
-HandleException 可以处理发生的所有异常，并把它记录到日志系统。就像第七章 “写自己的组合器” 讲的一样。
+调用后原任务继续运行。若调用方需要确认工作或日志在进程退出前完成，应保留任务并等待它。[完整扩展方法](../ExceptionInAsync/FireAndForget.cs)
 
 ## AggregateException 以及 WhenAll
 
-在异步的世界里，我们必须要处理这么一个场景，同步世界不可能在发生的事。一个方法可能一次抛出多个异常。这是可能的，举个例子，当你使用 **Task.WhenAll** 并 await 一组操作完成的时候。在他们之中有一些失败了，没一个失败是最重要的，或是第一个错误，换句话说就是你都要知道这些错误。
+同时等待多项操作时，一项先失败，其他任务仍可能在运行。`Task.WhenAll` 在所有输入任务都完成后才结束。只要有一个任务失败，组合任务就进入 `Faulted` 状态。即使有多个任务失败，单次 `await` 也只抛出其中一个异常。要查看全部直接原因，可以保留组合任务，再读取 `Exception.InnerExceptions`。
 
-WhenAll 只是一个公共的机制来产生多个异常；其实还有很多其他方式并发运行多个操作。支持多个异常被直接构建到 **Task** 中。而不是直接包含一个 Exception，Task 失败时，会有一个 **AggregateException**。它包含了所有发生异常的集合。
-
-因为要支持直接构建到 Task 中，在被封装到 Task 之前，当一个异常封装到异步方法中，AggregateException 就会创建，并且实际发生的异常会作为一个内部异常添加进去。所以大多数情况下，AggregateException 只包含一个内部异常，但是 WhenAll 针对多异常会创建 AggregateException。
-
-> 这都将发生，无论异常是否在第一次 await 。Exceptions 在第一次 await 之前将更早的同步抛出，但是那样就会使他们靠近调用方法的地方而不是调用 await 的地方，这样就不会一致了。
-
-另一方面，当在 await 的时候重新抛出，我们需要妥协。await 应该重新抛出与在异步方法中抛出的原始异常类型相同，而不是 AggregateException。所以别无选择，只能抛出第一个内部异常。但是你捕捉它之后，你就可以用 Task 直接获取到这个 AggregateException 以及这些异常列表。
-
-```c#
-Task<Image[]> allTask = Task.WhenAll(tasks);
-try
-{
-    await allTask;
-}
-catch
-{
-    foreach (Exception ex in allTask.Exception.InnerExceptions)
-    {
-        // Do something with exception
+```csharp
+public static async Task<IReadOnlyList<Exception>> CollectFailuresAsync(params Task[] tasks) {
+    Task all = Task.WhenAll(tasks);
+    try {
+        await all;
+    } catch when (all.IsFaulted) {
+        return all.Exception.InnerExceptions;
     }
+    return Array.Empty<Exception>();
 }
+```
+
+[异常聚合示例](../ExceptionInAsync/MultipleException.cs)传入两个已失败的任务，输出两个错误。全部任务成功时，上面的方法返回空集合。如果有任务取消且没有任务失败，组合任务会被取消，`Exception` 为 `null`。这里的过滤条件让取消继续传播，调用方仍能观察到取消状态。
+
+在仓库根目录执行以下命令可验证多个失败、纯取消、成功以及后台任务发生的故障。
+
+```sh
+dotnet run --project AsyncInCSharp/tests/ExceptionObservation -c Release -p:RestoreSources=https://api.nuget.org/v3/index.json
 ```
 
 ## 同步抛出异常

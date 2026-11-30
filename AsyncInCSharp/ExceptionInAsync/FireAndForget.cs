@@ -1,16 +1,15 @@
+using System;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace ExceptionInAsync {
-    /// <summary>
-    /// 异常只触发一次
-    /// </summary>
     public class FireAndForget {
-
     }
 
     public static class TaskExtension {
         public static void ForgetSafety(this Task task) {
-            task.ContinueWith(t => new MultipleException());
+            _ = task.ContinueWith(failed => Console.Error.WriteLine(failed.Exception),
+                CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
         }
     }
 }
