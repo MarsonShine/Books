@@ -7,6 +7,7 @@ Next: 集成四个教学示例的修复、回归和 CI。
 
 ## 2026-11-30 新专题示例回归
 
+- **Thinking in Java 邮局**（`T-JAVA-POSTOFFICE`）。旧版生成的邮件缺少可读性字段，默认处理第一封信就抛出空指针异常；依次尝试处理器时还会提前打印死信。现在每封信只打印一个终态。`enumerated.PostOfficeChecks` 运行真实入口，核对十封信、五种处理结果、迭代器独立性及耗尽行为。编译与运行命令见[邮局示例](../ThinkingInJava/README.md)。
 - **Effective Java 日期区间**。旧版 `getStart().setTime(3000)` 把已构造的 `[1000, 2000]` 区间起点改成了 3000。只修访问器时，构造器仍会接受一对实际已倒序的副本，因为比较时读了外部的结束日期。原生 JDK 回归 `suggests.PeriodChecks` 覆盖两种访问器、传入日期、相等端点和构造时变化的输入。运行命令见 [Effective Java](../EffectiveJava/README.md)。
 
 ## 2026-11-30 第 6 章组合枚举与搜索树映射

@@ -6,12 +6,20 @@ on:
     paths:
       - EffectiveJava/src/suggests/Period.java
       - EffectiveJava/tests/suggests/PeriodChecks.java
+      - ThinkingInJava/src/enumerated/PostOffice.java
+      - ThinkingInJava/src/net/mindview/util/Enums.java
+      - ThinkingInJava/src/net/mindview/util/Print.java
+      - ThinkingInJava/tests/enumerated/PostOfficeChecks.java
       - .github/workflows/java-examples.yml
   push:
     branches: [master]
     paths:
       - EffectiveJava/src/suggests/Period.java
       - EffectiveJava/tests/suggests/PeriodChecks.java
+      - ThinkingInJava/src/enumerated/PostOffice.java
+      - ThinkingInJava/src/net/mindview/util/Enums.java
+      - ThinkingInJava/src/net/mindview/util/Print.java
+      - ThinkingInJava/tests/enumerated/PostOfficeChecks.java
       - .github/workflows/java-examples.yml
 
 permissions:
@@ -30,3 +38,7 @@ jobs:
         run: |
           javac -encoding UTF-8 -d EffectiveJava/tests/bin EffectiveJava/src/suggests/Period.java EffectiveJava/tests/suggests/PeriodChecks.java
           java -cp EffectiveJava/tests/bin suggests.PeriodChecks
+      - name: Check mail routing and iteration
+        run: |
+          javac -encoding UTF-8 -d ThinkingInJava/tests/bin -sourcepath ThinkingInJava/src ThinkingInJava/src/enumerated/PostOffice.java ThinkingInJava/tests/enumerated/PostOfficeChecks.java
+          java -cp ThinkingInJava/tests/bin enumerated.PostOfficeChecks

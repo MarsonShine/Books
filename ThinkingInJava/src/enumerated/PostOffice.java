@@ -48,6 +48,7 @@ class Mail {
         Mail m = new Mail();
         m.generalDelivery = Enums.random(GeneralDelivery.class);
         m.scannability = Enums.random(Scannability.class);
+        m.readability = Enums.random(Readability.class);
         m.address = Enums.random(Address.class);
         m.returnAddress = Enums.random(ReturnAddress.class);
         return m;
@@ -55,20 +56,22 @@ class Mail {
 
     public static Iterable<Mail> generator(final int count) {
         return new Iterable<Mail>() {
-            int n = count;
-
             @Override
             public Iterator<Mail> iterator() {
                 return new Iterator<Mail>() {
+                    private int remaining = count;
 
                     @Override
                     public Mail next() {
+                        if (!hasNext())
+                            throw new NoSuchElementException();
+                        remaining--;
                         return randomMail();
                     }
 
                     @Override
                     public boolean hasNext() {
-                        return n-- > 0;
+                        return remaining > 0;
                     }
 
                     public void remove() {
@@ -99,6 +102,8 @@ public class PostOffice {
                 case UNSCANNABLE:
                     return false;
                 default:
+                    if (m.address == Mail.Address.INCORRECT)
+                        return false;
                     print("Delivering " + m + " automatically");
                     return true;
                 }
@@ -114,7 +119,7 @@ public class PostOffice {
                     case INCORRECT:
                         return false;
                     default:
-                        print("Delivering " + m + " automatically");
+                        print("Delivering " + m + " normally");
                         return true;
                     }
                 }
@@ -138,8 +143,8 @@ public class PostOffice {
         for (MailHandler handler : MailHandler.values()) {
             if (handler.handle(m))
                 return;
-            print(m + " is a deat letter");
         }
+        print(m + " is a dead letter");
     }
 
     public static void main(String[] args) {
