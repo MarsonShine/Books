@@ -41,7 +41,7 @@ GC API 声明了几个 GC 必须实现、用来处理冻结段的函数：`Regis
 
 我第一次实现自己的 GC 时，这些方法只是非常基础的一版：
 
-```
+```c#
 partial class GCHeap
 {
     private readonly ConcurrentDictionary<nint, StrongBox<(nint start, nint end)>> _frozenSegments = new();
@@ -117,7 +117,7 @@ static void InnerFunction(object obj)
 
 这显然不妙。该怎么修？一种直接的办法是：在清扫阶段结束时，除了遍历托管堆，还额外遍历冻结段，把其中对象的标记去掉：
 
-```
+```c#
 private void UnmarkFrozenSegments()
 {
    foreach (var segment in _frozenSegments.Values)
@@ -135,7 +135,7 @@ private void UnmarkFrozenSegments()
 
 如果我们不想在后面再给冻结段里的对象取消标记，那一开始就不应该给它们打标记。我们可以在标记阶段加一个额外判断：
 
-```
+```c#
 private void ScanRoots(GCObject* obj, ScanContext* context, GcCallFlags flags)
 {
     // ... (cut for brevity)
@@ -208,7 +208,7 @@ Console.WriteLine($"Virtual memory: {currentProcess.VirtualMemorySize64 / 1024 /
 
 在构造函数里，我们会立即保留这块内存，从而得到所有托管内存都必须落入的上下界：
 
-```
+```c#
 internal partial class NativeAllocator : IDisposable
 {
     private const uint MEM_COMMIT = 0x00001000;
@@ -248,7 +248,7 @@ internal partial class NativeAllocator : IDisposable
 
 分配代码要稍微复杂一些，原因有两个：它必须是线程安全的，而且我们只能按操作系统页大小的整数倍来提交内存：
 
-```
+```c#
 private static readonly int PageSize = Environment.SystemPageSize;
 
 public nint Allocate(nint size)
@@ -290,7 +290,7 @@ public nint Allocate(nint size)
 
 释放内存就简单多了（至少目前如此）：
 
-```
+```c#
 public void Free(nint address, nint size)
 {
     if (address == IntPtr.Zero || _lowestAddress == IntPtr.Zero)
@@ -320,7 +320,7 @@ public bool IsInRange(nint ptr) => ptr >= LowestAddress && ptr < HighestAddress;
 
 然后直接把它接入标记阶段。它足够便宜，可以对每个对象都调用：
 
-```
+```c#
 private void ScanRoots(GCObject* obj, ScanContext* context, GcCallFlags flags)
 {
     // ... (cut for brevity)
