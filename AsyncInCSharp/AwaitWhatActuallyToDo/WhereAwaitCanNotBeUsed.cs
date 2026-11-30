@@ -11,28 +11,22 @@ namespace AwaitWhatActuallyToDo {
     public class WhereAwaitCanNotBeUsed {
         private const string URL = "https://www.baidu.com";
         private static readonly object mutex = new object();
-        /// <summary>
-        /// 不能在catch与finally语句块使用await
-        /// </summary>
-        public async Task NotUseInCatchOrFinallyBlock() {
-            var webClient = new WebClient();
-            try {
-                var data = await webClient.DownloadDataTaskAsync(URL);
-            } catch (Exception e) {
-                var data = await webClient.DownloadDataTaskAsync(URL);
+        // 保留书中示例的方法名。C# 6 起可以直接在 catch 和 finally 中使用 await。
+        public Task NotUseInCatchOrFinallyBlock() => CorrectWay();
+
+        public async Task CorrectWay() {
+            using (var webClient = new WebClient()) {
+                await RetryOnceAsync(() => webClient.DownloadDataTaskAsync(URL));
             }
         }
-        //正确的使用方式
-        public async Task CorrectWay() {
-            bool failed = false;
-            var webClient = new WebClient();
+
+        public static async Task RetryOnceAsync(Func<Task> download) {
+            if (download == null) throw new ArgumentNullException(nameof(download));
             try {
-                var data = await webClient.DownloadDataTaskAsync(URL);
-            } catch (Exception e) {
-                failed = false;
-            }
-            if (failed) {
-                var data = await webClient.DownloadDataTaskAsync(URL);
+                await download();
+            } catch (WebException ex) when (ex.Status == WebExceptionStatus.Timeout ||
+                                             ex.Status == WebExceptionStatus.ConnectFailure) {
+                await download();
             }
         }
         //在lock语句块中不需要await

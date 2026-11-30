@@ -75,32 +75,26 @@ C# 将会还原他们的线程类型信息，当你的方法被恢复时。还�
 
 ## 在 catch 和 finally 块中
 
-在 **try** 语句块中是完全可以使用 **await**，但是你在 **catch** 或 **finally** 块中使用它是无效的。在 **catch** 以及 **finally** 中，异常还是在程序当中处于展开的堆栈当中，并在快中抛出。如果你在此之前使用了 **await**，那么堆栈将会发生变化，重新抛出异常的行为就会将变得非常难以定义。
+C# 5 允许在 `try` 中使用 `await`，当时在 `catch` 和 `finally` 中还不能这样写。从 C# 6 起，两处都支持 `await`。例如，下载超时后可以在 `catch` 中等待第二次尝试。
 
-千万要记住不要在 **catch** 块中使用 **await**，它常被用在 **catch** 块之后，无论是通过一个 **return** 语句或是 **bool** 变量来记住原始操作是否抛出异常。例如，如果你下个写如下效果的代码：
-
-```c#
-var webClient = new WebClient();
-try {
-    var data = await webClient.DownloadDataTaskAsync(URL);
-} catch (Exception e) {
-    var data = await webClient.DownloadDataTaskAsync(URL);
+```csharp
+public static async Task RetryOnceAsync(Func<Task> download) {
+    if (download == null) throw new ArgumentNullException(nameof(download));
+    try {
+        await download();
+    } catch (WebException ex) when (ex.Status == WebExceptionStatus.Timeout ||
+                                     ex.Status == WebExceptionStatus.ConnectFailure) {
+        await download();
+    }
 }
 ```
 
-应该用下面的代码替换
+这里每次调用 `download()` 都发起一次操作。第一次成功就返回。超时或连接失败才重试一次。取消会传播给调用者。第二次下载如果继续失败，调用者能收到这次的异常。
 
-```c#
-bool failed = false;
-var webClient = new WebClient();
-try {
-    var data = await webClient.DownloadDataTaskAsync(URL);
-} catch (Exception e) {
-    failed = false;
-}
-if (failed) {
-    var data = await webClient.DownloadDataTaskAsync(URL);
-}
+[示例源码](../AwaitWhatActuallyToDo/WhereAwaitCanNotBeUsed.cs)用这个方法包装下载操作。要在本机检验首次成功、失败重试及取消，可以在仓库根目录运行下面的命令。测试使用受控任务模拟下载，无需访问目标网站。
+
+```sh
+dotnet run --project AsyncInCSharp/tests/AwaitRetry -c Release -p:RestoreSources=https://api.nuget.org/v3/index.json
 ```
 
 ## lock 语句块
