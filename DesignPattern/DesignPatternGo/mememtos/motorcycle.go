@@ -23,35 +23,28 @@ type ServiceData struct {
 	Date         time.Time
 }
 
-var counter *int
-var dataHistoryList map[int]ServiceData
+// 第 0 个快照表示首次修改前的状态，后续快照的下标与 Id 一致。
+var snapshots = []ServiceData{{}}
+var current int
 
 func UpdateDataChange(model *ServiceData) {
-	if dataHistoryList == nil {
-		dataHistoryList = make(map[int]ServiceData)
-		counter = new(int)
-	}
-	*counter++
-	model.Id = *counter
-	dataHistoryList[*counter] = *model
+	current++
+	model.Id = current
+	snapshots = append(snapshots[:current], *model)
 }
 
 func Undo() ServiceData {
-	i := *counter - 1
-	if i > -1 {
-		*counter = i
-		return dataHistoryList[i]
+	if current > 0 {
+		current--
 	}
-	return dataHistoryList[*counter]
+	return snapshots[current]
 }
 
 func Redo() ServiceData {
-	i := *counter + 1
-	if i <= len(dataHistoryList) {
-		*counter = i
-		return dataHistoryList[i]
+	if current+1 < len(snapshots) {
+		current++
 	}
-	return dataHistoryList[*counter]
+	return snapshots[current]
 }
 
 func Start() {
