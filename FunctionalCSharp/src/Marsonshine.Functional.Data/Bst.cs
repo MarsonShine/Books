@@ -86,9 +86,34 @@
         public static Tree<R> Map<T, R>(this Tree<T> tree, Func<T, R> f)
             where T : IComparable<T>
             where R : IComparable<R>
-            => tree.Match(
-                () => Empty<R>(),
-                (left, value, right) => Node(left.Map(f), f(value), right.Map(f))
-                );
+        {
+            var values = new List<R>();
+            bool inOrder = true;
+            Tree<R> Project(Tree<T> source) => source.Match(Empty<R>, (left, value, right) =>
+            {
+                var mappedLeft = Project(left);
+                var key = f(value);
+                if (values.Count > 0 && values[^1].CompareTo(key) >= 0)
+                    inOrder = false;
+                values.Add(key);
+                return Node(mappedLeft, key, Project(right));
+            });
+
+            var mapped = Project(tree);
+            if (inOrder) return mapped;
+
+            // Add in traversal order so compare-equal keys keep their first value, as in Insert.
+            var unique = new SortedSet<R>();
+            foreach (var key in values) unique.Add(key);
+            var sorted = unique.ToArray();
+            return Balanced(0, sorted.Length);
+
+            Tree<R> Balanced(int start, int end)
+            {
+                if (start == end) return Empty<R>();
+                int middle = start + (end - start) / 2;
+                return Node(Balanced(start, middle), sorted[middle], Balanced(middle + 1, end));
+            }
+        }
     }
 }

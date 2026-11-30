@@ -61,3 +61,13 @@ var nums = '1,2,3,4,5,6,7'.Split(',')	// Array<string>
 Tr<T> -> (T -> A<R>) -> A<Tr<R>>
 
 即：IEnumerable<string> -> (T -> Option<R>) -> Option<IEnumerable<R>>
+
+## 搜索树映射
+
+`Tree.Map` 按原树的中序顺序对每个值调用一次映射函数。严格递增的结果沿用原树形状。对 `1, 2, 3` 取负数后，新树按 `-3, -2, -1` 枚举，三个值都可以用 `Contains` 查到。目标键按 `CompareTo` 比较，相等时保留先映射出的值。
+
+完整实现见 [Bst.cs](src/Marsonshine.Functional.Data/Bst.cs)。在仓库根目录运行以下命令可验证映射、查找、去重和原树不变性。
+
+```sh
+dotnet run --project FunctionalCSharp/tests/BstMapChecks -c Release -p:RestoreSources=https://api.nuget.org/v3/index.json
+```

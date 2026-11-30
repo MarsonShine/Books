@@ -1,10 +1,12 @@
 # 当前任务
 
-Status: in_progress
-Task: T-COMBINATION-BST
-Next: 分别复现并验证组合枚举、搜索树映射的修复。
+Status: idle
+Task: none
+Next: 等待下一项任务。
 
 ## 最近完成
+
+2026-11-30 修复第 6 章组合枚举的范围和 FunctionalCSharp 搜索树映射后的查找（`T-COMBINATION-BST`）。两个独立回归项目的命令和结果见[验收记录](../status.md)。
 
 2026-11-30 修复 Go 设计模式的三处状态转换、不可变双端队列和 C# 异步重试与异常示例（`T-SAMPLE-REGRESSIONS`）。复现方式、回归结果与提交见[验收记录](../status.md)。
 

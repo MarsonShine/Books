@@ -1,12 +1,13 @@
 # 当前状态
 
 更新：2026-11-30
-Status: in_progress
-Task: T-COMBINATION-BST
-Next: 集成两个模块的修复和回归测试。
+Status: idle
+Task: none
+Next: 等待下一项任务。
 
 ## 2026-11-30 第 6 章组合枚举与搜索树映射
 
+- FunctionalCSharp 的 `Tree.Map` 原先只替换键值，取负后能枚举到 `-1` 却查不到它。新版保持中序求值，每个源值只映射一次。保序时保留原形状，乱序或碰撞时按目标键的比较规则重建。用 `dotnet run -c Release --project FunctionalCSharp/tests/BstMapChecks` 验证了取负查找、跨类型键去重、原树与恒等映射形状、空树和后续插入。两个模块均已接入示例回归工作流。本机还原使用 `RestoreSources=https://api.nuget.org/v3/index.json`。
 - 第 6 章的迭代枚举原先把末位上限写作 `k + 1`，`7 选 2` 回归实得 6 组。改用 `n - 1` 后得到 21 组；`3 选 3` 得到 1 组，`2 选 4` 得到 0 组。迭代与递归实现均已逐项与升序位掩码表示的子集比对，覆盖空组合、不可选范围、顺序和结果快照；计数也验证了超过有符号 64 位的大数。验收命令为 `dotnet run -c Release --project Fabulous-Adventures-In-Data-Structures/tests/Chapter6.CombinationChecks`，第 6 章默认示例仍输出原有的 15 组。
 
 ## 2026-11-30 示例回归（T-SAMPLE-REGRESSIONS）
