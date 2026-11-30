@@ -50,11 +50,11 @@ P/Invoke 方法，即使用 DllImport 特性标记的方法。
 
 **EEImpl**
 
-由运行时提供实现的委托方法（Invoke、BeginInvoke、EndInvoke）。参见 [ECMA 335 Partition II - Delegates](../../../project/dotnet-standards_cn.md)。
+由运行时提供实现的委托方法（Invoke、BeginInvoke、EndInvoke）。参见 [ECMA 335 Partition II - Delegates](https://github.com/dotnet/runtime/blob/main/docs/project/dotnet-standards.md)。
 
 **Array**
 
-由运行时提供实现的数组方法（Get、Set、Address）。参见 [ECMA Partition II – Arrays](../../../project/dotnet-standards_cn.md)。
+由运行时提供实现的数组方法（Get、Set、Address）。参见 [ECMA Partition II – Arrays](https://github.com/dotnet/runtime/blob/main/docs/project/dotnet-standards.md)。
 
 **ComInterop**
 

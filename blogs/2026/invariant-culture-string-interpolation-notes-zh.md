@@ -1,6 +1,6 @@
 # 用 `[InterpolatedStringHandler]` 实现固定区域性的字符串插值
 
-> 原文：[Invariant culture string interpolation with [InterpolatedStringHandler]](https://andrewlock.net/invariant-culture-string-interpolation-with-interpolatedstringhandler/)
+> 中文译文，译自 [Invariant culture string interpolation with [InterpolatedStringHandler]](https://andrewlock.net/invariant-culture-string-interpolation-with-interpolatedstringhandler/)
 > 作者：Andrew Lock　|　发布于 2026 年 11 月 24 日　|　约 12 分钟阅读
 
 这篇文章讲怎么用自定义的 `[InterpolatedStringHandler]`，让字符串插值（比如 `$"My value is {value}"`）按固定区域性（invariant culture）来格式化。很多场景下这一点很关键，比如日志和其他遥测，或者在几种格式之间来回转换（round trip）的时候。

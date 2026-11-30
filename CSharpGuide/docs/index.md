@@ -4,9 +4,9 @@
 
 ## 语言版本特性
 
-- [C# 7.0](7.0/)
-- [C# 8.0](8.0/)
-- [C# 10.0](10.0/)
+- C# 7.0 · [元组与值元组](7.0/TupleVSValueTuple.md) · [深入理解 ValueTask](7.0/understanding-task-valuetask.md)
+- C# 8.0 · [异步流](8.0/AsyncStream.md) · [接口默认实现](8.0/InterfaceDefaultMethod.md) · [可空引用类型](8.0/Nullable-Refference.md)
+- [C# 10.0 语言特性](10.0/csharp10.md)
 - [C# 15：联合类型、封闭类型层次与扩展索引器](../dotnet11-features/docs/csharp15.md)
 - [C# 15 实战：两个 .NET 11 仓库的改造记录](../dotnet11-features/docs/csharp15/index.md)
 
@@ -20,7 +20,7 @@
 ## 扩展主题
 
 - [.NET 11 学习示例](../dotnet11-features/README.md)含运行命令和代码入口，可按[特性地图](../dotnet11-features/docs/release-map.md)查找运行时、基础库、Web、EF Core 和 SDK 专题。
-- [Roslyn 编译器](roslyn/)
-- [Source Generators](sourcegenerators/)
-- [诊断工具](diagnostics/)
+- [Roslyn 编译器](roslyn/README.md)
+- [Source Generators](sourcegenerators/README.md)
+- 诊断工具 · [诊断端口](diagnostics/diagnostic-port.md) · [转储](diagnostics/dumps/readme.md) · [日志与跟踪](diagnostics/logging-tracing/readme.md) · [指标](diagnostics/metrics/readme.md)
 

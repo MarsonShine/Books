@@ -1,132 +1,112 @@
-## Parallel开发
+# 并行开发基础
 
-### Parallel.Invoke
+本章演示怎样把一段计算分给多个任务，以及调用方何时能拿到完整结果。使用现代 .NET SDK 时，可以在仓库根目录运行 `python ConcurrencyInCSharpCookbook/check_examples.py`，一次验证并行和数据流两章。已安装 .NET Core 2.1 运行时的读者也可以单独运行本章：
 
-用户：要调用一批方法，并且方法之间大多是独立的
+```sh
+dotnet run --project ConcurrencyInCSharpCookbook/03ParallerBasic -p:RestoreSources=https://api.nuget.org/v3/index.json
+```
 
-```c#
-static void ProcessArray (double[] array) {
-    Parallel.Invoke (
-        () => ProcessPartialArray (array, 0, array.Length / 2),
-        () => ProcessPartialArray (array, array.Length / 2, array.Length)
-    );
+本章的完整代码见 [Program.cs](Program.cs)。
+
+## Parallel.Invoke
+
+如果两个操作彼此独立，可以交给 `Parallel.Invoke`，调用会等到它们都完成。这个例子把数组分成前后两段，分别将各自的元素乘以 2。长度为奇数时，后半段多处理一个元素。
+
+```csharp
+static void ProcessArray(double[] array) {
+    int middle = array.Length / 2;
+    Parallel.Invoke(
+        () => ProcessPartialArray(array, 0, middle),
+        () => ProcessPartialArray(array, middle, array.Length));
 }
 
-private static void ProcessPartialArray(double[] array, int begin, int end)
-{
-    //密集型计算
+static void ProcessPartialArray(double[] array, int begin, int end) {
+    for (int i = begin; i < end; i++)
+        array[i] *= 2;
 }
 ```
 
-当无法确定并行调用数量，在运行时才知道具体并行执行的操作等可以用到委托传参
+如果工作项的数量直到运行时才知道，可以把委托放进数组，再传给 `Invoke`。下面的方法重复同一操作 20 次，委托共享的可变状态需要调用方保护。默认入口使用 `Interlocked.Increment` 计数。
 
-```c#
-public static void DoAction20Times(Action action){
-  	var times = Enumerable.Repeat(action, 20).ToArray();
-  	Parallel.Invoke(times);
+```csharp
+public static void DoAction20Times(Action action, CancellationToken token) {
+    Action[] actions = Enumerable.Repeat(action, 20).ToArray();
+    Parallel.Invoke(new ParallelOptions { CancellationToken = token }, actions);
 }
 ```
 
-可以在执行期间取消操作
+运行时传入已取消的令牌会抛出 `OperationCanceledException`。如果执行途中才取消，已经启动的委托可以继续执行。需要提前结束的长任务可以在委托内部也检查同一个令牌。
 
-```c#
-public static void DoAction20Times(Action action, CancellationToken token){
-  	var times = Enumerable.Repeat(action, 20).ToArray();
-  	Parallel.Invoke(
-		new ParallelOption { CancellationToken = token },
-		times
-	);
+## 并行聚合
+
+对一组数求和时，每个分区可以先求自己的小计，再合并结果。使用 `Parallel.ForEach` 时，只有合并小计才需要同步。
+
+```csharp
+static int ParallelSum(IEnumerable<int> values) {
+    int total = 0;
+    Parallel.ForEach(values, () => 0,
+        (item, state, subtotal) => subtotal + item,
+        subtotal => Interlocked.Add(ref total, subtotal));
+    return total;
 }
 ```
 
-> 注意：数据小，并且每个逻辑元素（action）运算能力不能过大，执行的时间不能过长， 当高请求情况时，CPU极速上升，发热宕机都是有可能的。
+PLINQ 的 `Aggregate` 也支持分区内累加、合并分区、生成最终结果。这里用 0 作初始值，两个累加函数都是加法。输入 1、2、3、4，结果是 10。
 
-在执行运行时，发现输入一次数据要执行一个方法，这时 `Invoke` 就不合适，而是`ForEach` ，而当输入数据执行之后有输出，那么 `PLINQ` 就合适一些。
-
-### Parallel.Aggregate
-
- 在并行操作结束时，需要聚合结果，累加求和或求平均值
-
-```c#
-static int ParallelSumByAggregate(IEnumerable<int> values){
-  	return values.AsParallel()
-      	.Aggregate(
-      	seed: 0,
-    	func: (sum, item) =>  item + sum;
-    );
+```csharp
+static int ParallelSumByAggregate(IEnumerable<int> values) {
+    return values.AsParallel().Aggregate(
+        0,
+        (subtotal, item) => subtotal + item,
+        (left, right) => left + right,
+        total => total);
 }
 ```
 
-### Task
+只需要整数总和时，可以直接用 PLINQ 的 `Sum`。
 
-一个任务处理一个问题（遍历二叉树），在这个任务中又可以分成两个独立的任务（遍历左节点和遍历右节点），这时就可以用父子任务
-
-```c#
-static void Parent(){
-  	Task.Factory.StartNew(
-        action: () => HandleBinaryTree(),
-        cancellationToken: CancellationToken.None,
-        creationOptions: CreationOptions.None,
-        scheduler: TaskScheduler.Default
-    );
-}
-static void HandleBinaryTree(){
-  	var t1 = Task.Factory.StartNew(
-        action: () => leftNode,
-        cancellationToken: CancellationToken.None,
-        creationOptions: CreationOptions.AttachedParent,
-        scheduler: TaskScheduler.Default
-    );
-  	var t2 = Task.Factory.StartNew(
-        action: () => rightNode,
-        cancellationToken: CancellationToken.None,
-        creationOptions: CreationOptions.AttachedParent,
-        scheduler: TaskScheduler.Default
-    );
-}
-```
-
-这样就能三个任务独立运行， `CreationOptions.AttachedParent` 是把任务附加到父任务上。如果 parent() 函数要等待所有的子任务运行结束后继续执行，那么就可以在 `HandlebinanryTree()` 函数 await 另一个线程即可，或者是阻塞，那么只需要在上述代码最后加上
-
-```c#
-await SomeElseTask();
-//或者
-Task.WaitAll(new Task[2] {t1, t2});
-```
-
-`Task.WaitAll` : 等待一批次任务全部完成（存在堵塞）
-
-`Task.WaitAny` : 等待一批次任务中任务一个任务完成退出（阻塞）
-
-`Task.WhenAll` : 等待一批次任务全部完成，并返回新的任务（不堵塞）
-
-`Task.WhenAny` : 等待一批次任务中任意一个任务完成并返回新的任务（不堵塞）
-
-### PLinq
-
-PLinq适用于对一批数据并行处理，并返回全新的一批新数据，或者对数据进行统计。使用方式根 Linq 几乎是一模一样的。
-
-PLinq非常适用于数据流（DataFlow）的操作，一个数据队列作为输入，一个数据队列作为输出。下面这个例子就是在队列集合中每个元素都乘以2
-
-```c#
-static IEnumerable<int> MultiplyBy2(IEnumerable<int> values){
-    return values.AsParallel().Select(item => item * 2);
-}
-```
-
-因为并行运行期间，在没有特殊手段做处理，原来数据的顺序肯定会发生变化，所以我们要在保持逻辑的情况下还要保持顺序，那我们可以这样
-
-```c#
-static IEnumerable<int> MultiplyBy2(IEnumerable<int> values){
-    return values.AsParallel().AsOrdered().Select(item => item * 2);
-}
-```
-
-数据汇总
-
-```c#
-static int MultiplyBy2(IEnumerable<int> values){
+```csharp
+static int ParallelSumByLinq(IEnumerable<int> values) {
     return values.AsParallel().Sum();
 }
 ```
 
+## 父任务和附加子任务
+
+遍历二叉树时，左右子树可以交给不同任务。下面用两个计数操作演示它们和父任务的关系。父任务没有设置 `DenyChildAttach`，在它的委托内创建的两个任务都指定了 `AttachedToParent`。即使父任务的委托先返回，调用方的 `await parent` 也要等到两个子任务都完成，最终读到 2。
+
+```csharp
+static async Task<int> ParentTask() {
+    int completed = 0;
+    Task parent = Task.Factory.StartNew(() => {
+        for (int i = 0; i < 2; i++) {
+            Task.Factory.StartNew(() => Interlocked.Increment(ref completed),
+                CancellationToken.None, TaskCreationOptions.AttachedToParent,
+                TaskScheduler.Default);
+        }
+    }, CancellationToken.None, TaskCreationOptions.None, TaskScheduler.Default);
+
+    await parent;
+    return completed;
+}
+```
+
+如果手中已经持有一组独立任务，可以用 `await Task.WhenAll(tasks)` 等待整组完成，或用 `await Task.WhenAny(tasks)` 取得最先完成的任务，再等待它以观察其结果或异常。`Task.WaitAll` 和 `Task.WaitAny` 会阻塞调用线程。
+
+## PLINQ 的输出顺序
+
+当每个输入都要产生一个结果时，可以用 `Select`。如果读者需要按输入顺序获取结果，在 `AsParallel()` 后调用 `AsOrdered()`。无序查询的结果有时恰好与输入同序，调用方不能依赖这一点。
+
+```csharp
+static IEnumerable<int> MultiplyBy2(IEnumerable<int> values, bool keepOrder) {
+    var query = values.AsParallel();
+    if (keepOrder) query = query.AsOrdered();
+    return query.Select(item => item * 2);
+}
+```
+
+默认入口的有序示例输出 `2, 4, 6, 8`。
+
+## 验证两章示例
+
+在仓库根目录运行 `python ConcurrencyInCSharpCookbook/check_examples.py` 会构建本章与[数据流基础](../04DataFlow/README.md)，比对 README 中展示的每段 C# 代码，再核对程序输出和退出行为。验证使用 Python 3.7 或更高版本和现代 .NET SDK，已在 SDK 11.0.100 上运行。首次还原需要 nuget.org。未安装 .NET Core 2.1 运行时时，脚本允许程序集在已安装的较高主版本运行。

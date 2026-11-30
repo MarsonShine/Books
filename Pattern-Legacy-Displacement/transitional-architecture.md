@@ -16,21 +16,21 @@
 
 在老系统迁移的情况下，这个脚手架由软件组件组成，这些组件有助于或使当前进化步骤朝着目标架构建立起来。就像脚手架一样，这些软件组件在达到目标架构后就不再需要，必须被移除。
 
-一次性替换大型遗留单体是危险的，我们可以通过分阶段替换来提高业务安全性。我们可以通过使用[提取价值流](extract-value-streams.md)和[提取产品线](extract-product-lines.md)等模式来实现这一点。为了做到这一点，我们需要将单体分解成多个部分，这就需要在单体中引入**接缝**将其分开。引入接缝以将单体分成多个部分的组件称为过渡性架构，因为它们一旦被移除就必然会消失，而且对于单体履行其现有职责来说也不是必需的。
+一次性替换大型遗留单体是危险的，我们可以通过分阶段替换来提高业务安全性。我们可以通过使用[提取价值流](https://martinfowler.com/articles/patterns-legacy-displacement/extract-value-streams.html)和[提取产品线](extract-product-lines.md)等模式来实现这一点。为了做到这一点，我们需要将单体分解成多个部分，这就需要在单体中引入**接缝**将其分开。引入接缝以将单体分成多个部分的组件称为过渡性架构，因为它们一旦被移除就必然会消失，而且对于单体履行其现有职责来说也不是必需的。
 
 > 接缝是在建筑学领域的术语，指物体接合处的缝隙，接缝就是将多个部件导致的缝隙链接起来。
 
-我们可以通过查看单体的各个部分如何相互通信来引入接缝，并在其中放置一个修改通信路径以将流量引向其他元素的组件。[事件拦](event-interception.md)截通过事件通信来实现这一点，而[分支抽象](https://martinfowler.com/articles/patterns-legacy-displacement/event-interception.html)通过 API 实现这一点。当我们创建这些接缝时，我们可以引入[传统模拟](legacy-mimic.md)来引入新的组件到遗留通信流程中。
+我们可以通过查看单体的各个部分如何相互通信来引入接缝，并在其中放置一个修改通信路径以将流量引向其他元素的组件。[事件拦截](https://martinfowler.com/articles/patterns-legacy-displacement/event-interception.html)通过事件通信来实现这一点，而[分支抽象](https://martinfowler.com/bliki/BranchByAbstraction.html)通过 API 实现这一点。当我们创建这些接缝时，我们可以引入[传统模拟](legacy-mimic.md)来引入新的组件到遗留通信流程中。
 
-与遗留系统直接访问数据的挑战是最大的问题之一。如果可能的话，通过采用[仓库模式](https://martinfowler.com/eaaCatalog/repository.html)来替换直接的数据访问是明智的做法。但当我们无法这样做时，我们需要复制系统的状况。[传统模拟](legacy-mimic.md)和[事件拦截](event-interception.md)在这种情况下都是有用的。
+与遗留系统直接访问数据的挑战是最大的问题之一。如果可能的话，通过采用[仓库模式](https://martinfowler.com/eaaCatalog/repository.html)来替换直接的数据访问是明智的做法。但当我们无法这样做时，我们需要复制系统的状况。[传统模拟](legacy-mimic.md)和[事件拦截](https://martinfowler.com/articles/patterns-legacy-displacement/event-interception.html)在这种情况下都是有用的。
 
 下表是过渡性架构所使用的通用模式：
 
 | use                                           | patterns                                                     |
 | :-------------------------------------------- | :----------------------------------------------------------- |
-| 创建接缝                                      | [事件过滤](event-interception.md)<br>[传统模拟](legacy-mimic.md)<br>[分支抽象](https://martinfowler.com/bliki/BranchByAbstraction.html)<br>[仓储](https://martinfowler.com/eaaCatalog/repository.html)<br>[防腐层](https://martinfowler.com/bliki/DomainDrivenDesign.html) |
+| 创建接缝                                      | [事件过滤](https://martinfowler.com/articles/patterns-legacy-displacement/event-interception.html)<br>[传统模拟](legacy-mimic.md)<br>[分支抽象](https://martinfowler.com/bliki/BranchByAbstraction.html)<br>[仓储](https://martinfowler.com/eaaCatalog/repository.html)<br>[防腐层](https://martinfowler.com/bliki/DomainDrivenDesign.html) |
 | 复制状态: new ➔ old ("Keeping the lights on") | [传统模拟](legacy-mimic.md) (服务消费模拟)                   |
-| 复制状态: state: old ➔ new                    | [传统模拟](legacy-mimic.hmd) (服务提供端模拟)<br>[事件过滤](event-interception.md) |
+| 复制状态: state: old ➔ new                    | [传统模拟](legacy-mimic.md) (服务提供端模拟)<br>[事件过滤](https://martinfowler.com/articles/patterns-legacy-displacement/event-interception.html) |
 
 即使有了明确的目标架构，也有很多途径可以到达目的地。团队可以采取的每种不同路径都可以通过不同的过渡架构来实现，或者需要建立不同的过渡架构。在这种情况下，我们需要对每种路径进行成本/效益分析，分析要足够详细，以便了解它是否会对选择产生影响。
 
@@ -44,7 +44,7 @@
 
 软件中的这种权衡因时间价值的重要性而被放大。如果企业需要一个新的面板，将被取代的旧系统中的现有数据与新系统中的数据整合在这个面板中，那么在新面板中建立一个网关，将旧系统中的数据读取并转换成面板所需的格式，就能更快地实现这一目标。一旦旧系统被移除，这个网关就会被丢弃，但在替换发生前的一段时间内，集成面板的价值可能远远超过创建它的成本。如果比较结果接近，我们还应该考虑传统系统被替代的时间比预期长的可能性。
 
-过渡架构的第二个价值在于它如何降低传统替代的风险。在客户管理系统中添加[事件拦截](event-interception.md)功能需要一定的构建成本，但一旦构建完成，就可以逐步迁移客户（如使用[提取产品线](extract-product-lines.md)或[提取价值流](extract-value-streams.md)）。迁移客户子集可降低迁移过程中出现严重问题的几率，并可减少出现问题时的影响。此外，如果出现真正严重的问题，事件拦截也能轻松恢复到以前的状态。
+过渡架构的第二个价值在于它如何降低传统替代的风险。在客户管理系统中添加[事件拦截](https://martinfowler.com/articles/patterns-legacy-displacement/event-interception.html)功能需要一定的构建成本，但一旦构建完成，就可以逐步迁移客户（如使用[提取产品线](extract-product-lines.md)或[提取价值流](https://martinfowler.com/articles/patterns-legacy-displacement/extract-value-streams.html)）。迁移客户子集可降低迁移过程中出现严重问题的几率，并可减少出现问题时的影响。此外，如果出现真正严重的问题，事件拦截也能轻松恢复到以前的状态。
 
 通常情况下，团队在进行遗留迁移时应始终考虑过渡架构，并集思广益，以不同的方式构建一些临时软件来实现这些优势。然后，团队应根据构建这种短期软件的成本，评估增加价值实现时间和降低风险所带来的好处。我们认为，很多人会对临时软件的成本回报率之高感到惊讶。
 

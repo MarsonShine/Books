@@ -15,7 +15,7 @@
 
 - [仪表化教程](metrics-instrumentation.md) — 如何用代码创建新的指标。
 - [收集教程](metrics-collection.md) — 如何在 app 中存储和展示指标数据。
-- [内建指标](available-counters.md) — 发现那些 .NET 运行时库中的已经使用的指标。
+- [内建指标](https://learn.microsoft.com/zh-cn/dotnet/core/diagnostics/built-in-metrics) — 发现那些 .NET 运行时库中的已经使用的指标。
 - [比较指标 APIs](compare-metric-apis.md)
 - [EventCounters](event-counters.md) — 学习什么是 EventCounters、如何实现它以及如何消费它。
 

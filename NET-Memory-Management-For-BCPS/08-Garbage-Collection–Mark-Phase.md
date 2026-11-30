@@ -673,7 +673,7 @@ call (JitApp.Program.DoCheck(System.WeakReference))
 
 如第5章详述，在进行第0代或第1代GC时，需要包含从老对象到新对象的引用（见图5-8）。这一步骤涉及遍历跨代记忆集中存储的对象引用——通过卡片机制（card mechanism）。第5章描述的卡字（Card words）和卡束（Card bundles）有助于快速识别存储此类引用的内存区域。这些被称为GC内部根，因为它们并非来自用户代码。
 
-> 卡字和卡束相关知识，详见：[内存分区](Memory-Partitioning.md#卡束（Card Bundles）)
+> 卡字和卡束相关知识，详见：[内存分区](05-Memory-Partitioning.md#card-bundles)
 
 卡片扫描包含以下直接步骤：
 

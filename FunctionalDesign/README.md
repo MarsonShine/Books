@@ -2,7 +2,7 @@
 
 ## [1.函数式基础](01-Functional Basics.md)
 
-## [2.比较分析](Comparative Analysis.md)
+## [2.比较分析](02-Comparative%20Analysis.md)
 
 ## [3.函数式设计](03-Functional Design.md)
 

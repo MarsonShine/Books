@@ -1,3 +1,9 @@
+# 用 C# 编写 .NET 垃圾回收器（第 5 部分）：解析 GCDesc，找出对象引用
+
+译自 Kevin Gosse 的[英文原文](https://minidump.net/writing-a-net-gc-in-c-part-5/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [上一篇：遍历托管堆](writing-a-net-gc-in-c-part-4.md) · [下一篇：实现标记与清扫（英文原文）](https://minidump.net/writing-a-net-gc-in-c-part-6/) · [继续读中文：标记句柄](../2026/Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%207%20Marking%20handles.md)
+
 这是我们用 C# 编写 .NET 垃圾收集器之旅的第五部分。在前一篇文章中，我们已经开始为实现标记阶段奠定基础，并学习了如何遍历托管堆。接下来，我们需要学习如何遍历引用，以便标记可到达的对象，并推断出哪些对象可以被收集。
 
 要遍历引用，我们需要两样东西：

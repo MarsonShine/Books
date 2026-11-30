@@ -14,7 +14,7 @@
 
 虽然利用现有的硬件和操作系统标准通常是一件好事，但它的缺点是将规范绑定到了现有标准的抽象级别。例如，今天没有任何通用的操作系统具有垃圾回收堆的概念。因此，无法使用现有的标准来描述一个利用垃圾回收的接口（例如，来回传递字符串，而不必担心谁负责删除它们）。同样，典型的可执行文件格式只提供了足够运行程序的信息，但没有足够的信息让编译器将其他二进制文件绑定到该可执行文件。例如，C++ 程序通常使用标准库（在 Windows 上称为 msvcrt.dll），其中包含大部分通用功能（如 printf），但仅有该库的存在是不够的。如果没有与之配套的头文件（如 stdio.h），程序员就无法使用该库。因此，现有的可执行文件格式标准不能同时用于描述可以运行的文件格式和指定使程序完整所需的其他信息或二进制文件。
 
-CLR 通过定义一个包含程序完整生命周期所需细节的[非常完整的规范][https://github.com/dotnet/runtime/blob/main/docs/project/dotnet-standards.md]（由 ECMA 标准化）解决了这些问题，从构建和绑定到部署和执行。因此，除此之外，CLR 还指定了：
+CLR 通过定义一个包含程序完整生命周期所需细节的[非常完整的规范][ecma-spec]（由 ECMA 标准化）解决了这些问题，从构建和绑定到部署和执行。因此，除此之外，CLR 还指定了：
 
 - 一个具有自己指令集（称为公共中间语言 (CIL)）的感知 GC 的虚拟机，用于指定程序执行的基本操作。这意味着 CLR 不依赖于特定类型的 CPU。
 - 用于程序声明（例如类型、字段、方法等）的丰富元数据表示，以便生成其他可执行文件的编译器拥有从“外部”调用功能所需的信息。
@@ -85,7 +85,7 @@ CLR 通过定义一个包含程序完整生命周期所需细节的[非常完整
 
 这意味着 CLR 需要_几乎_一直在跟踪对 GC 堆的_所有_引用。由于 GC 引用可能驻留在机器寄存器、局部变量、静态变量或其他字段中，因此有相当多的内容需要跟踪。这些位置中最麻烦的是机器寄存器和局部变量，因为它们与用户代码的实际执行密切相关。实际上，这意味着操作 GC 引用的_机器码_还有另一个要求：它必须跟踪它使用的所有 GC 引用。这意味着编译器需要做一些额外的工作来发出指令来跟踪这些引用。
 
-要了解更多信息，请查看 [垃圾回收器设计文档](garbage-collection.md)。
+要了解更多信息，请查看 [垃圾回收器设计文档](garbage-collection_cn.md)。
 
 ## “托管代码”的概念
 
@@ -250,9 +250,9 @@ CLR 从一开始就充分预见到：托管代码需要支持多线程程序。�
 - [维基百科 CLR 条目](http://en.wikipedia.org/wiki/Common_Language_Runtime)
 - [ECMA 公共语言基础设施 (CLI) 标准][ecma-spec]
 - [.NET 框架设计指南](http://msdn.microsoft.com/en-us/library/ms229042.aspx)
-- [CoreCLR 仓库文档](README.md)
+- [CoreCLR 仓库文档](https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/botr/README.md)
 
 [clr]: http://msdn.microsoft.com/library/8bs2ecf4.aspx
-[ecma-spec]: ../../../project/dotnet-standards.md
+[ecma-spec]: https://github.com/dotnet/runtime/blob/main/docs/project/dotnet-standards.md
 [cil-spec]: http://download.microsoft.com/download/7/3/3/733AD403-90B2-4064-A81E-01035A7FE13C/MS%20Partition%20III.pdf
 [fx-design-guidelines]: http://msdn.microsoft.com/en-us/library/ms229042.aspx

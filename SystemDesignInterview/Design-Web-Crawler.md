@@ -68,8 +68,7 @@
 
 ## 高层设计
 
-一旦需求明确，我们就会进入高层设计。受以前关于网络抓取的研究[4](Heydon A., Najork M. Mercator: A scalable, extensible web crawler World Wide Web, 2
-(4) (1999), pp. 219-229)[5](http://infolab.stanford.edu/~olston/publications/crawling_survey.pdf)的启发，我们提出了一个高层设计，如图 9-2 所示。
+一旦需求明确，我们就会进入高层设计。受以前关于网络抓取的研究[^mercator][^web-crawling]的启发，我们提出了一个高层设计，如图 9-2 所示。
 
 ![](./asserts/9-2.jpg)
 
@@ -103,7 +102,7 @@ HTML下载器从互联网上下载网页。这些 URL 是由 URL Frontier 提供
 
 ### 可视内容？
 
-[在线研究](https://tinyurl.com/y6tmh55y)显示，29% 的网页是重复的内容，这可能导致同一内容被多次存储。我们引入了"可视内容"数据结构，以消除数据的冗余，缩短处理时间。它有助于检测以前存储在系统中的新内容。为了比较两个 HTML 文档，我们可以逐个字符进行比较。然而，这种方法既慢又费时，特别是当涉及到数十亿的网页时。完成这项任务的一个有效方法是比较两个网页的哈希值[7](Rabin M.O., et al. Fingerprinting by random polynomials Center for Research in Computing Techn., Aiken Computation Laboratory, Univ. (1981))。
+[在线研究](https://tinyurl.com/y6tmh55y)显示，29% 的网页是重复的内容，这可能导致同一内容被多次存储。我们引入了"可视内容"数据结构，以消除数据的冗余，缩短处理时间。它有助于检测以前存储在系统中的新内容。为了比较两个 HTML 文档，我们可以逐个字符进行比较。然而，这种方法既慢又费时，特别是当涉及到数十亿的网页时。完成这项任务的一个有效方法是比较两个网页的哈希值[^rabin]。
 
 ### 内容存储
 
@@ -127,7 +126,7 @@ URL 过滤器排除了某些内容类型、文件扩展名、错误链接和"黑
 
 "URL Seen?"是一个数据结构，用于跟踪之前被访问过的或已经在 Frontier 中的 URL。"URL Seen?"有助于避免多次添加相同的 URL，因为这可能会增加服务器负载并导致潜在的无限循环。
 
-布隆过滤器和哈希表是实现"URL Seen?"组件的常用技术。我们不会在这里介绍布隆过滤器和哈希表的详细实现。欲了解更多信息，请参考参考资料[4](Heydon A., Najork M. Mercator: A scalable, extensible web crawler World Wide Web, 2(4) (1999), pp. 219-229)[8](B. H. Bloom, "Space/time trade-offs in hash coding with allowable errors,"Communications of the ACM, vol. 13, no. 7, pp. 422–426, 1970.)。
+布隆过滤器和哈希表是实现"URL Seen?"组件的常用技术。我们不会在这里介绍布隆过滤器和哈希表的详细实现。欲了解更多信息，请参考参考资料[^mercator][^bloom]。
 
 ### URL 存储
 
@@ -181,7 +180,7 @@ BFS 通常被网络爬虫使用，由先进先出（FIFO）队列实现。在先
 
 ### URL Frontier
 
-URL Frontier 有助于解决这些问题。URL Frontier 是一个数据结构，存储要下载的 URL。URL Frontier 是确保礼貌性、URL 优先性和新鲜度的一个重要组成部分。在参考资料中提到了一些关于 URL Frontier 的值得注意的论文[5](http://infolab.stanford.edu/~olston/publications/crawling_survey.pdf)[9](https://www.ics.uci.edu/~lopes/teaching/cs221W12/slides/Lecture05.pdf)。这些论文的结论如下：
+URL Frontier 有助于解决这些问题。URL Frontier 是一个数据结构，存储要下载的 URL。URL Frontier 是确保礼貌性、URL 优先性和新鲜度的一个重要组成部分。在参考资料中提到了一些关于 URL Frontier 的值得注意的论文[^web-crawling][^lecture]。这些论文的结论如下：
 
 #### 礼貌性（Politeness）
 
@@ -209,8 +208,7 @@ URL Frontier 有助于解决这些问题。URL Frontier 是一个数据结构，
 
 一个关于苹果产品的讨论论坛上的随机帖子与苹果主页上的帖子具有非常不同的权重。尽管它们都有"苹果"这个关键词，但爬虫首先抓取苹果主页是明智之举。
 
-我们根据有用性来确定 URL 的优先级，有用性可以通过 [PageRank](L. Page, S. Brin, R. Motwani, and T. Winograd, "The PageRank citation
-ranking: Bringing order to the web," Technical Report, Stanford University,1998.)、网站流量、更新频率等来衡量。"Prioritizer"是处理 URL 优先级的组件。关于这个概念的深入信息，请参考参考资料[5][10]。
+我们根据有用性来确定 URL 的优先级，有用性可以通过 PageRank[^pagerank]、网站流量、更新频率等来衡量。"Prioritizer"是处理 URL 优先级的组件。关于这个概念的深入信息，请参考参考资料[^web-crawling][^pagerank]。
 
 图 9-7 显示了管理 URL 优先权的设计。
 
@@ -241,7 +239,7 @@ ranking: Bringing order to the web," Technical Report, Stanford University,1998.
 
 #### 存储 URL Frontier
 
-在现实世界的搜索引擎抓取中，URL Frontier 中的 URL 数量可能是数以亿计的[4]。把所有的东西都放在内存中既不耐用也不可以扩展。把所有东西都放在磁盘里也不可取，因为磁盘的速度很慢；而且它很容易成为爬虫的瓶颈。
+在现实世界的搜索引擎抓取中，URL Frontier 中的 URL 数量可能是数以亿计的[^mercator]。把所有的东西都放在内存中既不耐用也不可以扩展。把所有东西都放在磁盘里也不可取，因为磁盘的速度很慢；而且它很容易成为爬虫的瓶颈。
 
 我们采用了一种混合方法。大部分的 URL 都存储在磁盘上，所以存储空间不是问题。为了减少从磁盘读取和向磁盘写入的成本，我们在内存中维护缓冲区，用于 enqueue/dequeue 操作。缓冲区中的数据会定期写入磁盘。
 
@@ -315,7 +313,7 @@ Robots.txt，称为 Robots 排除协议，是网站用来与爬虫沟通的标�
 
 1. #### 冗余的内容
 
-  如前所述，近 30% 的网页是重复的。哈希值或校验和有助于检测重复内容[11](Burton Bloom. Space/time trade-offs in hash coding with allowable errors.Communications of the ACM, 13(7), pages 422--426, July 1970.[)。
+  如前所述，近 30% 的网页是重复的。哈希值或校验和有助于检测重复内容[^bloom]。
 
 2. #### 蜘蛛陷阱（Spider traps）
 
@@ -335,8 +333,7 @@ Robots.txt，称为 Robots 排除协议，是网站用来与爬虫沟通的标�
 
   > 这点可以通过可以执行 Javascript 的组件，如 [Selenium](https://www.selenium.dev/)
 
-- 过滤掉不需要的页面：在有限的存储容量和抓取资源下，反垃圾邮件组件有利于过滤掉低质量和垃圾邮件的页面[13](T. Urvoy, T. Lavergne, and P. Filoche, "Tracking web spam with hidden stylesimilarity," in Proceedings of the 2nd International Workshop on Adversarial Information
-  Retrieval on the Web, 2006.[) [14](H.-T. Lee, D. Leonard, X. Wang, and D. Loguinov, "IRLbot: Scaling to 6 billion pagesand beyond," in Proceedings of the 17th International World Wide Web Conference, 2008.[)。
+- 过滤掉不需要的页面：在有限的存储容量和抓取资源下，反垃圾邮件组件有利于过滤掉低质量和垃圾邮件的页面[^urvoy] [^irlbot]。
 
 - 数据库复制和分片：复制和分片等技术被用来提高数据层的可用性、可扩展性和可靠性。
 
@@ -346,7 +343,11 @@ Robots.txt，称为 Robots 排除协议，是网站用来与爬虫沟通的标�
 
 - 分析：收集和分析数据是任何系统的重要组成部分，因为数据是进行微调的关键成分。
 
-
-
-
-
+[^mercator]: A. Heydon and M. Najork, “Mercator: A Scalable, Extensible Web Crawler,” *World Wide Web*, 2(4), pp. 219–229, 1999.
+[^web-crawling]: [Web Crawling](http://infolab.stanford.edu/~olston/publications/crawling_survey.pdf).
+[^rabin]: M. O. Rabin, *Fingerprinting by Random Polynomials*, Center for Research in Computing Technology, Aiken Computation Laboratory, 1981.
+[^bloom]: B. H. Bloom, “Space/Time Trade-offs in Hash Coding with Allowable Errors,” *Communications of the ACM*, 13(7), pp. 422–426, 1970.
+[^lecture]: [Lecture 5（UC Irvine）](https://www.ics.uci.edu/~lopes/teaching/cs221W12/slides/Lecture05.pdf).
+[^pagerank]: L. Page, S. Brin, R. Motwani, and T. Winograd, “The PageRank Citation Ranking: Bringing Order to the Web,” Technical Report, Stanford University, 1998.
+[^urvoy]: T. Urvoy, T. Lavergne, and P. Filoche, “Tracking Web Spam with Hidden Style Similarity,” *Proceedings of the 2nd International Workshop on Adversarial Information Retrieval on the Web*, 2006.
+[^irlbot]: H.-T. Lee, D. Leonard, X. Wang, and D. Loguinov, “IRLbot: Scaling to 6 Billion Pages and Beyond,” *Proceedings of the 17th International World Wide Web Conference*, 2008.

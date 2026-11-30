@@ -14,7 +14,7 @@
 
 要求：.NET Core 3.1 SDK 及以上
 
-在收集指标之前，我们需要产生一些测量结果。为了简单起见，我们将创建一个小的应用程序，它有一些很小的指标。.NET 运行时也有[各种内置的指标](available-counters.md)。关于使用这里显示的 [System.Diagnostics.Metrics.Meter](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.meter) API 创建新指标的更多信息，请参见[仪表化教程](metrics-instrumentation.md)。
+在收集指标之前，我们需要产生一些测量结果。为了简单起见，我们将创建一个小的应用程序，它有一些很小的指标。.NET 运行时也有[各种内置的指标](https://learn.microsoft.com/zh-cn/dotnet/core/diagnostics/built-in-metrics)。关于使用这里显示的 [System.Diagnostics.Metrics.Meter](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.meter) API 创建新指标的更多信息，请参见[仪表化教程](metrics-instrumentation.md)。
 
 ```bash
 dotnet new console
@@ -162,7 +162,7 @@ class Program
 
 > **注意**
 >
-> 在撰写本文时，OpenTelemetry 只支持使用 [System.Diagnostics.Metrics](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) APIs 发出的度量。然而，对 [EventCounters](eventcounters/event-counters.md) 的支持正在计划之中。
+> 在撰写本文时，OpenTelemetry 只支持使用 [System.Diagnostics.Metrics](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics) APIs 发出的度量。然而，对 [EventCounters](event-counters.md) 的支持正在计划之中。
 
 运行 app：
 
@@ -221,7 +221,7 @@ scrape_configs:
 
 3. 点击 “应用” 保存并展示应用程序的新的操作面板
 
-   ![](../../asserts/grafana-hats-sold-dashboard.png)
+   ![Grafana 中的帽子销量仪表板](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/media/grafana-hats-sold-dashboard.png)
 
 ## 使用 .NET [MeterListner](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.metrics.meterlistener) 创建自定义采集工具
 

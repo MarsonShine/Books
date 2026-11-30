@@ -1,395 +1,292 @@
 from __future__ import annotations
 
-import copy
 import logging
+import os
+import posixpath
 import re
 import shutil
+import stat
 from collections import defaultdict
+from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
+
+from markdown import Markdown
+from mkdocs.exceptions import ConfigurationError
+from mkdocs.utils import is_markdown_file
 
 
 log = logging.getLogger("mkdocs")
-
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_DOCS_DIR = ROOT / "docs"
-GENERATED_DOCS_DIR = ROOT / "_mkdocs_docs"
-INDEX_FILE_NAMES = {"index.md", "readme.md"}
-IGNORED_NAMES = {
-    ".git",
-    ".github",
-    ".idea",
-    ".vs",
-    ".vscode",
-    "__pycache__",
-    "bin",
-    "node_modules",
-    "obj",
-    "site",
-    "wwwroot",
+PROJECTED = ROOT / "_mkdocs_docs"
+
+IGNORED_DIRS = {
+    "__pycache__", "bin", "build", "debug", "dist", "node_modules", "obj",
+    "packages", "release", "target", "vendor", "wwwroot",
 }
-IGNORED_TOP_LEVEL_NAMES = {"_mkdocs_docs", "docs", "hooks", "site"}
-IGNORED_DOC_FILE_NAMES = {"license.md"}
-TRANSPARENT_CONTAINER_NAMES = {"doc", "docs"}
-TITLE_CACHE: dict[str, str] = {}
+INTERNAL_FILES = {"agents.md", "claude.md", "license.md", "copilot-instructions.md"}
+IMAGE_TYPES = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
+# Downloadable examples and attachments are public only when linked from an article.
+ATTACHMENT_TYPES = {
+    ".c", ".cc", ".cpp", ".cs", ".csproj", ".csv", ".go", ".h", ".hpp", ".java",
+    ".js", ".json", ".linq", ".pdf", ".ps1", ".py", ".sh", ".sln", ".slnx", ".sql",
+    ".ts", ".txt", ".xml", ".yaml", ".yml",
+}
+ATTACHMENT_MENTION = re.compile(
+    r"\.(?:" + "|".join(sorted(ext[1:] for ext in ATTACHMENT_TYPES)) + r")\b", re.I
+)
+
+_server = None
+_watched_topics: set[Path] = set()
 
 
-def _natural_sort_key(value: str) -> list[tuple[int, object]]:
-    parts = re.split(r"(\d+)", value)
-    key: list[tuple[int, object]] = []
-    for part in parts:
-        if not part:
-            continue
-        if part.isdigit():
-            key.append((0, int(part)))
-        else:
-            key.append((1, part.lower()))
-    return key
+def _catalog(readme: str):
+    """Read the reader-facing part and its ordered sections from the same Markdown."""
+    home, end, _ = readme.partition("<!-- reader-guide:end -->")
+    before, start, rest = home.partition("<!-- topics:start -->")
+    topics, stop, _ = rest.partition("<!-- topics:end -->")
+    if not (start and stop and end):
+        raise ConfigurationError("README.md must contain the topics and reader-guide markers in order")
+
+    sections = {}
+    seen_roots = set()
+    books = None
+    for lineno, line in enumerate(topics.splitlines(), before.count("\n") + 1):
+        if line.startswith("### "):
+            title = line[4:].strip()
+            if not title or title in sections:
+                raise ConfigurationError(f"README.md:{lineno}: missing or duplicate subject heading")
+            books = sections[title] = {}
+        elif line.startswith("- ["):
+            match = re.fullmatch(r"- \[([^\]]+)\]\((.+)\)\s*", line)
+            if books is None or not match:
+                raise ConfigurationError(f"README.md:{lineno}: expected a subject and a linked book")
+            title, target = match.groups()
+            url = urlsplit(target.removeprefix("<").removesuffix(">"))
+            path = PurePosixPath(unquote(url.path))
+            if (url.scheme or url.netloc or url.fragment or url.query or "\\" in str(path)
+                    or path.is_absolute() or len(path.parts) < 2 or ".." in path.parts
+                    or not is_markdown_file(path.as_posix())):
+                raise ConfigurationError(f"README.md:{lineno}: expected a local Markdown article: {target}")
+            name = path.parts[0]
+            if (name.casefold() in seen_roots or name.startswith((".", "_"))
+                    or name.casefold() in {"docs", "hooks", "site"}):
+                raise ConfigurationError(f"README.md:{lineno}: duplicate or reserved content root: {name}")
+            seen_roots.add(name.casefold())
+            books[name] = (title, path.as_posix())
+    if not sections or not all(sections.values()):
+        raise ConfigurationError("Every subject in README.md needs at least one book")
+    return home.rstrip() + "\n", sections
 
 
-def _clear_generated_docs_dir() -> None:
-    GENERATED_DOCS_DIR.mkdir(exist_ok=True)
-
-    for child in GENERATED_DOCS_DIR.iterdir():
-        if child.name == ".gitignore":
-            continue
-        if child.is_dir():
-            shutil.rmtree(child)
-        else:
-            child.unlink()
-
-
-def _is_placeholder_link(path: Path) -> bool:
-    if not path.is_file() or path.suffix:
-        return False
-
-    try:
-        raw_target = path.read_text(encoding="utf-8").strip()
-    except UnicodeDecodeError:
-        return False
-
-    if not raw_target or "\n" in raw_target or "\r" in raw_target:
-        return False
-
-    return (path.parent / raw_target).exists()
+def _source_root(name: str) -> Path:
+    alias = ROOT / "docs" / name
+    if alias.is_symlink():
+        source = alias.resolve()
+    elif alias.is_file():
+        # Git with core.symlinks=false checks out a link as a file containing its target.
+        source = (alias.parent / alias.read_text(encoding="utf-8").strip()).resolve()
+    elif alias.is_dir() and not _is_link(alias):
+        return alias
+    else:
+        source = (ROOT / name).resolve()
+    if (source.parent != ROOT or not source.is_dir() or source.name.startswith((".", "_"))
+            or source.name.casefold() in {"docs", "hooks", "site"}):
+        raise ConfigurationError(f"{name}: expected a book directory directly inside the repository")
+    return source
 
 
-def _resolve_source_entry(path: Path) -> Path:
-    if path.is_symlink():
-        return path.resolve()
-
-    if _is_placeholder_link(path):
-        target = path.read_text(encoding="utf-8").strip()
-        resolved = (path.parent / target).resolve()
-        if not resolved.exists():
-            raise FileNotFoundError(f"Broken docs placeholder link: {path} -> {target}")
-        return resolved
-
-    return path
+def _is_link(path):
+    if os.name == "nt":
+        return bool(path.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+    return path.is_symlink()
 
 
-def _is_ignored_doc_path(path: Path) -> bool:
-    return any(part in IGNORED_NAMES for part in path.parts) or path.name.lower() in IGNORED_DOC_FILE_NAMES
+class _AttachmentLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.paths = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in {"a", "img"}:
+            return
+        target = dict(attrs).get("href" if tag == "a" else "src")
+        if target:
+            url = urlsplit(target)
+            if not url.scheme and not url.netloc and not url.path.startswith("/"):
+                self.paths.add(unquote(url.path))
 
 
-def _iter_markdown_files(path: Path):
-    if path.is_file():
-        if path.suffix.lower() == ".md" and not _is_ignored_doc_path(path):
-            yield path
-        return
-
-    for candidate in path.rglob("*"):
-        if candidate.is_file() and candidate.suffix.lower() == ".md" and not _is_ignored_doc_path(candidate):
-            yield candidate
+def _attachments(text: str, page: str):
+    if ATTACHMENT_MENTION.search(text):
+        # Use the Markdown parser for spaces, balanced parentheses and reference-style links.
+        parser = _AttachmentLinks()
+        parser.feed(Markdown(extensions=["fenced_code", "footnotes"]).convert(text))
+        for target in parser.paths:
+            yield posixpath.normpath(posixpath.join(posixpath.dirname(page), target))
 
 
-def _directory_contains_markdown(path: Path) -> bool:
-    return any(_iter_markdown_files(path))
-
-
-def _ignore_files(_: str, names: list[str]) -> set[str]:
-    ignored = {name for name in names if name in IGNORED_NAMES}
-    ignored.update(name for name in names if name.lower() in IGNORED_DOC_FILE_NAMES)
-    return ignored
-
-
-def _copy_entry(source: Path, destination: Path) -> None:
-    if source.is_dir():
-        shutil.copytree(source, destination, ignore=_ignore_files)
-        return
-
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source, destination)
-
-
-def _iter_source_entries() -> list[tuple[str, Path]]:
-    if not SOURCE_DOCS_DIR.exists():
-        raise FileNotFoundError(f"Source docs directory does not exist: {SOURCE_DOCS_DIR}")
-
-    entries: list[tuple[str, Path]] = []
-    covered_names: set[str] = set()
-
-    for entry in sorted(SOURCE_DOCS_DIR.iterdir(), key=lambda path: _natural_sort_key(path.name)):
-        if entry.name.startswith("."):
-            continue
-        resolved_entry = _resolve_source_entry(entry)
-        entries.append((entry.name, resolved_entry))
-        covered_names.add(entry.name.casefold())
-
-    for entry in sorted(ROOT.iterdir(), key=lambda path: _natural_sort_key(path.name)):
-        if entry.name.startswith("."):
-            continue
-        if entry.name.casefold() in covered_names or entry.name in IGNORED_TOP_LEVEL_NAMES:
-            continue
-        if entry.is_dir() and _directory_contains_markdown(entry):
-            entries.append((entry.name, entry))
-
-    return entries
-
-
-def _prepare_docs() -> None:
-    _clear_generated_docs_dir()
-
-    for name, source in _iter_source_entries():
-        _copy_entry(source, GENERATED_DOCS_DIR / name)
-
-    log.info("Prepared MkDocs docs directory at %s", GENERATED_DOCS_DIR)
-
-
-def _read_markdown_title(path: str) -> str:
-    cached_title = TITLE_CACHE.get(path)
-    if cached_title:
-        return cached_title
-
-    relative_path = PurePosixPath(path)
-    absolute_path = GENERATED_DOCS_DIR / relative_path
-
-    try:
-        with absolute_path.open("r", encoding="utf-8") as file_handle:
-            for line in file_handle:
-                stripped = line.strip()
-                if not stripped.startswith("#"):
+def _discover(roots, home):
+    public = {}
+    candidates = {}
+    linked = set(_attachments(home, "index.md"))
+    for name, source in roots.items():
+        for directory, folders, filenames in os.walk(source):
+            base = Path(directory)
+            folders[:] = [folder for folder in folders if not folder.startswith(".")
+                          and folder.casefold() not in IGNORED_DIRS and not _is_link(base / folder)]
+            for filename in filenames:
+                path = base / filename
+                if filename.startswith(".") or filename.casefold() in INTERNAL_FILES or _is_link(path):
                     continue
-                title = stripped.lstrip("#").strip()
-                if title:
-                    TITLE_CACHE[path] = title
-                    return title
-    except UnicodeDecodeError:
-        pass
-
-    fallback_source = relative_path.stem
-    if relative_path.name.lower() in INDEX_FILE_NAMES:
-        if relative_path.parent.name.lower() in TRANSPARENT_CONTAINER_NAMES and relative_path.parent.parent.name:
-            fallback_source = relative_path.parent.parent.name
-        elif relative_path.parent.name:
-            fallback_source = relative_path.parent.name
-
-    fallback = _humanize_name(fallback_source)
-    TITLE_CACHE[path] = fallback
-    return fallback
+                uri = (PurePosixPath(name) / path.relative_to(source)).as_posix()
+                suffix = path.suffix.lower()
+                if is_markdown_file(uri):
+                    public[uri] = path
+                    linked.update(_attachments(path.read_text(encoding="utf-8-sig"), uri))
+                elif suffix in IMAGE_TYPES or suffix == ".md":
+                    # Preserve old case-sensitive raw URLs such as PostgreSQL's README.MD.
+                    public[uri] = path
+                elif suffix in ATTACHMENT_TYPES:
+                    candidates[uri] = path
+    for uri in linked & candidates.keys():
+        public[uri] = candidates[uri]
+    return public
 
 
-def _humanize_name(value: str) -> str:
-    if value.lower() in {"doc", "docs"}:
-        return "文档"
-    normalized = re.sub(r"^\d+[-_. ]*", "", value).replace("_", " ").replace("-", " ")
-    normalized = re.sub(r"\s+", " ", normalized).strip()
-    return normalized or value
+def _project(public, home):
+    if PROJECTED.resolve() != ROOT / "_mkdocs_docs":
+        raise ConfigurationError(f"Unsafe generated directory: {PROJECTED}")
+    PROJECTED.mkdir(exist_ok=True)
+    expected = set(public) | {"index.md", ".gitignore"}
+    # Remove stale output and refuse to follow links in a previously generated tree.
+    visited = []
+    for directory, folders, filenames in os.walk(PROJECTED):
+        base = Path(directory)
+        visited.append(base)
+        for folder in folders.copy():
+            path = base / folder
+            if _is_link(path):
+                folders.remove(folder)
+                if path.is_symlink():
+                    path.unlink()
+                else:
+                    path.rmdir()  # Windows junction; never traverse its target.
+        for filename in filenames:
+            path = base / filename
+            if _is_link(path) or path.relative_to(PROJECTED).as_posix() not in expected:
+                path.unlink()
+    for folder in reversed(visited[1:]):
+        if not any(folder.iterdir()):
+            folder.rmdir()
+    (PROJECTED / "index.md").write_text(home, encoding="utf-8")
+    for uri, source in public.items():
+        output = PROJECTED / uri
+        if output.is_file():
+            old, new = output.stat(), source.stat()
+            if old.st_size == new.st_size and old.st_mtime_ns == new.st_mtime_ns:
+                continue
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, output)
+    log.info("Prepared MkDocs docs directory at %s", PROJECTED)
 
 
-def _collect_generated_markdown_paths() -> list[str]:
-    paths: list[str] = []
-    for path in GENERATED_DOCS_DIR.rglob("*"):
-        if not path.is_file() or path.suffix.lower() != ".md" or _is_ignored_doc_path(path):
-            continue
-        paths.append(path.relative_to(GENERATED_DOCS_DIR).as_posix())
-    return sorted(paths, key=_natural_sort_key)
+def _nav_paths(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, list):
+        for child in node:
+            yield from _nav_paths(child)
+    elif isinstance(node, dict):
+        for child in node.values():
+            yield from _nav_paths(child)
 
 
-def _extract_nav_paths(node) -> list[str]:
-    paths: list[str] = []
-
-    def walk(value) -> None:
-        if isinstance(value, list):
-            for item in value:
-                walk(item)
-            return
-        if isinstance(value, dict):
-            for child in value.values():
-                walk(child)
-            return
-        if isinstance(value, str) and value.lower().endswith(".md"):
-            paths.append(value.replace("\\", "/"))
-
-    walk(node)
-    return paths
+def _natural_key(value):
+    return [int(part) if part.isdecimal() else part.casefold() for part in re.split(r"(\d+)", value)]
 
 
-def _display_relative_path(relative_path: PurePosixPath) -> PurePosixPath:
-    if not relative_path.parts:
-        return relative_path
-
-    first_part = relative_path.parts[0].lower()
-    is_container_index = len(relative_path.parts) == 2 and relative_path.name.lower() in INDEX_FILE_NAMES
-    if first_part in TRANSPARENT_CONTAINER_NAMES and not is_container_index:
-        return PurePosixPath(*relative_path.parts[1:])
-
-    return relative_path
-
-
-def _build_tree_for_paths(group_paths: list[str]) -> dict[str, dict]:
-    tree = {"files": {}, "children": {}}
-    used_display_paths: dict[str, str] = {}
-
-    for original_path in sorted(group_paths, key=_natural_sort_key):
-        relative_path = PurePosixPath(*PurePosixPath(original_path).parts[1:])
-        display_path = _display_relative_path(relative_path)
-        display_key = display_path.as_posix()
-
-        if display_key in used_display_paths and used_display_paths[display_key] != original_path:
-            display_path = relative_path
-            display_key = display_path.as_posix()
-
-        used_display_paths[display_key] = original_path
-        current = tree
-        parts = list(display_path.parts)
-
-        for part in parts[:-1]:
-            current = current["children"].setdefault(part, {"files": {}, "children": {}})
-
-        current["files"][parts[-1]] = original_path
-
-    return tree
-
-
-def _file_nav_title(display_name: str, original_path: str, has_siblings: bool) -> str:
-    if display_name.lower() in INDEX_FILE_NAMES and has_siblings:
-        return "概述"
-    return _read_markdown_title(original_path)
-
-
-def _child_nav_title(child_name: str, child_node: dict[str, dict]) -> str:
-    for display_name, original_path in child_node["files"].items():
-        if display_name.lower() in INDEX_FILE_NAMES:
-            return _read_markdown_title(original_path)
-    return _humanize_name(child_name)
-
-
-def _render_tree(tree: dict[str, dict]) -> list[dict[str, object]]:
-    entries: list[dict[str, object]] = []
-    file_items = list(tree["files"].items())
-    has_siblings = len(file_items) + len(tree["children"]) > 1
-
-    def file_sort_key(item: tuple[str, str]) -> tuple[int, list[tuple[int, object]]]:
-        name = item[0]
-        return (0 if name.lower() in INDEX_FILE_NAMES else 1, _natural_sort_key(name))
-
-    for display_name, original_path in sorted(file_items, key=file_sort_key):
-        entries.append({_file_nav_title(display_name, original_path, has_siblings): original_path})
-
-    for child_name in sorted(tree["children"], key=_natural_sort_key):
-        child_node = tree["children"][child_name]
-        child_entries = _render_tree(child_node)
-        child_title = _child_nav_title(child_name, child_node)
-
-        if len(child_entries) == 1 and not child_node["children"] and len(child_node["files"]) == 1:
-            only_entry = child_entries[0]
-            entries.append({child_title: next(iter(only_entry.values()))})
-            continue
-
-        entries.append({child_title: child_entries})
-
+def _directory_nav(paths, depth=1):
+    """Append unlisted pages under their folders. MkDocs derives their article titles."""
+    entries = []
+    folders = defaultdict(list)
+    for path in sorted(paths, key=_natural_key):
+        parts = PurePosixPath(path).parts
+        if len(parts) == depth + 1:
+            entries.append(path)
+        else:
+            folders[parts[depth]].append(path)
+    entries.extend({folder: _directory_nav(children, depth + 1)} for folder, children in folders.items())
     return entries
 
 
-def _build_nav_entries(group_paths: list[str]) -> list[dict[str, object]]:
-    if not group_paths:
-        return []
-    tree = _build_tree_for_paths(group_paths)
-    return _render_tree(tree)
-
-
-def _determine_group_title(group: str, group_paths: list[str]) -> str:
-    relative_paths = [PurePosixPath(*PurePosixPath(path).parts[1:]) for path in group_paths]
-
-    for candidate in relative_paths:
-        if len(candidate.parts) == 1 and candidate.name.lower() in INDEX_FILE_NAMES:
-            return _read_markdown_title(f"{group}/{candidate.as_posix()}")
-
-    for candidate in relative_paths:
-        if len(candidate.parts) == 2 and candidate.parts[0].lower() in TRANSPARENT_CONTAINER_NAMES and candidate.name.lower() in INDEX_FILE_NAMES:
-            return _read_markdown_title(f"{group}/{candidate.as_posix()}")
-
-    return _humanize_name(group)
-
-
-def _complete_nav(base_nav: list[object]) -> list[object]:
-    all_paths = _collect_generated_markdown_paths()
-    group_to_paths: dict[str, list[str]] = defaultdict(list)
-
-    for path in all_paths:
-        parts = PurePosixPath(path).parts
-        if len(parts) < 2:
+def _navigation(sections, previous, public):
+    chapters = {}
+    for item in previous or []:
+        if not isinstance(item, dict):
             continue
-        group_to_paths[parts[0]].append(path)
-
-    referenced_paths = set(_extract_nav_paths(base_nav))
-    completed_nav = copy.deepcopy(base_nav)
-    groups_in_nav: set[str] = set()
-
-    for index, item in enumerate(completed_nav):
-        if not isinstance(item, dict) or len(item) != 1:
-            continue
-
-        title, value = next(iter(item.items()))
-        item_paths = _extract_nav_paths(value)
-        item_groups = {PurePosixPath(path).parts[0] for path in item_paths if len(PurePosixPath(path).parts) > 1}
-
-        if len(item_groups) != 1:
-            continue
-
-        group = next(iter(item_groups))
-        groups_in_nav.add(group)
-        missing_paths = [path for path in group_to_paths[group] if path not in referenced_paths]
-        auto_entries = _build_nav_entries(missing_paths)
-
-        if not auto_entries:
-            continue
-
-        if isinstance(value, str):
-            overview_label = "概述" if PurePosixPath(value).name.lower() in INDEX_FILE_NAMES else title
-            completed_nav[index] = {title: [{overview_label: value}, *auto_entries]}
-            continue
-
-        if isinstance(value, list):
-            completed_nav[index] = {title: [*value, *auto_entries]}
-
-    for group in (name for name, _ in _iter_source_entries() if name in group_to_paths and name not in groups_in_nav):
-        group_paths = group_to_paths[group]
-        auto_entries = _build_nav_entries(group_paths)
-        if not auto_entries:
-            continue
-
-        group_title = _determine_group_title(group, group_paths)
-        if len(auto_entries) == 1 and len(PurePosixPath(group_paths[0]).parts) == 2:
-            only_entry = auto_entries[0]
-            completed_nav.append({group_title: next(iter(only_entry.values()))})
-            continue
-
-        completed_nav.append({group_title: auto_entries})
-
-    return completed_nav
+        for value in item.values():
+            paths = list(_nav_paths(value))
+            roots = {p.split("/", 1)[0] for p in paths if "/" in p}
+            if len(roots) == 1:
+                chapters[roots.pop()] = value
+    pages = defaultdict(set)
+    for path in public:
+        if is_markdown_file(path):
+            pages[path.split("/", 1)[0]].add(path)
+    nav = [{"首页": "index.md"}]
+    for subject, books in sections.items():
+        book_nav = []
+        for name, (title, entry) in books.items():
+            if entry not in pages[name]:
+                raise ConfigurationError(f"README.md: entry page is missing or unpublished: {entry}")
+            ordered = chapters.get(name, [])
+            if isinstance(ordered, str):
+                ordered = [] if ordered == entry else [ordered]
+            seen = set(_nav_paths(ordered))
+            items = list(ordered)
+            if entry not in seen:
+                items.insert(0, {"概述": entry})
+            items.extend(_directory_nav(pages[name] - seen - {entry}))
+            book_nav.append({title: items if len(items) > 1 else entry})
+        nav.append({subject: book_nav})
+    return nav
 
 
-def _synchronize_docs_and_nav(config) -> None:
-    TITLE_CACHE.clear()
-    _prepare_docs()
-    config["nav"] = _complete_nav(copy.deepcopy(config.get("nav") or []))
+def _watch_topics(roots):
+    if _server is None:
+        return
+    desired = set(roots.values())
+    for path in _watched_topics - desired:
+        _server.unwatch(str(path))
+    for path in desired - _watched_topics:
+        _server.watch(str(path))
+    _watched_topics.clear()
+    _watched_topics.update(desired)
 
 
 def on_config(config, **kwargs):
-    _synchronize_docs_and_nav(config)
+    home, sections = _catalog((ROOT / "README.md").read_text(encoding="utf-8-sig"))
+    roots = {name: _source_root(name) for books in sections.values() for name in books}
+    public = _discover(roots, home)
+    config["nav"] = _navigation(sections, config.get("nav"), public)
+    _project(public, home)
+    _watch_topics(roots)
     return config
 
 
-def on_pre_build(config, **kwargs) -> None:
-    _synchronize_docs_and_nav(config)
+def on_serve(server, config, **kwargs):
+    global _server
+    _server = server
+    server.unwatch(config["docs_dir"])
+    # A shallow root watch also catches atomic replacements of README.md by an editor.
+    server.watch(str(ROOT), recursive=False)
+    _, sections = _catalog((ROOT / "README.md").read_text(encoding="utf-8-sig"))
+    _watch_topics({name: _source_root(name) for books in sections.values() for name in books})
+    return server
+
+
+def on_shutdown(**kwargs):
+    global _server
+    _server = None
+    _watched_topics.clear()

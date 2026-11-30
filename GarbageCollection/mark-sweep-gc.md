@@ -69,7 +69,7 @@ func sweep() {
 
 ## 碎片化的优化
 
-标记清除 GC 算法的碎片化问题，除了 [GC 复制算法](copy-gc.md)和[标记清除压缩算法](mark-sweep-and-compack-gc.md)之外，其实还可以用 BiBOP 法来解决内存碎片化的问题。
+标记清除 GC 算法的碎片化问题，除了 [GC 复制算法](copy-gc.md)和标记清除压缩算法（见 [.NET 的清扫和压缩实现](../NET-Memory-Management-For-BCPS/10-Garbage-Collection–Sweep.md)）之外，其实还可以用 BiBOP 法来解决内存碎片化的问题。
 
 BiBOP 全称：Big Bag Of Pages 的缩写，即**将大小相近的对象整理成固定大小的块进行管理的方法。**
 

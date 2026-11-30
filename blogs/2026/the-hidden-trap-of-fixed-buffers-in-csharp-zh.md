@@ -1,6 +1,6 @@
 # C# 固定缓冲区的隐藏陷阱
 
-> 原文：[The hidden trap of fixed buffers in C#](https://minidump.net/the-hidden-trap-of-fixed-buffers-in-csharp/)
+> 中文译文，译自 [The hidden trap of fixed buffers in C#](https://minidump.net/the-hidden-trap-of-fixed-buffers-in-csharp/)
 > 作者：Kevin Gosse　|　发布于 2026 年 9 月 29 日　|　约 6 分钟阅读
 
 ## 一个平平无奇的性能优化日……

@@ -1,8 +1,14 @@
+# 用 C# 编写 .NET 垃圾回收器（第 4 部分）：遍历托管堆
+
+译自 Kevin Gosse 的[英文原文](https://minidump.net/writing-a-net-gc-in-c-part-4/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [上一篇：使用 DAC 检查托管对象](writing-a-net-gc-in-c-part-3.md) · [下一篇：解析 GCDesc，找出对象引用](writing-a-net-gc-in-c-part-5.md)
+
 这已经是我们用 C# 编写 .NET 垃圾收集器之旅的第四部分。这一次，我们将学习如何行走托管堆，这是实现垃圾收集器标记阶段的先决条件。如果您还没有阅读过这些内容，或者需要复习一下，可以在这里找到之前的部分：
 
-- 第 1 部分：简介和项目设置
-- 第 2 部分：实现最小 GC
-- 第 3 部分：使用 DAC 检查托管对象
+- [第 1 部分：简介和项目设置](writing-a-net-gc-in-c-part-1.md)
+- [第 2 部分：实现最小 GC](writing-a-net-gc-in-c-part-2.md)
+- [第 3 部分：使用 DAC 检查托管对象](writing-a-net-gc-in-c-part-3.md)
 
 ## 漫步堆
 

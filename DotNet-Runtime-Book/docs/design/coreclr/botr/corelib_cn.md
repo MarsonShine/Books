@@ -194,7 +194,7 @@ FCall 需要大量样板代码，这里难以尽述。细节请参阅 [fcall.h][
 
 ### <a name="gcholes"></a> GC 洞、FCall 与 QCall
 
-关于 GC 洞的更完整讨论可见 [CLR Code Guide](../../../coding-guidelines/clr-code-guide.md)。请查看 ["Is your code GC-safe?"](../../../coding-guidelines/clr-code-guide.md#2.1)。这一小节的讨论会进一步解释：为什么 FCall 与 QCall 会有一些看起来很奇怪的约定。
+关于 GC 洞的更完整讨论可见 [CLR Code Guide](https://github.com/dotnet/runtime/blob/main/docs/coding-guidelines/clr-code-guide.md)。请查看 ["Is your code GC-safe?"](https://github.com/dotnet/runtime/blob/main/docs/coding-guidelines/clr-code-guide.md#2.1)。这一小节的讨论会进一步解释：为什么 FCall 与 QCall 会有一些看起来很奇怪的约定。
 
 作为参数传给 FCall 的对象引用并不会受到 GC 保护，这意味着一旦发生 GC，这些引用仍会指向对象在旧地址处的内存，而不是新地址。因此，FCall 通常遵循这样的纪律：以类似 `StringObject*` 作为参数类型，然后在可能触发 GC 的操作之前，显式把它转换为 `STRINGREF`。如果你期望稍后再次使用某个对象引用，那么在触发 GC 前必须对对象引用进行 GC 保护。
 

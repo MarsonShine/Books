@@ -1,17 +1,21 @@
 # 用 C# 编写 .NET 垃圾回收器（第 7 部分）：标记句柄
 
+译自 Kevin Gosse 的[英文原文](https://minidump.net/writing-a-net-gc-in-c-part-7/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [上一篇：实现标记与清扫（英文原文）](https://minidump.net/writing-a-net-gc-in-c-part-6/) · [下一篇：内部指针](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%208%20Interior%20pointers.md) · [回顾中文：解析 GCDesc](../2025/writing-a-net-gc-in-c-part-5.md)
+
 [喜欢这篇文章吗？不妨看看 **《Pro .NET Memory Management》第二版**，进一步了解 .NET 垃圾回收器的内部机制！ ![Pro .NET Memory Management](https://minidump.net/images/progc.png)](https://amzn.to/42tg58c)
 
 在本系列的上一篇文章里，我们已经开始实现垃圾回收器的标记阶段（mark phase）和清扫阶段（sweep phase）。我当时提到，根对象会分成三个桶：局部变量与线程静态存储、GC 句柄，以及终结队列。到目前为止，我们只扫描了第一个桶。接下来，就该轮到 GC 句柄了。
 
 如果你需要先回顾一下上下文，可以先跳回前面的几篇文章：
 
-* [第 1 部分：](https://minidump.net/2025-28-01-writing-a-net-gc-in-c-part-1/) 引言与项目搭建
-* [第 2 部分：](https://minidump.net/writing-a-net-gc-in-c-part-2/) 实现一个最小可用的 GC
-* [第 3 部分：](https://minidump.net/writing-a-net-gc-in-c-part-3/) 使用 DAC 检查托管对象
-* [第 4 部分：](https://minidump.net/writing-a-net-gc-in-c-part-4/) 遍历托管堆
-* [第 5 部分：](https://minidump.net/writing-a-net-gc-in-c-part-5/) 解析 GCDesc 以找出托管对象的引用
-* [第 6 部分：](https://minidump.net/writing-a-net-gc-in-c-part-6/) 实现标记与清扫阶段
+* [第 1 部分](../2025/writing-a-net-gc-in-c-part-1.md) 引言与项目搭建
+* [第 2 部分](../2025/writing-a-net-gc-in-c-part-2.md) 实现一个最小可用的 GC
+* [第 3 部分](../2025/writing-a-net-gc-in-c-part-3.md) 使用 DAC 检查托管对象
+* [第 4 部分](../2025/writing-a-net-gc-in-c-part-4.md) 遍历托管堆
+* [第 5 部分](../2025/writing-a-net-gc-in-c-part-5.md) 解析 GCDesc 以找出托管对象的引用
+* [第 6 部分（英文原文）](https://minidump.net/writing-a-net-gc-in-c-part-6/) 实现标记与清扫阶段
 
 回到第 2 部分，当时我们用的是一个简单的定长数组来保存句柄，并且提到过迟早要回头重做。现在为了做标记，我们需要按类型取回句柄，所以正好是时候实现一套更像样的存储结构了。
 

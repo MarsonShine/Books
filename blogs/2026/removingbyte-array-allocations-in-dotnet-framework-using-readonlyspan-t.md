@@ -1,5 +1,7 @@
 # 在 .NET Framework 中使用 ReadOnlySpan<T> 消除 byte[] 分配
 
+译自 Andrew Lock 的[英文原文](https://andrewlock.net/removingbyte-array-allocations-in-dotnet-framework-using-readonlyspan-t/)。
+
 这篇文章介绍一种很简单的办法，可以消除一部分 `byte[]` 分配，而且不管你面向哪个 .NET 版本都适用，包括 .NET Framework。对于经常在现代 .NET 中编写性能敏感代码的人来说，这个技巧大概并不陌生；不过我最近才意识到，它同样能应用在更老的运行时上，比如 .NET Framework。
 
 本文会看看：为了减少分配，你需要怎样修改 C# 代码；编译器在背后是如何实现这一变化的；以及使用这套技巧时有哪些坑和边界条件需要注意。

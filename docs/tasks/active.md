@@ -6,6 +6,8 @@ Next: 等待下一项任务。
 
 ## 最近完成
 
+2026-11-30 完成读者目录、博客连载、并发示例与站点构建优化（`T-BOOKS-READER-WORKFLOW`）。严格构建、路由对照、热更新与示例验证见[验收记录](../status.md)。
+
 2026-11-30 修正 Pages 的部署分支和首页三个专题入口，恢复 CSharpGuide 父解决方案的 Release 构建（`T-PAGES-CSHARP-GUIDE`）。站点和示例的验证结果见[验收记录](../status.md)。
 
 2026-11-27 同步 2026 年博客和 C# 指南索引，分主题提交笔记、译文及配图（`T-DOCS-INDEX-PUBLISH`）。完整内容快照的构建与链接检查见[验收记录](../status.md)。

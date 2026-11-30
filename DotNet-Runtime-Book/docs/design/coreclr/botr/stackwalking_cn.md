@@ -26,7 +26,7 @@ CLR 大量使用一种称为堆栈遍历（stack walking，或 stack crawling）
 
 下图展示了一个包含所有帧类型的堆栈（注意本文采用一种约定：堆栈向页面顶部增长）：
 
-![image](images/stack.png)
+![栈遍历示意图](asserts/stack.png)
 
 # 让帧可遍历
 

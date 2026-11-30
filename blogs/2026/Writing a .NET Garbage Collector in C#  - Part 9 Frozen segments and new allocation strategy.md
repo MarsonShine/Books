@@ -1,5 +1,9 @@
 # 用 C# 编写 .NET 垃圾回收器（第 9 部分）：冻结段与新的分配策略
 
+译自 Kevin Gosse 的[英文原文](https://minidump.net/writing-a-net-gc-in-c-part-9/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [上一篇：内部指针](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%208%20Interior%20pointers.md) · [下一篇：终结器](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%20-%20Part%2010%20Finalizers.md)
+
 [喜欢这篇文章吗？不妨看看 **Pro .NET Memory Management** 第二版，进一步了解 .NET 垃圾回收器的内部机制！ ![Pro .NET Memory Management](https://minidump.net/images/progc.png)](https://amzn.to/42tg58c)
 
 自己动手写 GC 的一大好处，是能通过亲身踩坑，更好地理解 .NET GC 某些设计决策背后的原因。当然，为了写《Pro .NET Memory Management》第二版，我花了两年时间研究 GC 的源代码，但源码更多教会我“它是怎么做的”，而不是“为什么要这么做”。
@@ -14,14 +18,14 @@
 
 如果你在继续之前想先回顾一下，不妨先读一遍或重读前面的文章：
 
-*   [第 1 部分：](https://minidump.net/2025-28-01-writing-a-net-gc-in-c-part-1/) 引言与项目搭建
-*   [第 2 部分：](https://minidump.net/writing-a-net-gc-in-c-part-2/) 实现一个最小可用的 GC
-*   [第 3 部分：](https://minidump.net/writing-a-net-gc-in-c-part-3/) 使用 DAC 检查托管对象
-*   [第 4 部分：](https://minidump.net/writing-a-net-gc-in-c-part-4/) 遍历托管堆
-*   [第 5 部分：](https://minidump.net/writing-a-net-gc-in-c-part-5/) 解码 GCDesc 以找出托管对象中的引用
-*   [第 6 部分：](https://minidump.net/writing-a-net-gc-in-c-part-6/) 实现标记阶段和清扫阶段
-*   [第 7 部分：](https://minidump.net/writing-a-net-gc-in-c-part-7/) 标记句柄
-*   [第 8 部分：](https://minidump.net/writing-a-net-gc-in-c-part-8/) 内部指针
+*   [第 1 部分](../2025/writing-a-net-gc-in-c-part-1.md) 引言与项目搭建
+*   [第 2 部分](../2025/writing-a-net-gc-in-c-part-2.md) 实现一个最小可用的 GC
+*   [第 3 部分](../2025/writing-a-net-gc-in-c-part-3.md) 使用 DAC 检查托管对象
+*   [第 4 部分](../2025/writing-a-net-gc-in-c-part-4.md) 遍历托管堆
+*   [第 5 部分](../2025/writing-a-net-gc-in-c-part-5.md) 解码 GCDesc 以找出托管对象中的引用
+*   [第 6 部分（英文原文）](https://minidump.net/writing-a-net-gc-in-c-part-6/) 实现标记阶段和清扫阶段
+*   [第 7 部分](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%207%20Marking%20handles.md) 标记句柄
+*   [第 8 部分](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%208%20Interior%20pointers.md) 内部指针
 
 ## NonGC 堆
 
@@ -158,7 +162,7 @@ private void ScanRoots(GCObject* obj, ScanContext* context, GcCallFlags flags)
 }
 ```
 
-理论上这能工作，但这个权衡并不好：`IsInFrozenSegment` 需要枚举所有冻结段，才能判断给定地址是否落在其中某一个里。如果对每个被引用对象都调用一次，这个开销太大了。我们可以用区间树把复杂度降到 `O(log n)`，但这依然过高。另一种办法是像[上一篇文章](https://minidump.net/writing-a-net-gc-in-c-part-8/)里那样，用位图在 `O(1)` 时间内判断某个地址是否属于冻结段。但因为冻结段不由 GC 管理，它们可能分配在内存中的任何位置，大小也完全不固定。这样一来，我们的位图就必须覆盖整个地址空间，白白浪费大量内存。
+理论上这能工作，但这个权衡并不好：`IsInFrozenSegment` 需要枚举所有冻结段，才能判断给定地址是否落在其中某一个里。如果对每个被引用对象都调用一次，这个开销太大了。我们可以用区间树把复杂度降到 `O(log n)`，但这依然过高。另一种办法是像[上一篇文章](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%208%20Interior%20pointers.md)里那样，用位图在 `O(1)` 时间内判断某个地址是否属于冻结段。但因为冻结段不由 GC 管理，它们可能分配在内存中的任何位置，大小也完全不固定。这样一来，我们的位图就必须覆盖整个地址空间，白白浪费大量内存。
 
 或者，我们可以把问题倒过来想。
 

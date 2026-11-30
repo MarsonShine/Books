@@ -1,6 +1,6 @@
 # C# 字符串插值中的 `InvariantCulture` 与自定义处理器
 
-原文作者 Andrew Lock，发表于 2026 年 11 月 24 日。[Invariant culture string interpolation with `[InterpolatedStringHandler]`](https://andrewlock.net/invariant-culture-string-interpolation-with-interpolatedstringhandler/)
+本站阅读笔记。原文作者 Andrew Lock，发表于 2026 年 11 月 24 日。[Invariant culture string interpolation with `[InterpolatedStringHandler]`](https://andrewlock.net/invariant-culture-string-interpolation-with-interpolatedstringhandler/)
 
 ## 让一行日志始终输出 `12.50`
 

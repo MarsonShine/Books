@@ -1,5 +1,5 @@
 site_name: MarsonShine's Books
-site_description: 读书笔记索引 - 涵盖 C#、分布式系统、操作系统、算法等领域
+site_description: 中文技术读书笔记、译文与可运行的示例，按 .NET、系统与网络、架构、编程语言和 AI 等主题阅读。
 site_author: MarsonShine
 site_url: https://marsonshine.github.io/Books/
 
@@ -42,6 +42,7 @@ markdown_extensions:
       permalink: true
   - tables
   - fenced_code
+  - footnotes
   - admonition
   - attr_list
 

@@ -1,5 +1,9 @@
 # 用 C# 编写 .NET 垃圾回收器（第 8 部分）：内部指针
 
+译自 Kevin Gosse 的[英文原文](https://minidump.net/writing-a-net-gc-in-c-part-8/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [上一篇：标记句柄](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%207%20Marking%20handles.md) · [下一篇：冻结段与新的分配策略](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%209%20Frozen%20segments%20and%20new%20allocation%20strategy.md)
+
 [喜欢这篇文章吗？别犹豫，去看看 **Pro .NET Memory Management** 第 2 版，进一步了解 .NET 垃圾回收器的内部机制！ ![Pro .NET Memory Management](https://minidump.net/images/progc.png)](https://amzn.to/42tg58c)
 
 在前两篇文章里，我们一直在看如何实现垃圾回收器的标记阶段（mark phase）。我故意暂时跳过了一个话题：内部指针（interior pointer）。
@@ -42,13 +46,13 @@ private void ScanRoots(GCObject* root, ScanContext* context, GcCallFlags flags)
 
 如果你需要快速回顾一下前文，不妨先跳回这几篇文章：
 
-* [第 1 部分：](https://minidump.net/2025-28-01-writing-a-net-gc-in-c-part-1/) 介绍与项目搭建
-* [第 2 部分：](https://minidump.net/writing-a-net-gc-in-c-part-2/) 实现一个最小可用的 GC
-* [第 3 部分：](https://minidump.net/writing-a-net-gc-in-c-part-3/) 使用 DAC 检查托管对象
-* [第 4 部分：](https://minidump.net/writing-a-net-gc-in-c-part-4/) 遍历托管堆
-* [第 5 部分：](https://minidump.net/writing-a-net-gc-in-c-part-5/) 解析 GCDesc 以找出托管对象的引用
-* [第 6 部分：](https://minidump.net/writing-a-net-gc-in-c-part-6/) 实现标记阶段和清扫阶段（sweep phase）
-* [第 7 部分：](https://minidump.net/writing-a-net-gc-in-c-part-7/) 标记句柄（handle）
+* [第 1 部分](../2025/writing-a-net-gc-in-c-part-1.md) 介绍与项目搭建
+* [第 2 部分](../2025/writing-a-net-gc-in-c-part-2.md) 实现一个最小可用的 GC
+* [第 3 部分](../2025/writing-a-net-gc-in-c-part-3.md) 使用 DAC 检查托管对象
+* [第 4 部分](../2025/writing-a-net-gc-in-c-part-4.md) 遍历托管堆
+* [第 5 部分](../2025/writing-a-net-gc-in-c-part-5.md) 解析 GCDesc 以找出托管对象的引用
+* [第 6 部分（英文原文）](https://minidump.net/writing-a-net-gc-in-c-part-6/) 实现标记阶段和清扫阶段（sweep phase）
+* [第 7 部分](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%207%20Marking%20handles.md) 标记句柄（handle）
 
 ## 什么是内部指针？
 
@@ -181,7 +185,7 @@ private static void DoStuff(ReadOnlySpan<long> span)
 
 GC 在标记对象时，至少需要读取方法表（method-table）指针，原因有两个：
 
-* 我们需要读取紧挨着方法表存放的 GCDesc，用它来找出对象对外引用的偏移。关于这一点，可以回顾一下[第 5 部分](https://minidump.net/writing-a-net-gc-in-c-part-5/)。
+* 我们需要读取紧挨着方法表存放的 GCDesc，用它来找出对象对外引用的偏移。关于这一点，可以回顾一下[第 5 部分](../2025/writing-a-net-gc-in-c-part-5.md)。
 * 如[第 6 部分](https://minidump.net/writing-a-net-gc-in-c-part-6/)所述，我们会使用方法表指针的最低有效位来给对象打标记。
 
 对于普通引用，这对 GC 来说很简单，因为它拿到的就是方法表指针所在的地址。可对于内部指针，它必须想办法往回找到对象的起始位置。
@@ -213,7 +217,7 @@ var obj = new MyObject { Handle = typeof(string).TypeHandle.Value };
 
 `TypeHandle.Value` 就是方法表的地址，因此指向 `MyObject` 内部的指针会把这个启发式规则骗过去。你也许会说，这个场景太人为构造了，在真实应用里几乎不会出现；但即便只是一个普通的哈希码，也有可能恰好和某个方法表地址发生碰撞。更关键的是，这个问题从根本上无解：无论你设计出多复杂的模式来识别对象起点，都始终存在一个非零概率，使同样的模式出现在随机数据里。
 
-那 GC 还能怎么办？如果没有额外上下文，唯一安全的办法就是从内存段（segment）的起始位置一路[遍历托管堆](https://minidump.net/writing-a-net-gc-in-c-part-4/)，直到给定地址为止，以此确定对象起点。但从性能角度看，这当然完全不能接受：每次需要标记一个内部指针时，我们不可能都把整段内存扫一遍（.NET GC 里一个基础 region 有 4 MB，在引入 region 之前甚至可达 4 GB！）。
+那 GC 还能怎么办？如果没有额外上下文，唯一安全的办法就是从内存段（segment）的起始位置一路[遍历托管堆](../2025/writing-a-net-gc-in-c-part-4.md)，直到给定地址为止，以此确定对象起点。但从性能角度看，这当然完全不能接受：每次需要标记一个内部指针时，我们不可能都把整段内存扫一遍（.NET GC 里一个基础 region 有 4 MB，在引入 region 之前甚至可达 4 GB！）。
 
 我们需要一个技巧，避免每次都把整个段扫描一遍。.NET GC 用的、而我们也准备实现的这个技巧，叫作砖块表（brick table）。
 
@@ -363,7 +367,7 @@ private void ScanRoots(GCObject* root, ScanContext* context, GcCallFlags flags)
 
 目前，这个 GC 只会清扫内存，并[把死亡对象替换成一个特殊的空闲对象](https://minidump.net/writing-a-net-gc-in-c-part-6/)，这个对象和普通对象一样可以被遍历。这意味着目前我们还不需要从砖块表里清除对象标记，但等将来实现能够复用这些空闲空间的分配器时，这件事就得重新考虑了。
 
-另外要注意，第一次 GC 时砖块表还是空的。这意味着那时候扫描内部指针的代价会特别高。为了降低这个成本，我会在标记阶段发现对象时顺便更新砖块表，让它逐步填充起来。但我们还能做得更多：线程在分配对象时，大多可以借助各自的[分配上下文](https://minidump.net/writing-a-net-gc-in-c-part-2/)独立完成；不过当它们需要新的分配上下文时，仍然会调用 GC 的 `Alloc` API。[我们可以在那时更新砖块表](https://github.com/kevingosse/ManagedDotnetGC/blob/500772ac383195177d74c779e554e8861a28f24e/ManagedDotnetGC/GCHeap.cs#L200)。
+另外要注意，第一次 GC 时砖块表还是空的。这意味着那时候扫描内部指针的代价会特别高。为了降低这个成本，我会在标记阶段发现对象时顺便更新砖块表，让它逐步填充起来。但我们还能做得更多：线程在分配对象时，大多可以借助各自的[分配上下文](../2025/writing-a-net-gc-in-c-part-2.md)独立完成；不过当它们需要新的分配上下文时，仍然会调用 GC 的 `Alloc` API。[我们可以在那时更新砖块表](https://github.com/kevingosse/ManagedDotnetGC/blob/500772ac383195177d74c779e554e8861a28f24e/ManagedDotnetGC/GCHeap.cs#L200)。
 
 做到这一步之后，我们的 GC 终于能够解析内部指针了！正如你看到的，它比一开始想象的要难处理得多。而且 GC 在扫描它们时必须尽可能高效，这一点非常重要，因为内部指针通常出现在那些对性能极其敏感、经过高度优化的代码里。
 

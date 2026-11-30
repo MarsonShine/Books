@@ -1,6 +1,6 @@
 # C# `Lazy<T>` 的三种线程安全模式与异常缓存
 
-原文作者 Andrew Lock，发表于 2026 年 11 月 3 日。[Understanding Lazy&lt;T&gt; thread safety modes](https://andrewlock.net/understanding-lazy-thread-safety-modes/)
+本站阅读笔记。原文作者 Andrew Lock，发表于 2026 年 11 月 3 日。[Understanding Lazy&lt;T&gt; thread safety modes](https://andrewlock.net/understanding-lazy-thread-safety-modes/)
 
 ## 第一次用到时再创建
 

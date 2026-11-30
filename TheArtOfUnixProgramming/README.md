@@ -37,4 +37,4 @@
 
 虽然非均匀存储访问引入了本地缓存再一定程度上解决了工具共享问题，但是本质上本地内存的值还是通过多级缓存共享而来。比如当多核芯同时对同一个内存地址读写时，由于写操作并不会立即将修改后的值传播到其它所有核心的本地缓存，就会导致其它核心读取数据时得到的还是旧数据。这个时候就会出现数据一致性问题。
 
-而解决这个问题需要引入一个 [MESI（Modified,Exclusive,Shared,Invalid）协议]([Books/CSAPP/docs/cache-in-deep.md at master · MarsonShine/Books (github.com)](https://github.com/MarsonShine/Books/blob/master/CSAPP/docs/cache-in-deep.md#mesi协议))来解决。该协议通过在缓存之间进行消息传递和状态更新，确保核心之间对相同内存地址的访问时有序的，从而保持内存的一致性。
+而解决这个问题需要引入一个 [MESI（Modified,Exclusive,Shared,Invalid）协议](../CSAPP/docs/cache-in-deep.md#mesi)来解决。该协议通过在缓存之间进行消息传递和状态更新，确保核心之间对相同内存地址的访问时有序的，从而保持内存的一致性。

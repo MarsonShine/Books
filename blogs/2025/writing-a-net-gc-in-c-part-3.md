@@ -1,3 +1,9 @@
+# 用 C# 编写 .NET 垃圾回收器（第 3 部分）：使用 DAC 检查托管对象
+
+译自 Kevin Gosse 的[英文原文](https://minidump.net/writing-a-net-gc-in-c-part-3/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [上一篇：实现最小 GC](writing-a-net-gc-in-c-part-2.md) · [下一篇：遍历托管堆](writing-a-net-gc-in-c-part-4.md)
+
 接下来，我们将开始研究如何遍历引用树以查找仍然可访问的对象。但在此之前，如果我们能有一种方法来获取堆中存储对象的更多信息以供调试使用，那就更好了。
 
 为了说明这个问题，让我们看一下我们在前一部分中实现的 `GCHandleStore.DumpHandles` 方法：

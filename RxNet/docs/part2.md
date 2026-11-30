@@ -7,7 +7,7 @@ Rx 提供了一些强大的机制，可以从原始数据流中提取有意义�
 Rx 支持大多数标准的 LINQ 操作符。它还定义了许多额外的操作符。这些操作符大致可以分为以下几个类别，每个后续章节都会涉及其中的一个类别：
 
 - [过滤（Filtering）](operation-filtering.md)
-- [转换（Transformation）](operation-transformation.md)
+- [转换（Transformation）](transformation-sequences.md)
 - [聚合（Aggregation）](operation-aggregation.md)
 - [分区（Partitioning）](operation-partitioning.md)
 - [组合（Combination）](operation-combination.md)

@@ -1,5 +1,7 @@
 # 使用反射与动态方法，让对 IEnumerable 上的 foreach 实现零分配（allocation-free）
 
+译自 Andrew Lock 的[英文原文](https://andrewlock.net/making-foreach-on-an-ienumerable-allocation-free-using-reflection-and-dynamic-methods/)。
+
 在这篇文章中，我会介绍一种技巧，用来减少对 IEnumerable 调用 foreach 时产生的分配（allocation）。这个技巧以前也被其他人[描述](https://www.macrosssoftware.com/2020/07/13/enumerator-performance-surprises/)和[使用](https://github.com/open-telemetry/opentelemetry-dotnet/blob/73bff75ef653f81fe6877299435b21131be36dc0/src/OpenTelemetry/Internal/EnumerationHelper.cs#L58)过，不过我最近在日常工作中（在 Datadog 负责 .NET SDK）优化代码时用到了它，于是决定更详细地解释一下。
 
 ## 背景：foreach 什么时候会分配

@@ -352,7 +352,7 @@ InFlightTLSData --> InFlightTLSData : linked list
 
 # 相关阅读
 
-- [ECMA CLI 规范](../../../project/dotnet-standards_cn.md)
+- [ECMA CLI 规范](https://github.com/dotnet/runtime/blob/main/docs/project/dotnet-standards.md)
 - [类型加载器](type-loader_cn.md) 运行时之书章节
 - [虚存根分派](virtual-stub-dispatch_cn.md) 运行时之书章节
 - [MethodDesc](method-descriptor_cn.md) 运行时之书章节

@@ -153,7 +153,7 @@ Stage 5 产品化
 
 1.  JIT。
     JIT 维护了整个栈中最多的体系结构相关逻辑。
-    这并不意外。参见 [Porting RyuJit](../jit/porting-ryujit.md) 获取指导。
+    这并不意外。参见 [Porting RyuJit](https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/jit/porting-ryujit.md) 获取指导。
 
 2.  CLR PAL。
     当移植到非 Windows OS 时，PAL 会是第一个需要移植的组件。
@@ -282,7 +282,7 @@ VM 中对体系结构相关逻辑的支持以多种方式编码。
 
     12. `ResolveWorkerChainLookupAsmStub`/ `ResolveWorkerAsmStub`
         用于 virtual stub dispatch（支持接口与某些 virtual 方法的虚调用）。
-        它们与 virtualcallstubcpu.h 中的逻辑配合，用于实现 [Virtual Stub Dispatch](virtual-stub-dispatch.md) 文档中描述的逻辑。
+        它们与 virtualcallstubcpu.h 中的逻辑配合，用于实现 [Virtual Stub Dispatch](virtual-stub-dispatch_cn.md) 文档中描述的逻辑。
 
     13. `ProfileEnter`/ `ProfileLeave`/ `ProfileTailcall` – 用于调用通过 ICorProfiler 接口获取的函数入口/退出 profile 函数。
         只在极少数情况下使用。

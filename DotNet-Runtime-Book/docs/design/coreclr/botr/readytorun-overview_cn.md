@@ -381,7 +381,7 @@ vtable 分发仅在多态 call site 上比 VSD 更好（VSD 在多态时需要�
 
 ## Platform-Native Envelope Support
 
-截至 .NET 10，ReadyToRun 在所有平台上都使用 PE 格式。在 .NET 11，我们计划开始添加对其他格式的支持，首个目标是 Mach-O。更多细节请参阅 [ReadyToRun Platform-Native Envelope](./readytorun-platform-native-envelope.md)。
+截至 .NET 10，ReadyToRun 在所有平台上都使用 PE 格式。在 .NET 11，我们计划开始添加对其他格式的支持，首个目标是 Mach-O。更多细节请参阅 [ReadyToRun Platform-Native Envelope](https://github.com/dotnet/runtime/blob/main/docs/design/coreclr/botr/readytorun-platform-native-envelope.md)。
 
 >  这段文档的核心是在讨论：**如何在不运行 JIT 的情况下，生成一段既快又能适应依赖库变化的二进制机器码。**
 >

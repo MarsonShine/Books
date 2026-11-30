@@ -4,9 +4,9 @@
 
 EventCounters 是用于轻量级、跨平台和接近实时性能指标收集的 .NET API。EventCounters 是作为 Windows 上 .NET 框架的 "性能计数器" 的跨平台替代品而添加的。在这篇文章中，你将了解什么是 EventCounters，如何实现它们，以及如何消费它们。
 
-从 .NET Core 3.0 开始，.NET运行时和一些 .NET 库使用 EventCounters 发布基本诊断信息。除了 .NET 运行时提供的 EventCounters 之外，你可以选择实现你自己的 EventCounters。EventCounters 可用于跟踪各种指标。在[内置 .NET 中的 EventCounters](available-counters.md) 中了解更多关于它们的信息。
+从 .NET Core 3.0 开始，.NET运行时和一些 .NET 库使用 EventCounters 发布基本诊断信息。除了 .NET 运行时提供的 EventCounters 之外，你可以选择实现你自己的 EventCounters。EventCounters 可用于跟踪各种指标。在[内置 .NET 中的 EventCounters](https://learn.microsoft.com/zh-cn/dotnet/core/diagnostics/available-counters) 中了解更多关于它们的信息。
 
-EventCounters 作为 [EventSource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.tracing.eventsource) 的一部分存在，并定期自动推送给监听器工具。像 EventSource 上的所有其他事件一样，它们可以通过 [EventListener](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.tracing.eventlistener) 和 [EventPipe](../logging-tracing/eventpipe.md) 在进程内和进程外被消费。本文重点介绍 EventCounters 的**跨平台功能**，并有意排除 PerfView 和 ETW（Event Tracing for Windows）--尽管两者都可以与 EventCounters 一起使用。
+EventCounters 作为 [EventSource](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.tracing.eventsource) 的一部分存在，并定期自动推送给监听器工具。像 EventSource 上的所有其他事件一样，它们可以通过 [EventListener](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.tracing.eventlistener) 和 [EventPipe](../logging-tracing/EventPipe.md) 在进程内和进程外被消费。本文重点介绍 EventCounters 的**跨平台功能**，并有意排除 PerfView 和 ETW（Event Tracing for Windows）--尽管两者都可以与 EventCounters 一起使用。
 
 ![](../../asserts/event-counters.svg)
 

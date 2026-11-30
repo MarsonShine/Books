@@ -1,20 +1,24 @@
 # 用 C# 编写 .NET 垃圾回收器（第 10 部分）：终结器
 
+译自 Kevin Gosse 的[英文原文](https://minidump.net/writing-a-net-gc-in-c-part-10/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [上一篇：冻结段与新的分配策略](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%209%20Frozen%20segments%20and%20new%20allocation%20strategy.md)
+
 [喜欢这篇文章吗？不妨看看 **Pro .NET Memory Management** 第二版，进一步了解 .NET 垃圾回收器的内部机制！ ![Pro .NET Memory Management](https://minidump.net/images/progc.png)](https://amzn.to/42tg58c)
 
 上一篇里，我们给自制的 GC 加上了冻结段支持，还顺手把分配策略整个重做了一遍，好利用 64 位进程那近乎无限的地址空间；为了省事，也正式放弃了对 32 位进程的支持。到这里，距离一个功能完整的标记-清扫 GC 已经很近了，但还有一个很重要的主题没碰：终结器（finalizer）。
 
 如果要回顾前面的内容，随时翻这几篇：
 
-- [第 1 部分：](https://minidump.net/2025-28-01-writing-a-net-gc-in-c-part-1/) 简介与项目搭建
-- [第 2 部分：](https://minidump.net/writing-a-net-gc-in-c-part-2/) 实现一个最小可用的 GC
-- [第 3 部分：](https://minidump.net/writing-a-net-gc-in-c-part-3/) 用 DAC 检查托管对象
-- [第 4 部分：](https://minidump.net/writing-a-net-gc-in-c-part-4/) 遍历托管堆
-- [第 5 部分：](https://minidump.net/writing-a-net-gc-in-c-part-5/) 解码 GCDesc，找出托管对象的引用
-- [第 6 部分：](https://minidump.net/writing-a-net-gc-in-c-part-6/) 实现标记与清扫阶段
-- [第 7 部分：](https://minidump.net/writing-a-net-gc-in-c-part-7/) 标记句柄
-- [第 8 部分：](https://minidump.net/writing-a-net-gc-in-c-part-8/) 内部指针
-- [第 9 部分：](https://minidump.net/writing-a-net-gc-in-c-part-9/) 冻结段与新的分配策略
+- [第 1 部分](../2025/writing-a-net-gc-in-c-part-1.md) 简介与项目搭建
+- [第 2 部分](../2025/writing-a-net-gc-in-c-part-2.md) 实现一个最小可用的 GC
+- [第 3 部分](../2025/writing-a-net-gc-in-c-part-3.md) 用 DAC 检查托管对象
+- [第 4 部分](../2025/writing-a-net-gc-in-c-part-4.md) 遍历托管堆
+- [第 5 部分](../2025/writing-a-net-gc-in-c-part-5.md) 解码 GCDesc，找出托管对象的引用
+- [第 6 部分（英文原文）](https://minidump.net/writing-a-net-gc-in-c-part-6/) 实现标记与清扫阶段
+- [第 7 部分](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%207%20Marking%20handles.md) 标记句柄
+- [第 8 部分](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%208%20Interior%20pointers.md) 内部指针
+- [第 9 部分](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%209%20Frozen%20segments%20and%20new%20allocation%20strategy.md) 冻结段与新的分配策略
 
 如果你有水平读得懂前面那些文章，那我默认你知道终结器是什么。不过为了确保大家理解一致，先把后面用得着的几条摆出来：
 
@@ -261,7 +265,7 @@ private void MarkPhase()
 }
 ```
 
-但这还没完。因为 `ScanForFinalization` 可能让一些对象重新变成有根的，所以必须再跑一遍 `ScanDependentHandles`——有些依赖句柄可能因此重新变得有效（不明白为什么的话，[标记句柄](https://minidump.net/writing-a-net-gc-in-c-part-7/)那篇里解释过）。第二遍依赖句柄扫描之后，才能放心清理那些仍然没指向已标记对象的长弱句柄和依赖句柄。
+但这还没完。因为 `ScanForFinalization` 可能让一些对象重新变成有根的，所以必须再跑一遍 `ScanDependentHandles`——有些依赖句柄可能因此重新变得有效（不明白为什么的话，[标记句柄](Writing%20a%20.NET%20Garbage%20Collector%20in%20C%23%E2%80%8A%20-%20Part%207%20Marking%20handles.md)那篇里解释过）。第二遍依赖句柄扫描之后，才能放心清理那些仍然没指向已标记对象的长弱句柄和依赖句柄。
 
 ```csharp
 private void MarkPhase()

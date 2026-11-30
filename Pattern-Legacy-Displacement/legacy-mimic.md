@@ -30,11 +30,11 @@ Legacy Mimic 模式通常从 Eric Evans 的《领域驱动设计》一书中实�
 
 ![](./asserts/mimic-example1.png)
 
-目前正在考虑的一个方案是将[“提取价值流”](extract-value-streams.md)用于物流能力。这样做可能会产生一种过渡架构，如：
+目前正在考虑的一个方案是将[“提取价值流”](https://martinfowler.com/articles/patterns-legacy-displacement/extract-value-streams.html)用于物流能力。这样做可能会产生一种过渡架构，如：
 
 ![](./asserts/mimic-example2.png)
 
-为了让新的物流系统能够处理销售执行，建议采用[事件拦截技术](event-interception.md)。在本示例中，事件拦截器是提供服务的模仿器的一个示例--它符合传统接口（消费传统事件）。
+为了让新的物流系统能够处理销售执行，建议采用[事件拦截技术](https://martinfowler.com/articles/patterns-legacy-displacement/event-interception.html)。在本示例中，事件拦截器是提供服务的模仿器的一个示例--它符合传统接口（消费传统事件）。
 
 为了使业务绩效流程继续运行，建议再次使用传统模仿模式，但这次是作为服务消费模仿器。它将把所需的物流指标复制到传统报告数据库中（符合传统数据库的模式和语义）。
 

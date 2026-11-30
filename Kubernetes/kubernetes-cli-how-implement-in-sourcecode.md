@@ -111,7 +111,7 @@ func (b *Builder) Do() *Result {
 }
 ```
 
-如上文所示，一个新的 `DecoratedVisitor` 被创建并存储为由 `Builder.Do` 函数返回的 `Result` 对象的一部分。`DecoratedVisitor` 有一个 `Visit` 函数，它将调用传递给它的 `Visitor` 函数。这方面的实现可以在 [resource/visitor.go#L322](resource/visitor.go)找到，如下所示。
+如上文所示，一个新的 `DecoratedVisitor` 被创建并存储为由 `Builder.Do` 函数返回的 `Result` 对象的一部分。`DecoratedVisitor` 有一个 `Visit` 函数，它将调用传递给它的 `Visitor` 函数。这方面的实现可以在 [Kubernetes v1.7.0 的 DecoratedVisitor.Visit](https://github.com/kubernetes/kubernetes/blob/v1.7.0/pkg/kubectl/resource/visitor.go#L314)找到，如下所示。
 
 ```go
 // NewDecoratedVisitor will create a visitor that invokes the provided visitor functions before

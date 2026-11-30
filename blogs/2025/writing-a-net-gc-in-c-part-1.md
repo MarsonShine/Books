@@ -1,5 +1,9 @@
 # 用 C# 写一个 .NET 垃圾回收器（一）
 
+译自 Kevin Gosse 的[英文原文](https://minidump.net/2025-28-01-writing-a-net-gc-in-c-part-1/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [下一篇：实现最小 GC](writing-a-net-gc-in-c-part-2.md)
+
 如果你读过我的文章，大概知道我很喜欢折腾 NativeAOT，尤其是用 C# 实现以前不可能做到的事情。我之前写过[简单的 profiler](https://minidump.net/writing-a-net-profiler-in-c-part-5/)，这次我们要更进一步——尝试用 C# 编写一个垃圾回收器（GC）。
 
 当然，这不会生成任何可用于生产环境的东西。构建高性能且功能齐全的 GC 需要数百小时的工作量，而用托管语言来实现更是糟糕的选择（你能想象 GC 被自己的内部垃圾回收随机打断吗？）。不过，这仍然是个学习 .NET GC 内部机制的好借口。

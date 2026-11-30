@@ -5,6 +5,14 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+## 2026-11-30 阅读入口、示例与发布验收
+
+- 根 README 的六个领域涵盖 44 个专题，生成首页和顶栏均使用这份目录。`python scripts/check_homepage.py site` 检查了 63 个不同的本地链接与锚点，涉及 55 个目标页面。浏览器从首页进入 GC 连载目录，正文按第 1–10 部分排列，其中第 6 部分指向英文原作。博客索引覆盖 39 篇文章，2026 年的 12 篇均注明类型和来源。
+- `python -m mkdocs build --strict` 通过，零警告，日志只有一次文档准备。与 `f978cd2` 的 HTML 及搜索索引比对，所有原有读者文章路由均保留，新增 GC 系列目录，移除三页维护记录。生成文件从 2,760 个减至 1,473 个。抽查了示例源码、解决方案、启动配置、SVG、PDF 及其大小写路径。
+- `python -m unittest discover -s tests -p test_prepare_docs.py -v` 的四项测试在 Windows 和 Debian 均通过。覆盖 Git 占位文件与符号链接、附件筛选、外部目录保护、编辑原稿、增加和删除文章、更新首页目录以及预览空闲时停止重建。
+- `python ConcurrencyInCSharpCookbook/check_examples.py` 验证了 13 段文档代码与源码一致，两个默认入口在时限内退出，14 行输出符合预期。两个项目保留 .NET Core 2.1 目标，在 2.1.30 和 .NET 11 运行时验证。错误类型名、错误输出及阻塞等待的临时反例均被检查拦住。CSharpGuide 父解决方案 Release 构建与独立 .NET 11 控制台的 `all` 示例亦通过。
+- 面向 `master` 的 PR 运行站点验证，涉及并发章节的改动还会运行示例检查。Pages 部署权限仅授予部署作业。根许可证与 Apache 2.0 官方文本逐字节相同，README 单列作者署名与第三方资料来源说明。仓库托管基线及其恢复说明已同步至 v2。
+
 ## 2026-11-30 Pages 与 CSharpGuide 验收
 
 - 解析 Pages 工作流，确认 `push.branches` 为 `[master]`，与远端默认分支一致，并保留 `workflow_dispatch`。

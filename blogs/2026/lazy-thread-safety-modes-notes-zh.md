@@ -1,6 +1,6 @@
 # 理解 `Lazy<T>` 的线程安全模式
 
-> 原文：[Understanding Lazy<T> thread safety modes](https://andrewlock.net/understanding-lazy-thread-safety-modes/)
+> 中文译文，译自 [Understanding Lazy<T> thread safety modes](https://andrewlock.net/understanding-lazy-thread-safety-modes/)
 > 作者：Andrew Lock　|　发布于 2026 年 11 月 3 日　|　约 9 分钟阅读
 
 这篇文章聊聊 `Lazy<T>` 这个老牌类型支持的几种线程安全模式。它存在很久了，但最近我看到一些人（这也可以理解）被 `LazyThreadSafetyMode` 和异常之间的相互作用绕晕了，所以写一篇来演示它们实际是怎么工作的。

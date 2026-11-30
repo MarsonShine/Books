@@ -1,0 +1,33 @@
+name: Check C# concurrency examples
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - ConcurrencyInCSharpCookbook/03ParallerBasic/**
+      - ConcurrencyInCSharpCookbook/04DataFlow/**
+      - ConcurrencyInCSharpCookbook/check_examples.py
+      - .github/workflows/concurrency-examples.yml
+  push:
+    branches: [master]
+    paths:
+      - ConcurrencyInCSharpCookbook/03ParallerBasic/**
+      - ConcurrencyInCSharpCookbook/04DataFlow/**
+      - ConcurrencyInCSharpCookbook/check_examples.py
+      - .github/workflows/concurrency-examples.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.100"
+      - run: python ConcurrencyInCSharpCookbook/check_examples.py

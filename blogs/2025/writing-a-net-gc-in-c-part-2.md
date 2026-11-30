@@ -1,4 +1,8 @@
-## 用 C# 写一个 .NET 垃圾回收器（二）
+# 用 C# 写一个 .NET 垃圾回收器（二）
+
+译自 Kevin Gosse 的[英文原文](https://minidump.net/writing-a-net-gc-in-c-part-2/)。
+
+[系列目录](../dotnet-gc-in-csharp.md) · [上一篇：项目搭建与加载自定义 GC](writing-a-net-gc-in-c-part-1.md) · [下一篇：使用 DAC 检查托管对象](writing-a-net-gc-in-c-part-3.md)
 
 在[第一部分](writing-a-net-gc-in-c-part-1.md)中，我们准备了项目，并修复了由 NativeAOT 工具链引起的初始化问题。在本部分，我们将开始实现自己的 GC（垃圾回收器）。目前的目标是构建一个尽可能简单的 GC，使其能够运行基本的 .NET 应用程序。这个 GC 只会进行内存分配，而不会回收内存，类似于 [Konrad Kokosa 提出的 **bump-pointer GC**](https://github.com/kkokosa/UpsilonGC/tree/master/src/ZeroGC.BumpPointer)（碰撞指针 GC）。
 

@@ -1078,7 +1078,7 @@ Bob 想给 Alice 打电话。他拿起[^18]电话听筒并贴近耳边。电话�
 [^5]: 有一些方法可以让它们返回值，但这里就不多做讨论了。如果你感兴趣，可以查看 [speclj 文档](https://github.com/slagyr/speclj)。
 [^6]: 严格来说，这些存根实际上是间谍（spies）。
 [^8]: https://clojure.org/guides/test_check_beginner
-[^9]: www.quil.info
+[^9]: [Quil 项目](https://github.com/quil/quil)
 [^10]: https://processing.org
 [^11]: https://github.com/clj-commons/seesaw
 [^12]: https://en.wikipedia.org/wiki/Swing_(Java)

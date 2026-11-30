@@ -29,7 +29,9 @@ $$
 
 ## [GC 复制算法](copy-gc.md)
 
-## [标记清除压缩算法](mark-sweep-and-compack-gc.mds)
+## 标记清除压缩算法
+
+.NET 如何移动存活对象、更新引用，见[垃圾回收——清扫和压缩](../NET-Memory-Management-For-BCPS/10-Garbage-Collection–Sweep.md)。
 
 // TODO: 未完待续
 
