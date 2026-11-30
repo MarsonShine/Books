@@ -1,8 +1,8 @@
 # 当前任务
 
-Status: idle
-Task: none
-Next: 等待下一项任务。
+Status: in_progress
+Task: T-LIBRARY-EXAMPLE-CONTRACTS
+Next: 分模块验证日期区间、邮件投递、文本查询与对象池的修复。
 
 ## 最近完成
 

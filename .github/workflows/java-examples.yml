@@ -1,0 +1,32 @@
+name: Check Java examples
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - EffectiveJava/src/suggests/Period.java
+      - EffectiveJava/tests/suggests/PeriodChecks.java
+      - .github/workflows/java-examples.yml
+  push:
+    branches: [master]
+    paths:
+      - EffectiveJava/src/suggests/Period.java
+      - EffectiveJava/tests/suggests/PeriodChecks.java
+      - .github/workflows/java-examples.yml
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check immutable date intervals
+        run: |
+          javac -encoding UTF-8 -d EffectiveJava/tests/bin EffectiveJava/src/suggests/Period.java EffectiveJava/tests/suggests/PeriodChecks.java
+          java -cp EffectiveJava/tests/bin suggests.PeriodChecks

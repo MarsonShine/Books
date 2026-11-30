@@ -1,9 +1,13 @@
 # 当前状态
 
 更新：2026-11-30
-Status: idle
-Task: none
-Next: 等待下一项任务。
+Status: in_progress
+Task: T-LIBRARY-EXAMPLE-CONTRACTS
+Next: 集成四个教学示例的修复、回归和 CI。
+
+## 2026-11-30 新专题示例回归
+
+- **Effective Java 日期区间**。旧版 `getStart().setTime(3000)` 把已构造的 `[1000, 2000]` 区间起点改成了 3000。只修访问器时，构造器仍会接受一对实际已倒序的副本，因为比较时读了外部的结束日期。原生 JDK 回归 `suggests.PeriodChecks` 覆盖两种访问器、传入日期、相等端点和构造时变化的输入。运行命令见 [Effective Java](../EffectiveJava/README.md)。
 
 ## 2026-11-30 第 6 章组合枚举与搜索树映射
 
