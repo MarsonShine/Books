@@ -1,0 +1,61 @@
+name: Check design patterns, async examples and immutable deques
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - DesignPattern/DesignPatternGo/**
+      - AsyncInCSharp/AwaitWhatActuallyToDo/**
+      - AsyncInCSharp/ExceptionInAsync/**
+      - AsyncInCSharp/tests/**
+      - Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 3/**
+      - Fabulous-Adventures-In-Data-Structures/tests/Chapter3.DequeChecks/**
+      - .github/workflows/study-examples.yml
+  push:
+    branches: [master]
+    paths:
+      - DesignPattern/DesignPatternGo/**
+      - AsyncInCSharp/AwaitWhatActuallyToDo/**
+      - AsyncInCSharp/ExceptionInAsync/**
+      - AsyncInCSharp/tests/**
+      - Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 3/**
+      - Fabulous-Adventures-In-Data-Structures/tests/Chapter3.DequeChecks/**
+      - .github/workflows/study-examples.yml
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: DesignPattern/DesignPatternGo/go.mod
+          cache: false
+      - run: go test -count=1 ./...
+        working-directory: DesignPattern/DesignPatternGo
+
+  dotnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RestoreSources: https://api.nuget.org/v3/index.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Check retry and cancellation
+        run: dotnet run --project AsyncInCSharp/tests/AwaitRetry -c Release
+      - name: Check asynchronous faults
+        run: dotnet run --project AsyncInCSharp/tests/ExceptionObservation -c Release
+      - name: Check immutable deque operations
+        run: dotnet run --project Fabulous-Adventures-In-Data-Structures/tests/Chapter3.DequeChecks -c Release
+      - name: Check the chapter 3 example output
+        run: |
+          output=$(dotnet run --no-build -c Release --project "Fabulous-Adventures-In-Data-Structures/sourcecode/chapter 3")
+          test "$output" = "EFGHIJKLMNOPQRSTUVWXYZ"

@@ -5,6 +5,13 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+## 2026-11-30 示例回归（T-SAMPLE-REGRESSIONS）
+
+- **Go 设计模式**（`T-GO-PATTERN-TRANSITIONS`）。旧版在 A、B、C 撤销到 A 后写入 D，再重做仍返回 C；商品售价 10 时投入 9 仍能出货；列车离站后队首又被排回队列。三个包的回归分别验证截断历史与撤销边界、付款重试与库存、真实列车回调的先进先出交接。在 `DesignPattern/DesignPatternGo` 运行 `go test -count=1 ./...` 通过，三个包打乱顺序重复三次也通过。对应提交为 `606d121`、`65a9bd1` 和 `9d84e59`。
+- **不可变双端队列**（`T-IMMUTABLE-DEQUE`）。旧版默认示例在三元素缓冲区继续推入时抛异常，`[1,2,3].PopLeft()` 得到 `[3,3]`，空队列拼接抛异常。`dotnet run -c Release --project Fabulous-Adventures-In-Data-Structures/tests/Chapter3.DequeChecks` 通过，覆盖 121 组拼接长度、双向扩展至 160 个元素后收缩、不同队列实现及操作前的历史版本。第 3 章默认入口输出 `EFGHIJKLMNOPQRSTUVWXYZ`。提交为 `90e96af`。
+- **C# 异步**（`T-ASYNC-EXAMPLES`）。旧版首次下载超时只调用一次却返回成功，对未启动任务的 `WhenAll` 以及等待后台故障报告均超时。`dotnet run -c Release --project AsyncInCSharp/tests/AwaitRetry` 和 `dotnet run -c Release --project AsyncInCSharp/tests/ExceptionObservation` 通过。测试以受控任务验证实际挂起、重试成功与失败、取消令牌、多个故障和后台错误报告，运行期间不访问外部网络。提交为 `a1b2d06` 和 `bd9cd86`。
+- 本机验证 .NET 示例时为还原指定了 `RestoreSources=https://api.nuget.org/v3/index.json`。PR 和向 `master` 的推送按路径触发上述测试。站点使用 `python -m mkdocs build --strict` 和 `python scripts/check_homepage.py site` 验收。
+
 ## 2026-11-30 阅读入口、示例与发布验收
 
 - 根 README 的六个领域涵盖 44 个专题，生成首页和顶栏均使用这份目录。`python scripts/check_homepage.py site` 检查了 63 个不同的本地链接与锚点，涉及 55 个目标页面。浏览器从首页进入 GC 连载目录，正文按第 1–10 部分排列，其中第 6 部分指向英文原作。博客索引覆盖 39 篇文章，2026 年的 12 篇均注明类型和来源。

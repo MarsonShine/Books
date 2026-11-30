@@ -122,6 +122,8 @@ python scripts/check_homepage.py site
 
 面向 `master` 的 PR 会构建站点并检查生成首页的正文链接。并发章节的示例验证见 [C# 并发编程实战](ConcurrencyInCSharpCookbook/03ParallerBasic/README.md)。
 
+修改 Go 设计模式后，在 `DesignPattern/DesignPatternGo` 下运行 `go test -count=1 ./...`。[异步重试](AsyncInCSharp/docs/Await-Actually-Do-What.md)、[异步异常](AsyncInCSharp/docs/Exception-In-AsyncCode.md)和[不可变双端队列](Fabulous-Adventures-In-Data-Structures/03-Immutable-deque.md)的章节内有对应的 .NET 回归命令。涉及这些示例的 PR 也会自动运行检查。
+
 ## 署名与许可
 
 Copyright 2019 marsonshine。仓库作者的原创笔记和示例代码采用 [Apache License 2.0](LICENSE)。阅读译文时，可从文章署名和原文链接追溯作者。引用的代码、插图、书籍、论文及其他第三方资料，依各自原作的署名与许可使用。
