@@ -21,9 +21,7 @@ func (s *stationManager) canArrive(t train) bool {
 }
 
 func (s *stationManager) notifyAboutDeparture() {
-	if !s.isPlatformFree {
-		s.isPlatformFree = false
-	}
+	s.isPlatformFree = true
 	if len(s.trainQueue) > 0 {
 		firstTrainInQueue := s.trainQueue[0]
 		s.trainQueue = s.trainQueue[1:]
