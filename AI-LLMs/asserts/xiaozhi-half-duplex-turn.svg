@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="458" viewBox="0 0 560 458" role="img" aria-labelledby="title desc">
+  <title id="title">半双工语音回合及中断</title>
+  <desc id="desc">依次进入 Listening、分段完成、ASR、LLM、TTS、Speaking 后开始下一轮。任意阶段失败都报告并清理，abort 或断开会取消当前回合及待发送的结果。</desc>
+  <rect x="1" y="1" width="558" height="456" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <path d="M174.66666666666666 51H198.66666666666666" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="198.667,51 190.667,46.8 190.667,55.2" fill="#486175" />
+    <path d="M358.3333333333333 51H382.3333333333333" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="382.333,51 374.333,46.8 374.333,55.2" fill="#486175" />
+    <path d="M463.66666666666663 84V114" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="463.667,114 467.867,106 459.467,106" fill="#486175" />
+    <path d="M385.3333333333333 150H361.3333333333333" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="361.333,150 369.333,154.2 369.333,145.8" fill="#486175" />
+    <path d="M201.66666666666666 150H177.66666666666666" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="177.667,150 185.667,154.2 185.667,145.8" fill="#486175" />
+    <path d="M96.33333333333333 183V213" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="96.3333,213 100.533,205 92.1333,205" fill="#486175" />
+    <rect x="18" y="18" width="156.66666666666666" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="96.33333333333333" y="57" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Listening</text>
+    <rect x="201.66666666666666" y="18" width="156.66666666666666" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="57" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">语音分段完成</text>
+    <rect x="385.3333333333333" y="18" width="156.66666666666666" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="463.66666666666663" y="57" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">ASR</text>
+    <rect x="385.3333333333333" y="117" width="156.66666666666666" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="463.66666666666663" y="156" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">LLM</text>
+    <rect x="201.66666666666666" y="117" width="156.66666666666666" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="156" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">TTS</text>
+    <rect x="18" y="117" width="156.66666666666666" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="96.33333333333333" y="156" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Speaking</text>
+    <rect x="18" y="216" width="156.66666666666666" height="66" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="96.33333333333333" y="255" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">下一轮</text>
+    <rect x="17" y="302" width="526" height="64" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="280" y="328.5" font-size="17" text-anchor="middle" font-weight="650" fill="#83500a">任意阶段失败</text>
+    <text x="280" y="351.5" font-size="17" text-anchor="middle" font-weight="400" fill="#83500a">报告失败并清理回合</text>
+    <rect x="17" y="378" width="526" height="64" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="280" y="404.5" font-size="17" text-anchor="middle" font-weight="650" fill="#35495c">abort / 断开</text>
+    <text x="280" y="427.5" font-size="17" text-anchor="middle" font-weight="400" fill="#35495c">取消当前回合及待发送结果</text>
+  </g>
+</svg>

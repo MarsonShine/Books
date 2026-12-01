@@ -64,11 +64,11 @@ customers.GroupJoin(purchases, c => c.Id, p => p.CustomerId)
 
 `PetChoice` 有猫和狗两个分支。它们序列化后都是 JSON 对象，单看开头的 `{` 无法判断该创建哪个类型。示例配置 `JsonUnionTypeStructuralClassifier` 后，可以根据根字段区分：
 
-```text
-{"Name":"Misty","Lives":9}      → CatDetails
-{"Name":"Rex","Breed":"Collie"} → DogDetails
-{"Name":"未区分"}                 → 无法唯一选择，抛 JsonException
-```
+| JSON 输入 | 分类结果 |
+| --- | --- |
+| `{"Name":"Misty","Lives":9}` | `CatDetails` |
+| `{"Name":"Rex","Breed":"Collie"}` | `DogDetails` |
+| `{"Name":"未区分"}` | 无法唯一选择，抛出 `JsonException` |
 
 只有 `Name` 时，两种类型都可能符合。分类器会根据根级属性名称和必需属性筛选候选，不会读取属性值或分析嵌套内容。它帮助序列化器选择类型，业务仍需验证字段值是否合法。[联合类型序列化文档](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/union-types)
 
@@ -119,10 +119,10 @@ CRC 示例则另建一个未压缩条目，在内存副本中改坏内容，再�
 
 示例随机生成一个 32 字节的 AES 密钥，再生成一个 24 字节的数据密钥。前者用来包装后者：
 
-```text
-AES 密钥 + 数据密钥 → 包装后的数据
-AES 密钥 + 包装后的数据 → 原来的数据密钥
-```
+| 操作 | 输入 | 输出 |
+| --- | --- | --- |
+| 包装 | AES 密钥、数据密钥 | 包装后的数据 |
+| 解包 | 相同的 AES 密钥、包装后的数据 | 原来的数据密钥 |
 
 可以把前者叫作“密钥加密密钥”：数据密钥需要保存或交给另一处使用时，先用它保护，再保存包装后的结果。收到结果的一方必须持有正确的 AES 密钥，才能还原原数据密钥。示例只演示 API 调用，两个密钥都临时生成并保存在当前进程里。
 

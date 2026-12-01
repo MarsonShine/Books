@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="301" viewBox="0 0 520 301" role="img" aria-labelledby="title desc">
+<title id="title">两阶段提交通信顺序</title>
+<desc id="desc">协调者先询问是否可以提交，参与者回答 Yes 或 No。随后协调者发送提交或回滚决定，参与者回送 ACK。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="18" y="10" width="116" height="38" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="76" y="35" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">协调者</text>
+<rect x="385" y="10" width="116" height="38" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="443" y="35" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">参与者</text>
+<path d="M 76 49 L 76 294" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<path d="M 443 49 L 443 294" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<rect x="9" y="62" width="502" height="112" rx="7" fill="#f6f9fb" stroke="#d7e3e9" stroke-width="1.4"/>
+<text x="20" y="83" text-anchor="start" font-size="14" font-weight="700" fill="#4e6578">准备阶段</text>
+<path d="M 76 88 L 76 169" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<path d="M 443 88 L 443 169" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<text x="260" y="104" text-anchor="middle" font-size="16" font-weight="600" fill="#172d42" font-family="Consolas, monospace">OK to commit?</text>
+<path d="M 76 115 L 443 115" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<text x="260" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#172d42" font-family="Consolas, monospace">Yes / No</text>
+<path d="M 443 163 L 76 163" fill="none" stroke="#25649a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)" />
+<rect x="9" y="180" width="502" height="112" rx="7" fill="#f6f9fb" stroke="#d7e3e9" stroke-width="1.4"/>
+<text x="20" y="201" text-anchor="start" font-size="14" font-weight="700" fill="#4e6578">决定阶段</text>
+<path d="M 76 206 L 76 287" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<path d="M 443 206 L 443 287" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<text x="260" y="222" text-anchor="middle" font-size="16" font-weight="600" fill="#172d42" font-family="Consolas, monospace">Commit / Rollback</text>
+<path d="M 76 233 L 443 233" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<text x="260" y="270" text-anchor="middle" font-size="16" font-weight="600" fill="#172d42" font-family="Consolas, monospace">ACK</text>
+<path d="M 443 281 L 76 281" fill="none" stroke="#25649a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)" />
+</g>
+</svg>

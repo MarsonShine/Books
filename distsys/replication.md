@@ -142,13 +142,7 @@
 
 [两阶段提交（2PC）](https://github.com/MarsonShine/MS.Microservice/blob/master/docs/patterns-of-distributed-systems/Two-Phase-Commit.md)是许多经典关系数据库中使用的一种协议。例如，MySQL Cluster（不要与普通 MySQL 混淆）使用 2PC 提供同步复制。下图说明了信息流：
 
-```
-[ Coordinator ] -> OK to commit?     [ Peers ]
-                <- Yes / No
-
-[ Coordinator ] -> Commit / Rollback [ Peers ]
-                <- ACK
-```
+[![两阶段提交：协调者先询问并收集表决，随后发出提交或回滚决定并收到确认。](asserts/two-phase-commit.svg)](asserts/two-phase-commit.svg)
 
 在第一阶段（投票），协调者向所有参与者发送更新。每个参与者处理更新并投票决定是提交还是放弃。当投票决定提交时，参与者会将更新存储到一个临时区域（先写日志）。在第二阶段完成之前，更新被视为临时的。
 
@@ -264,16 +258,7 @@ Paxos 和 Raft 都使用不同的节点角色。特别是，它们都有一个 L
 
 综上所述，使用 Paxos 做出决定需要两轮沟通：
 
-```
-[ Proposer ] -> Prepare(n)                                [ Followers ]
-             <- Promise(n; 如果过去接受过以前的建议
-             	之前的提议编号和之前的值)
-
-[ Proposer ] -> AcceptRequest(n,						  [ Followers ]
-				自己的值或与关注者报告的最高提案号相关联的值                           
-                )
-                <- Accepted(n, value)
-```
+[![Paxos 的准备与接受两轮通信，展示 Prepare、Promise、AcceptRequest 和 Accepted 的方向与选值规则。](asserts/paxos-rounds.svg)](asserts/paxos-rounds.svg)
 
 在准备阶段，提议者可以了解任何竞争提案或先前的提案。第二阶段是提出新值或先前接受的值的阶段。在某些情况下，例如两个提议者同时活跃（决斗）；如果信息丢失；或者如果大多数节点失效，那么任何提议都不会被大多数人接受。但这种情况是可以接受的，因为关于提议哪个值的决策规则会趋向于一个单一的值（上一次尝试中提议数最高的值）。
 

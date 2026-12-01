@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="185" viewBox="0 0 420 185" role="img" aria-labelledby="title desc">
+<title id="title">结构体中的引用与普通数值</title>
+<desc id="desc">引用 A 与引用 B 的写入需要 GC 处理；两者之间的四个普通数值可以批量复制。</desc>
+<rect x="0.5" y="0.5" width="419" height="184" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">结构体中的引用与普通数值</text>
+<rect x="15" y="54" width="65" height="42" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<text x="47.5" y="81" font-size="15" fill="#17334a" text-anchor="middle" font-weight="700">引用 A</text>
+<rect x="80" y="54" width="65" height="42" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="112.5" y="81" font-size="15" fill="#17334a" text-anchor="middle">数值 1</text>
+<rect x="145" y="54" width="65" height="42" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="177.5" y="81" font-size="15" fill="#17334a" text-anchor="middle">数值 2</text>
+<rect x="210" y="54" width="65" height="42" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="242.5" y="81" font-size="15" fill="#17334a" text-anchor="middle">数值 3</text>
+<rect x="275" y="54" width="65" height="42" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="307.5" y="81" font-size="15" fill="#17334a" text-anchor="middle">数值 4</text>
+<rect x="340" y="54" width="65" height="42" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<text x="372.5" y="81" font-size="15" fill="#17334a" text-anchor="middle" font-weight="700">引用 B</text>
+<path d="M80 104v8h260v-8" fill="none" stroke="#14668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="210" y="139" font-size="15" fill="#14668a" text-anchor="middle" font-weight="700">连续数值可以批量复制</text>
+<path d="M47 101v44" fill="none" stroke="#00756c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M373 101v44" fill="none" stroke="#00756c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="48" y="165" font-size="15" fill="#00756c" text-anchor="middle">GC 处理</text>
+<text x="374" y="165" font-size="15" fill="#00756c" text-anchor="middle">GC 处理</text>
+</g>
+</svg>

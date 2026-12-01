@@ -12,21 +12,7 @@ Computer Use Agent 最早采用的思路很直观：截一张屏幕截图，让�
 
 一个容易产生误解的模型是：
 
-```text
-屏幕变化
-    ↓
-截图
-    ↓
-OCR
-    ↓
-语义解析
-    ↓
-更新 Context
-    ↓
-LLM 推理
-    ↓
-执行操作
-```
+[![每次屏幕变化均触发截图、OCR、语义解析、更新 Context、LLM 推理，最后执行操作。](asserts/screen-every-frame.svg)](asserts/screen-every-frame.svg)
 
 如果鼠标移动一个像素、加载动画改变一帧、按钮出现一次 hover 效果，都触发这条链路，系统必然会被模型调用拖垮。
 
@@ -39,17 +25,7 @@ LLM 推理
 
 因此，Agent 的循环不是“每个变化都推理”，而是：
 
-```text
-持续观察环境
-      ↓
-筛选并聚合变化
-      ↓
-形成语义状态或事件
-      ↓
-是否到达决策边界？
-      ├─ 否：继续本地处理
-      └─ 是：调用模型重新规划
-```
+[![环境变化持续进入本地聚合。未到决策边界时继续本地处理，到达边界时调用模型重新规划。](asserts/observation-decision-boundary.svg)](asserts/observation-decision-boundary.svg)
 
 可以把它概括成三个动作：
 
@@ -59,37 +35,11 @@ LLM 推理
 
 传统 Computer Use 更像是：
 
-```text
-Agent 主动截图 → 模型理解 → Agent 操作
-```
+Agent 主动截图，由模型理解画面，然后由 Agent 操作。
 
 AOI 则把观察变成一个独立的运行时层：
 
-```text
-电脑环境
-    │
-    ├─ 屏幕与窗口
-    ├─ 音频与麦克风
-    ├─ 浏览器 DOM / Accessibility Tree
-    ├─ 鼠标、键盘和系统通知
-    ├─ 文件系统和网络状态
-    │
-    ▼
-Observation Runtime
-    │
-    ├─ 变化检测
-    ├─ 关键帧采样
-    ├─ VAD / ASR
-    ├─ 状态估计
-    ├─ 事件聚合
-    ├─ 视觉与多模态摘要
-    │
-    ▼
-统一 Observation Event
-    │
-    ▼
-Agent / LLM
-```
+[![电脑环境的五类信号经过运行时的六项处理，统一为 Observation Event 供 Agent 或 LLM 使用。](asserts/observation-runtime.svg)](asserts/observation-runtime.svg)
 
 AOI 不会把 60 FPS 的视频、连续音频和所有原始截图一股脑塞进模型上下文。它先把连续输入转换成数量更少、语义更稳定的离散事件。
 
@@ -125,13 +75,9 @@ Agent 处理的是事件流，而不是原始视频流。这样做同时解决�
 
 因此，观察层至少要区分三种变化：
 
-```text
-Pixel Change
-    ↓
-Visual / UI Change
-    ↓
-Semantic Change
-```
+1. Pixel Change（像素变化）
+2. Visual / UI Change（视觉或界面变化）
+3. Semantic Change（语义变化）
 
 它们的含义分别是：
 
@@ -141,17 +87,12 @@ Semantic Change
 
 对应到常见 GUI 场景：
 
-```text
-鼠标移动                  → 通常忽略
-按钮 hover                 → 通常忽略
-加载 spinner 转动          → 通常忽略
-图片逐渐加载               → 通常忽略或合并
-按钮从禁用变为可点击       → 记录
-页面发生导航               → 记录
-弹出错误提示               → 记录
-出现验证码或确认框         → 高优先级记录
-页面显示操作成功           → 记录
-```
+| 画面变化 | 处理 |
+| --- | --- |
+| 鼠标移动、按钮 hover、加载 spinner 转动 | 通常忽略 |
+| 图片逐渐加载 | 通常忽略或合并 |
+| 按钮从禁用变为可点击、页面发生导航、弹出错误提示、页面显示操作成功 | 记录 |
+| 出现验证码或确认框 | 高优先级记录 |
 
 所以“每秒截图 1 次”只能理解成某些 GUI 场景下的经验性采样策略，不能理解成普遍规则。静态表单、网页导航和办公软件可能不需要高帧率；视频分析、拖拽、动画交互或需要捕捉瞬时内容的任务则可能需要更密集的采样。
 
@@ -163,19 +104,11 @@ Semantic Change
 
 AOI 可以加入音频通道，但也不能把全天候原始音频持续送入语音识别模型。一个常见的第一层过滤是 VAD（Voice Activity Detection）或音量门控：
 
-```text
-没有声音
-    ↓
-不启动 ASR
-
-检测到有人讲话
-    ↓
-开始或恢复语音转写
-
-讲话结束
-    ↓
-结束当前语音片段并生成事件
-```
+| 声音状态 | 转写行为 |
+| --- | --- |
+| 没有声音 | 不启动 ASR |
+| 检测到有人讲话 | 开始或恢复语音转写 |
+| 讲话结束 | 结束当前语音片段并生成事件 |
 
 例如：
 
@@ -201,15 +134,10 @@ VAD 只是成本控制的第一步。真实系统还可能需要区分人声和�
 
 一个常见的压缩方式是：
 
-```text
-截图
-    ↓
-视觉模型理解
-    ↓
-生成带时间的文字描述
-    ↓
-保留描述，按需清理原图
-```
+1. 截取画面。
+2. 用视觉模型理解截图。
+3. 生成带时间的文字描述。
+4. 保留描述，按需清理原图。
 
 例如：
 
@@ -270,27 +198,7 @@ Gmail 收到一封来自 Bob 的邮件，主题为 “Q3 Budget”。
 
 不过，工程上不应该让一个大型视频模型以 60 FPS 永久在线运行。更现实的流水线是分层的：
 
-```text
-原始视频 / 屏幕流
-        │
-        ▼
-廉价变化检测
-        │  筛掉明显无关的变化
-        ▼
-视觉特征或 Embedding
-        │  判断语义相似性
-        ▼
-时间窗口聚合
-        │  把连续帧组成片段
-        ▼
-任务相关的边界判断
-        │
-        ▼
-VLM / Video Model
-        │  只分析代表帧或关键片段
-        ▼
-Semantic Event
-```
+[![廉价检测、特征相似性和时间窗口先筛出片段，只把任务相关的代表帧或关键片段送给视觉模型。](asserts/screen-stream-filtering.svg)](asserts/screen-stream-filtering.svg)
 
 因此，贵模型负责确认“到底发生了什么”，便宜层负责把“哪里可能值得看”筛出来。这是一个典型的 Fast Path / Slow Path 设计。
 
@@ -300,19 +208,11 @@ Semantic Event
 
 按钮的 debounce 会把很短时间内的多次点击合并成一次；语义去抖则把连续的、同一含义的视觉变化合并成一个稳定状态：
 
-```text
-拿起苹果 → 咬 → 咀嚼 → 再咬 → 咀嚼
-                 ↓
-              吃东西
-```
+“拿起苹果、咬、咀嚼、再咬、咀嚼”可以归为同一个状态：**吃东西**。
 
 直到出现新的状态：
 
-```text
-吃东西 → 放下苹果 → 拿起手机
-                         ↓
-                      查看手机
-```
+从吃东西到放下苹果，再到拿起手机，状态转为**查看手机**。
 
 这可以用三层模型来理解：
 
@@ -332,17 +232,11 @@ Semantic Event
 
 所以 AOI 最终不应该只是：
 
-```text
-screen → event
-```
+只凭屏幕（screen）生成事件（event）。
 
 而应该是：
 
-```text
-screen + audio + task + history
-                         ↓
-                    relevant event
-```
+把屏幕、音频、任务和历史（screen、audio、task、history）放在一起判断，生成与当前任务有关的事件（relevant event）。
 
 “有意义的变化”是任务相关的，而不是纯粹由像素变化决定的。
 
@@ -406,30 +300,11 @@ report.pdf created
 
 一个更接近实际的循环是：
 
-```text
-LLM / VLM 观察当前状态
-        ↓
-决定下一组动作
-        ↓
-本地 Computer Runtime 连续执行
-        ├─ mouse move
-        ├─ click
-        ├─ keypress
-        ├─ scroll
-        └─ wait
-        ↓
-本地监控屏幕、DOM、窗口和网络状态
-        ↓
-判断是否到达决策边界
-        ├─ 否：继续等待或执行当前动作组
-        └─ 是：获取新观察并再次调用模型
-```
+[![LLM / VLM 观察状态并决定动作组。本地运行时连续执行并监控环境。未达到边界则继续等待或执行，到达边界则获取新观察并再次调用模型。](asserts/action-batch-decision.svg)](asserts/action-batch-decision.svg)
 
 例如模型决定执行：
 
-```text
-Settings → Network → Proxy
-```
+依次进入 `Settings`、`Network` 和 `Proxy`。
 
 它不需要在下面这些时刻重新推理：
 
@@ -448,21 +323,14 @@ spinner 转动
 
 所以一次操作通常更接近：
 
-```text
-LLM #1
-   ↓
-Local execution
-   ↓
-页面稳定或发生重要状态变化
-   ↓
-LLM #2
-```
+1. LLM #1 决定当前动作。
+2. 本地执行器执行（Local execution）。
+3. 等待页面稳定或发生重要状态变化。
+4. LLM #2 根据新状态决策。
 
 而不是：
 
-```text
-鼠标每移动一点 → LLM
-```
+鼠标每移动一点就调用一次 LLM。
 
 ## 十、一次推理可以产生一组动作，但必须在边界处停下
 
@@ -479,21 +347,15 @@ type "..."
 
 但动作不能无限批量。动作序列一旦遇到未知结果，就应该停止并重新观察：
 
-```text
-click Login
-        ↓
-登录成功？密码错误？验证码？2FA？网络错误？
-        ↓
-停止当前批次，等待新状态
-```
+点击 **Login** 后，当前批次停下，等待新状态。登录成功、密码错误、验证码、2FA 和网络错误分别需要不同的后续动作。
 
 因此可以用一个简单原则决定是否批处理：
 
-```text
-确定性连续操作       → 可以 batch
-会产生未知结果的操作   → stop + observe
-敏感或高风险操作       → stop + confirm
-```
+| 动作或可能后果 | 处理 |
+| --- | --- |
+| 确定性连续操作 | 可以合为一个批次（batch） |
+| 会产生未知结果的操作 | 停下并观察（stop + observe） |
+| 敏感或高风险操作 | 停下并确认（stop + confirm） |
 
 这里的“决策边界”同时也是安全边界。登录凭据、验证码、支付、删除或发送等动作，不能仅因为它们在动作序列中相邻，就被无条件地合并执行。
 
@@ -501,19 +363,7 @@ click Login
 
 把 Computer Use Agent 和机器人控制系统类比，可以更直观地看出不同组件的职责：
 
-```text
-Level 3：Task Planner
-LLM
-“登录后台并修改订单。”
-        ↓
-Level 2：Action Planner
-VLM / CUA
-“打开 Orders，搜索 1234，再进入 Edit。”
-        ↓
-Level 1：Execution Controller
-Local Runtime
-“移动鼠标、点击、输入、滚动、等待。”
-```
+[![第 3 层 LLM 提出任务，第 2 层 VLM / CUA 规划界面动作，第 1 层 Local Runtime 执行输入和等待。](asserts/agent-control-layers.svg)](asserts/agent-control-layers.svg)
 
 它们的频率不同：
 
@@ -534,15 +384,10 @@ CPU 不会为了知道键盘、网卡或磁盘有没有重要消息，而每一�
 
 同样，AOI 可以把下列变化过滤掉：
 
-```text
-页面动画       → 不 interrupt
-鼠标 hover      → 不 interrupt
-Loading         → 不 interrupt
-页面 Ready      → interrupt
-Error Dialog    → interrupt
-验证码出现      → interrupt
-任务结果改变    → interrupt
-```
+| 运行时观察到的变化 | 是否中断当前执行 |
+| --- | --- |
+| 页面动画、鼠标 hover、Loading | 不中断 |
+| 页面 Ready、Error Dialog、验证码出现、任务结果改变 | 中断 |
 
 这个类比强调的不是实现细节，而是责任边界：
 
@@ -555,43 +400,11 @@ Error Dialog    → interrupt
 
 把前面的部分合在一起，一个更完整的结构是：
 
-```text
-连续环境
-  ├─ 屏幕 / 音频 / DOM / 系统事件
-  │
-  ▼
-Fast Path：廉价观察层
-  ├─ 像素与区域变化检测
-  ├─ VAD
-  ├─ DOM / Accessibility / Network 状态
-  ├─ 已知状态机
-  └─ 动作执行与等待
-  │
-  ├─ 熟悉且稳定的状态 → 本地处理、合并或忽略
-  │
-  └─ 模糊、异常、任务相关变化
-             ↓
-Slow Path：语义理解与推理
-  ├─ 关键帧或代表片段
-  ├─ 语音转写结果
-  ├─ 结构化环境事件
-  ├─ 当前任务和历史状态
-  └─ VLM / LLM 决策
-             ↓
-        新一组动作
-```
+[![快速路径监控连续环境，稳定状态留在本地。模糊、异常或与任务相关的变化进入慢速路径，结合历史和多模态证据，由模型决定下一组动作。](asserts/observation-fast-slow.svg)](asserts/observation-fast-slow.svg)
 
 在理想情况下，可能发生的是：
 
-```text
-1000 次物理画面变化
-        ↓
-100 次候选状态变化
-        ↓
-20 次值得记录的事件
-        ↓
-5 次真正需要 LLM 决策
-```
+[![示例中，1000 次物理画面变化筛为 100 次候选状态变化，再得到 20 次值得记录的事件，最终只有 5 次真正需要 LLM 决策。](asserts/observation-frequency.svg)](asserts/observation-frequency.svg)
 
 这些数字只是示意，实际比例取决于任务。但“从高频原始变化逐层压缩到低频决策”的方向不会改变。
 
@@ -609,21 +422,7 @@ Slow Path：语义理解与推理
 
 最终的计算机使用 Agent 更接近下面这条链路：
 
-```text
-Continuous Environment
-        ↓
-Observation Runtime
-        ↓
-Semantic State / Event Stream
-        ↓
-Decision Boundary
-        ↓
-VLM / LLM Reasoning
-        ↓
-Action Batch
-        ↓
-Local Execution Controller
-```
+[![连续环境经由 Observation Runtime 生成语义状态或事件流；经过决策边界，VLM / LLM 推理产生动作批次并交给本地执行控制器。](asserts/observation-action-cycle.svg)](asserts/observation-action-cycle.svg)
 
 前一篇关于 [Context Window、Memory 与 Harness](Context-Engineering-Agent-Harness.md) 的文章讨论了“模型本轮应该看到什么”；AOI 解决的是更早一步的问题：连续环境中“什么值得被看见、什么值得被记住、什么时候值得唤醒模型”。两者合在一起，才构成一个可持续运行的 Computer Use Agent。
 

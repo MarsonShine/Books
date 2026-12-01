@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="481" height="308" viewBox="0 0 481 308" role="img" aria-labelledby="title desc">
+<title id="title">Dynamo 写入与复制</title>
+<desc id="desc">客户端按键选出节点 A。A 将写入同步复制到 B、C；B 和 D 借助异步复制检测并调节冲突，使中断后恢复的节点能赶上。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="26" y="20" width="105" height="40" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="78.5" y="46" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">客户端</text>
+<path d="M 133 40 L 162 40" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="169" y="20" width="156" height="40" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="247" y="46" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">键到节点的映射</text>
+<path d="M 328 40 L 358 40" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="365" y="20" width="92" height="40" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="411" y="46" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">节点 A</text>
+<path d="M 410 61 V 80 H 190 V 126" fill="none" stroke="#25649a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 410 80 V 126" fill="none" stroke="#25649a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="22" y="100" text-anchor="start" font-size="17" font-weight="700" fill="#25649a">同步复制</text>
+<text x="22" y="121" text-anchor="start" font-size="15" font-weight="500" fill="#4e6578">满足最低持久性要求</text>
+<rect x="144" y="132" width="92" height="38" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="190" y="157" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">节点 B</text>
+<rect x="365" y="132" width="92" height="38" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="411" y="157" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">节点 C</text>
+<path d="M 190 178 V 245" fill="none" stroke="#25649a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 180 248 V 177" fill="none" stroke="#25649a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+<text x="215" y="200" text-anchor="start" font-size="16" font-weight="650" fill="#13776e">冲突检测与异步复制</text>
+<text x="215" y="222" text-anchor="start" font-size="15" font-weight="500" fill="#4e6578">让恢复连接的节点追上更新</text>
+<rect x="139" y="251" width="92" height="38" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="185" y="276" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">节点 D</text>
+</g>
+</svg>

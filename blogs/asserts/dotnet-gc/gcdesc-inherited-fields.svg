@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="167" viewBox="0 0 410 167" role="img" aria-labelledby="title desc">
+<title id="title">基类与派生类的字段</title>
+<desc id="desc">基类的 BaseField1 是引用、BaseField2 是普通字段；派生类的引用 Field1 接在基类字段之后。</desc>
+<rect x="0.5" y="0.5" width="409" height="166" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">继承对象的字段顺序</text>
+<rect x="22" y="47" width="206" height="34" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="22" y="47" width="4" height="34" rx="0" fill="#00756c" stroke="none"/>
+<text x="36" y="69.5" font-size="16" fill="#17334a" text-anchor="start">BaseField1  (ref)</text>
+<rect x="22" y="81" width="206" height="34" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="22" y="81" width="4" height="34" rx="0" fill="#41586b" stroke="none"/>
+<text x="36" y="103.5" font-size="16" fill="#17334a" text-anchor="start">BaseField2</text>
+<rect x="22" y="115" width="206" height="34" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="22" y="115" width="4" height="34" rx="0" fill="#00756c" stroke="none"/>
+<text x="36" y="137.5" font-size="16" fill="#17334a" text-anchor="start">Field1  (ref)</text>
+<path d="M242,49h7v64h-7" fill="none" stroke="#14668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="256" y="86.0" font-size="15" fill="#14668a" text-anchor="start" font-weight="700">BaseClass</text>
+<path d="M242,117h7v30h-7" fill="none" stroke="#00756c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="256" y="137.0" font-size="15" fill="#00756c" text-anchor="start" font-weight="700">派生类</text>
+</g>
+</svg>

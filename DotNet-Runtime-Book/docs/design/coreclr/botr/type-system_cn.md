@@ -189,34 +189,9 @@ CoreCLR 中的静态变量是通过获取“静态基址（static base）”，�
 ### 每个类型的静态变量信息
 从 .NET 9 开始，静态变量 base 现在都与其所属的具体类型相关联。如图所示，静态数据可以从 MethodTable 出发获取：要么通过 DynamicStaticsInfo 获取 statics 指针；要么通过 ThreadStaticsInfo 获取 TLSIndex，然后与线程静态变量系统配合得到实际的线程静态 base。
 
-```mermaid
-classDiagram
-MethodTable : MethodTableAuxiliaryData* m_pAuxData
-MethodTable --> MethodTableAuxiliaryData
-MethodTableAuxiliaryData --> DynamicStaticsInfo : If has static variables
-MethodTableAuxiliaryData --> GenericStaticsInfo : If is generic and has static variables
-MethodTableAuxiliaryData --> ThreadStaticsInfo : If has thread local static variables
+[![从 MethodTable 到三类静态变量信息的有条件分支。](asserts/type-statics-lookup.svg)](asserts/type-statics-lookup.svg)
 
-DynamicStaticsInfo : StaticsPointer m_pGCStatics
-DynamicStaticsInfo : StaticsPointer m_pNonGCStatics
-
-GenericStaticsInfo : FieldDesc* m_pFieldDescs
-
-ThreadStaticsInfo : TLSIndex NonGCTlsIndex
-ThreadStaticsInfo : TLSIndex GCTlsIndex
-```
-
-```mermaid
-classDiagram
-
-note for StaticsPointer "StaticsPointer is a pointer sized integer"
-StaticsPointer : void* PointerToStaticBase
-StaticsPointer : bool HasClassConstructorBeenRun
-
-note for TLSIndex "TLSIndex is a 32bit integer"
-TLSIndex : TLSIndexType indexType
-TLSIndex : 24bit int indexOffset
-```
+[![指针大小的 StaticsPointer 与 32 位 TLSIndex 的字段。](asserts/statics-pointer-and-tls-index.svg)](asserts/statics-pointer-and-tls-index.svg)
 
 在上图中可以看到，我们为 non-gc 与 gc statics、以及线程静态与普通静态分别设有字段。对于普通静态，我们使用一个指针大小的字段，同时它也编码了类构造函数是否已执行。这么做是为了在无锁的情况下以原子方式同时获取静态字段地址，并判断是否需要触发类构造函数。对于 TLS 静态，检测类构造函数是否已执行的处理更复杂，并作为线程静态基础设施的一部分进行描述。访问 DynamicStaticsInfo 与 ThreadStaticsInfo 结构时不需要任何锁，因此必须确保对这些结构字段的访问可以通过一次内存访问完成，以避免内存顺序撕裂（memory order tearing）问题。
 
@@ -239,28 +214,7 @@ TLSIndex : 24bit int indexOffset
 3. 我们提供了一种极其有效的方法来访问少量非 gc 线程静态变量。（`TLSIndexType::DirectOnThreadLocalData` 的其余用法）
 
 #### 按线程划分的静态数据结构
-```mermaid
-classDiagram
-
-note for ThreadLocalInfo "每个线程都有 1 个这样的实例，并且它由 C++ 编译器/操作系统通过标准机制来管理。
-在 C++ 编译器中可以通过 `t_ThreadStatics` 变量找到它，原生的 Thread 类也会持有一个指向它的指针。
-"
-ThreadLocalInfo : int cNonCollectibleTlsData
-ThreadLocalInfo : void** pNonCollectibleTlsArrayData
-ThreadLocalInfo : int cCollectibleTlsData
-ThreadLocalInfo : void** pCollectibleTlsArrayData
-ThreadLocalInfo : InFlightTLSData *pInFightData
-ThreadLocalInfo : Thread* pThread
-ThreadLocalInfo : Special Thread Statics Shared Between Native and Managed code
-ThreadLocalInfo : byte[N] ExtendedDirectThreadLocalTLSData
-
-InFlightTLSData : InFlightTLSData* pNext
-InFlightTLSData : TLSIndex tlsIndex
-InFlightTLSData : OBJECTHANDLE hTLSData
-
-ThreadLocalInfo --> InFlightTLSData : 对于那些内存已经分配、但自该类完成类构造函数运行以来一直未被访问过的 TLS 静态变量
-InFlightTLSData --> InFlightTLSData : linked list
-```
+[![ThreadLocalInfo 的字段，以及与 InFlightTLSData 链表的关系。](asserts/thread-local-statics.svg)](asserts/thread-local-statics.svg)
 
 #### 获取线程静态变量地址的访问模式
 

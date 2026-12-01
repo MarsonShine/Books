@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="336" viewBox="0 0 490 336" role="img" aria-labelledby="title desc">
+<title id="title">交替发送与顺序发送的流完成时间</title>
+<desc id="desc">每格对应原示意中的一个传输块。交替发送时，流 1 到倒数第二格才可用。顺序发送时，流 1 在第 18 格后即可使用。两行中的流 2 都在最后一格完成。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="16" y="27" text-anchor="start" font-size="19" font-weight="700" fill="#172d42">传输块的发送顺序</text>
+<rect x="341" y="13" width="15" height="15" rx="2" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<text x="364" y="26" text-anchor="start" font-size="15" font-weight="500" fill="#172d42">流 1</text>
+<rect x="416" y="13" width="15" height="15" rx="2" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<text x="440" y="26" text-anchor="start" font-size="15" font-weight="500" fill="#172d42">流 2</text>
+<text x="18" y="63" text-anchor="start" font-size="16" font-weight="700" fill="#172d42">交替发送</text>
+<text x="448" y="89" text-anchor="end" font-size="15" font-weight="500" fill="#25649a">流 1 可用</text>
+<path d="M 451 92 L 451 101" fill="none" stroke="#25649a" stroke-width="2" />
+<rect x="18" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="32" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="46" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="60" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="74" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="88" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="102" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="116" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="130" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="144" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="158" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="172" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="186" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="200" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="214" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="228" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="242" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="256" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="270" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="284" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="298" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="312" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="326" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="340" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="354" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="368" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="382" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="396" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="410" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="424" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="438" y="103" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="452" y="103" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<path d="M 465 128 L 465 138" fill="none" stroke="#13776e" stroke-width="2" />
+<text x="462" y="154" text-anchor="end" font-size="15" font-weight="500" fill="#13776e">流 2 完成</text>
+<text x="18" y="181" text-anchor="start" font-size="16" font-weight="700" fill="#172d42">顺序发送</text>
+<text x="266" y="207" text-anchor="end" font-size="15" font-weight="500" fill="#25649a">流 1 可用</text>
+<path d="M 269 210 L 269 219" fill="none" stroke="#25649a" stroke-width="2" />
+<rect x="18" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="32" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="46" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="60" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="74" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="88" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="102" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="116" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="130" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="144" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="158" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="172" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="186" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="200" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="214" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="228" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="242" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="256" y="221" width="14" height="23" rx="0" fill="#568bb5" stroke="#325e82" stroke-width="1.4"/>
+<rect x="270" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="284" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="298" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="312" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="326" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="340" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="354" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="368" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="382" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="396" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="410" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="424" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="438" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<rect x="452" y="221" width="14" height="23" rx="0" fill="#c4e5df" stroke="#258175" stroke-width="1.4"/>
+<path d="M 465 246 L 465 256" fill="none" stroke="#13776e" stroke-width="2" />
+<text x="462" y="272" text-anchor="end" font-size="15" font-weight="500" fill="#13776e">流 2 完成</text>
+<path d="M 18 300 L 467 300" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<text x="465" y="322" text-anchor="end" font-size="15" font-weight="500" fill="#4e6578">发送时间</text>
+</g>
+</svg>

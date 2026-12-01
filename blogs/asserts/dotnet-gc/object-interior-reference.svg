@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="398" height="265" viewBox="0 0 398 265" role="img" aria-labelledby="title desc">
+<title id="title">指向字段的内部引用</title>
+<desc id="desc">obj 指向 MyObject 的 MethodTable*，内部引用 ptr 指向同一对象内的 Field2。</desc>
+<rect x="0.5" y="0.5" width="397" height="264" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">指向字段的内部引用</text>
+<text x="149" y="57" font-size="14" fill="#41586b" text-anchor="start">MyObject</text>
+<rect x="149" y="68" width="220" height="30" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="149" y="68" width="4" height="30" rx="0" fill="#41586b" stroke="none"/>
+<text x="163" y="88.5" font-size="16" fill="#17334a" text-anchor="start">Object header</text>
+<rect x="149" y="98" width="220" height="30" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<rect x="149" y="98" width="4" height="30" rx="0" fill="#14668a" stroke="none"/>
+<text x="163" y="118.5" font-size="16" fill="#17334a" text-anchor="start">MethodTable*</text>
+<rect x="149" y="128" width="220" height="30" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="149" y="128" width="4" height="30" rx="0" fill="#41586b" stroke="none"/>
+<text x="163" y="148.5" font-size="16" fill="#17334a" text-anchor="start">Field1</text>
+<rect x="149" y="158" width="220" height="30" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="149" y="158" width="4" height="30" rx="0" fill="#00756c" stroke="none"/>
+<text x="163" y="178.5" font-size="16" fill="#17334a" text-anchor="start">Field2</text>
+<rect x="149" y="188" width="220" height="30" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="149" y="188" width="4" height="30" rx="0" fill="#41586b" stroke="none"/>
+<text x="163" y="208.5" font-size="16" fill="#17334a" text-anchor="start">Field3</text>
+<rect x="149" y="218" width="220" height="30" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="149" y="218" width="4" height="30" rx="0" fill="#41586b" stroke="none"/>
+<text x="163" y="238.5" font-size="16" fill="#17334a" text-anchor="start">Field4</text>
+<text x="91" y="118.0" font-size="16" fill="#14668a" text-anchor="end" font-weight="700">obj</text>
+<path d="M98 113l39.5 0" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="146,113 137,117.68 137,108.32" fill="#14668a"/>
+<text x="91" y="178.0" font-size="16" fill="#00756c" text-anchor="end" font-weight="700">ptr</text>
+<path d="M98 173l39.5 0" fill="none" stroke="#00756c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="146,173 137,177.68 137,168.32" fill="#00756c"/>
+</g>
+</svg>

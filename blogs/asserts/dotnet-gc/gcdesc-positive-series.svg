@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="407" height="285" viewBox="0 0 407 285" role="img" aria-labelledby="title desc">
+<title id="title">两段引用的 GCDesc</title>
+<desc id="desc">从方法表沿地址递减方向依次读到 Count = 2、Offset1、Size1、Offset2、Size2。</desc>
+<rect x="0.5" y="0.5" width="406" height="284" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">两段引用的 GCDesc</text>
+<text x="22" y="57" font-size="14" fill="#41586b" text-anchor="start">低地址</text>
+<rect x="86" y="68" width="190" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="86" y="68" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="100" y="89.5" font-size="16" fill="#17334a" text-anchor="start">Size2</text>
+<rect x="86" y="100" width="190" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="86" y="100" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="100" y="121.5" font-size="16" fill="#17334a" text-anchor="start">Offset2</text>
+<rect x="86" y="132" width="190" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="86" y="132" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="100" y="153.5" font-size="16" fill="#17334a" text-anchor="start">Size1</text>
+<rect x="86" y="164" width="190" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="86" y="164" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="100" y="185.5" font-size="16" fill="#17334a" text-anchor="start">Offset1</text>
+<rect x="86" y="196" width="190" height="32" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<rect x="86" y="196" width="4" height="32" rx="0" fill="#14668a" stroke="none"/>
+<text x="100" y="217.5" font-size="16" fill="#17334a" text-anchor="start">Count = 2</text>
+<rect x="86" y="228" width="190" height="32" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<rect x="86" y="228" width="4" height="32" rx="0" fill="#14668a" stroke="none"/>
+<text x="100" y="249.5" font-size="16" fill="#17334a" text-anchor="start">MethodTable</text>
+<path d="M48 68l0 161.5" fill="none" stroke="#41586b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="48,238 52.68,229 43.32,229" fill="#41586b"/>
+<text x="22" y="267" font-size="14" fill="#41586b" text-anchor="start">高地址</text>
+<path d="M287,70h7v156h-7" fill="none" stroke="#00756c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="301" y="153.0" font-size="15" fill="#00756c" text-anchor="start" font-weight="700">GCDesc</text>
+</g>
+</svg>

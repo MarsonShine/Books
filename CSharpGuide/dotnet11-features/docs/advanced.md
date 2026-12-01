@@ -20,11 +20,11 @@ public union DeliveryNotice(ParcelArrived, ParcelDelayed);
 
 代码在 `DeliveryNotice` 上指定 `JsonUnionTypeStructuralClassifier`。它查看对象的根级字段，尝试找出唯一匹配的分支。运行后可以看到三种情况：
 
-```text
-有 TrackingId 和 Recipient  → ParcelArrived
-有 TrackingId 和 DelayHours → ParcelDelayed
-只有 TrackingId             → 无法唯一判断，抛出 JsonException
-```
+| 根级字段 | 分类结果 |
+| --- | --- |
+| `TrackingId`、`Recipient` | `ParcelArrived` |
+| `TrackingId`、`DelayHours` | `ParcelDelayed` |
+| 仅 `TrackingId` | 无法唯一判断，抛出 `JsonException` |
 
 第三种输入只有单号，而单号是两种通知都有的字段。序列化器没有足够信息确定分支，示例捕获异常并打印出来。
 

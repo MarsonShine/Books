@@ -30,13 +30,7 @@ dotnet run --project CSharpGuide/dotnet11-features -c Release -- runtime
 
 `TaskCompletionSource<int>` 可以理解成一个由代码控制完成时机的任务来源：`gate.Task` 是交给 `await` 等待的任务，`gate.SetResult(120)` 则让这个任务以结果 120 完成。在真实程序里，任务可能由文件读取或网络请求创建；这里用它来模拟“价格还没拿到”的状态。
 
-```text
-调用 CalculateTotalAsync
-  → LoadPriceAsync 开始等待价格
-  → 调用方拿到尚未完成的任务，IsCompleted 为 False
-  → 调用方执行 gate.SetResult(120)
-  → 等待价格的方法继续，依次算出 130 和 110
-```
+[![价格未就绪时先返回任务，设定价格后才恢复计算。](assets/runtime-async-resume.svg)](assets/runtime-async-resume.svg)
 
 等待期间线程可以去做其他工作。以后继续计算时，程序还得知道从哪一步继续，以及运费是 10 这样的信息。无论采用哪种异步实现，这些需要跨等待保留的数据都不能丢失。
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="398" height="192" viewBox="0 0 398 192" role="img" aria-labelledby="title desc">
+<title id="title">从内部指针寻找对象起点</title>
+<desc id="desc">ptr 指向数值 3，后一个槽为 4。之前的内容未知，单看此指针无法确定对象从哪里开始。</desc>
+<rect x="0.5" y="0.5" width="397" height="191" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">内部指针提供的信息</text>
+<rect x="149" y="53" width="219" height="53" rx="2" fill="#f5f8fa" stroke="none"/>
+<path d="M149 57V103 M368 57V103" fill="none" stroke="#99aeba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="258" y="85" font-size="16" fill="#41586b" text-anchor="middle">…  对象起点未知  …</text>
+<rect x="149" y="104" width="219" height="32" rx="0" fill="#fff1df" stroke="#99aeba"/>
+<rect x="149" y="104" width="4" height="32" rx="0" fill="#a55011" stroke="none"/>
+<text x="163" y="125.5" font-size="16" fill="#17334a" text-anchor="start">3</text>
+<rect x="149" y="136" width="219" height="32" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="149" y="136" width="4" height="32" rx="0" fill="#41586b" stroke="none"/>
+<text x="163" y="157.5" font-size="16" fill="#17334a" text-anchor="start">4</text>
+<text x="90" y="126" font-size="16" fill="#a55011" text-anchor="end" font-weight="700">ptr</text>
+<path d="M97 120l40.5 0" fill="none" stroke="#a55011" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="146,120 137,124.68 137,115.32" fill="#a55011"/>
+</g>
+</svg>

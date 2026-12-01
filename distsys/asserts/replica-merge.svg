@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="444" height="174" viewBox="0 0 444 174" role="img" aria-labelledby="title desc">
+<title id="title">分区恢复后的两次合并</title>
+<desc id="desc">先合并 A 和 B 的状态，再把这个中间结果与 C 的状态合并。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="12" width="76" height="36" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="50" y="36" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">副本 A</text>
+<rect x="12" y="68" width="76" height="36" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="50" y="92" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">副本 B</text>
+<rect x="12" y="125" width="76" height="36" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="50" y="149" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">副本 C</text>
+<path d="M 88 30 L 121 30 L 149 48" fill="none" stroke="#25649a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 88 86 L 121 86 L 149 66" fill="none" stroke="#25649a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="156" y="39" width="85" height="38" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="198.5" y="64" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">合并</text>
+<path d="M 241 58 L 276 58 L 276 116" fill="none" stroke="#25649a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M 90 143 L 227 143" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="233" y="123" width="86" height="38" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="276" y="148" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">合并</text>
+<path d="M 319 142 L 351 142" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="357" y="123" width="70" height="38" rx="9" fill="#fff3da" stroke="#955712" stroke-width="1.4"/><text x="392" y="148" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">结果</text>
+</g>
+</svg>

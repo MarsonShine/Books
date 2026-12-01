@@ -6,12 +6,15 @@
 
 URI 目前由 (RFC 3986) [^1] 规定，是用于引用资源的字符串。就分布式系统而言，URI 有三种不同的作用--命名、寻址和识别资源。我们将重点讨论在 WWW 中识别资源的 URI，尽管它们也可用于其他抽象或物理实体。根据规范，URI 由五个部分组成：`schema`、`authority`、`path`、`query` 和 `fragment`。不过，只有 `schema` 和 `path` 是必须的，其他部分都是可选的。`scheme` 声明 URI 的类型，因此决定了 URI 其他部分的含义。如果使用，`authority` 指向引用资源的负责机构。在使用 http 作为方案的情况下，这一部分成为必填部分，包含托管该资源的网络服务器的主机。可选择包含端口号（http 默认为 80）和验证数据（已废弃）。必选路径部分用于在 `schema`（和 `authority`）范围内对资源进行寻址。它通常采用分层结构。可选的 `query` 部分提供非分层数据，作为资源标识符的一部分。`fragment` 可用于指向资源中的某一部分。下面的示例改编自 RFC 3986，使用了所有五个部分：
 
-```
-   http://example.com:8080/over/there?search=test#first
-    \_/   \______________/\_________/ \_________/ \__/
-     |           |            |            |        |
-   scheme     authority      path        query   fragment
-```
+`http://example.com:8080/over/there?search=test#first`
+
+| URI 组成部分 | 示例中的值 |
+| --- | --- |
+| 协议方案（scheme） | `http` |
+| 网络位置（authority） | `example.com:8080` |
+| 路径（path） | `/over/there` |
+| 查询（query） | `search=test` |
+| 片段（fragment） | `first` |
 
 它标识了一个网络资源（`scheme` 为 http），该资源托管在 `example.com`（端口为 `8080`）上。资源 `path` 为 /over/there，`query` 组件包含 key/value 对 `search=test`。此外，还引用了资源的 `first` 片段。
 

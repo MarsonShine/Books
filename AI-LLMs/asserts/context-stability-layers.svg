@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="395" viewBox="0 0 560 395" role="img" aria-labelledby="title desc">
+  <title id="title">按更新频率组织四层 Context</title>
+  <desc id="desc">L0 稳定前缀长期不变，L1 检查点在一个 Epoch 内不变，L2 保存最近对话和当前步骤所需的事实与历史，L3 保存本轮检索结果等即时信息。</desc>
+  <rect x="1" y="1" width="558" height="393" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="24" y="16" width="512" height="98" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="40" y="46" font-size="19" text-anchor="start" font-weight="650" fill="#245582">L0 · Stable Prefix</text>
+    <text x="40" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#183548">Agent 身份、策略、基础协议、输出契约</text>
+    <text x="40" y="96" font-size="16" text-anchor="start" font-weight="400" fill="#183548">长时间保持不变</text>
+    <rect x="24" y="121" width="512" height="98" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="40" y="151" font-size="19" text-anchor="start" font-weight="650" fill="#245582">L1 · Frozen Checkpoint</text>
+    <text x="40" y="176" font-size="16" text-anchor="start" font-weight="400" fill="#183548">当前任务状态、已确认事实、决策、TODO</text>
+    <text x="40" y="201" font-size="16" text-anchor="start" font-weight="400" fill="#183548">一个 Epoch 内保持不变</text>
+    <rect x="24" y="226" width="512" height="73" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="40" y="256" font-size="19" text-anchor="start" font-weight="650" fill="#176457">L2 · Working Set</text>
+    <text x="40" y="281" font-size="16" text-anchor="start" font-weight="400" fill="#183548">最近对话、当前步骤依赖的事实和少量相关历史</text>
+    <rect x="24" y="306" width="512" height="73" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="40" y="336" font-size="19" text-anchor="start" font-weight="650" fill="#83500a">L3 · Ephemeral Context</text>
+    <text x="40" y="361" font-size="16" text-anchor="start" font-weight="400" fill="#183548">本轮检索结果、临时 Skill、Tool Result、当前时间</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="181" viewBox="0 0 416 181" role="img" aria-labelledby="title desc">
+<title id="title">对象从第一个区间内部开始</title>
+<desc id="desc">对象从第一个 64 字节区间内部开始，没有对齐监视边界，四个位仍都是 0。</desc>
+<rect x="0.5" y="0.5" width="415" height="180" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">对象从第一个区间内部开始</text>
+<text x="55" y="56" font-size="14" fill="#41586b" text-anchor="start">边界间隔 64 字节</text>
+<rect x="55" y="71" width="83" height="31" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<text x="55" y="140" font-size="17" fill="#41586b" text-anchor="middle" font-weight="700">0</text>
+<path d="M55 105v12" fill="none" stroke="#99aeba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="138" y="71" width="83" height="31" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<text x="138" y="140" font-size="17" fill="#41586b" text-anchor="middle" font-weight="700">0</text>
+<path d="M138 105v12" fill="none" stroke="#99aeba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="221" y="71" width="83" height="31" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<text x="221" y="140" font-size="17" fill="#41586b" text-anchor="middle" font-weight="700">0</text>
+<path d="M221 105v12" fill="none" stroke="#99aeba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="304" y="71" width="83" height="31" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<text x="304" y="140" font-size="17" fill="#41586b" text-anchor="middle" font-weight="700">0</text>
+<path d="M304 105v12" fill="none" stroke="#99aeba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="13" y="140" font-size="15" fill="#41586b" text-anchor="start">bit</text>
+<circle cx="105" cy="86" r="5" fill="#a55011"/>
+<path d="M105 85v-17" fill="none" stroke="#a55011" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="184" y="165" font-size="14" fill="#a55011" text-anchor="middle">橙点为对象起点</text>
+</g>
+</svg>

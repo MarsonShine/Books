@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="303" viewBox="0 0 560 303" role="img" aria-labelledby="title desc">
+  <title id="title">float 和 double 的位布局</title>
+  <desc id="desc">float 的符号、指数、尾数字段占 1、8、23 位；double 对应为 1、11、52 位。</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="20" y="34" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#1c3046" text-anchor="start">浮点数的位字段</text>
+  <text x="20" y="61" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">从最高有效位到最低有效位，每个小格表示 1 位。</text>
+  <text x="24" y="88" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">float · 32 位</text>
+  <rect x="24" y="100" width="8" height="27" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="32" y="100" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="40" y="100" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="48" y="100" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="56" y="100" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="64" y="100" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="72" y="100" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="80" y="100" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="88" y="100" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="96" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="104" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="112" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="120" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="128" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="136" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="144" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="152" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="160" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="168" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="176" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="184" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="192" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="200" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="208" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="216" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="224" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="232" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="240" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="248" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="256" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="264" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="272" y="100" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="24" y="143" width="13" height="13" rx="2" fill="#fff0d3" stroke="#a56b19"/>
+  <text x="44" y="156" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">符号 1 位</text>
+  <rect x="153" y="143" width="13" height="13" rx="2" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="173" y="156" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">指数 8 位</text>
+  <rect x="294" y="143" width="13" height="13" rx="2" fill="#d9efeb" stroke="#348276"/>
+  <text x="314" y="156" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">尾数 23 位</text>
+  <text x="24" y="207" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">double · 64 位</text>
+  <rect x="24" y="219" width="8" height="27" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="32" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="40" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="48" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="56" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="64" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="72" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="80" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="88" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="96" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="104" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="112" y="219" width="8" height="27" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="120" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="128" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="136" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="144" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="152" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="160" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="168" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="176" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="184" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="192" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="200" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="208" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="216" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="224" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="232" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="240" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="248" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="256" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="264" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="272" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="280" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="288" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="296" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="304" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="312" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="320" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="328" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="336" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="344" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="352" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="360" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="368" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="376" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="384" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="392" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="400" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="408" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="416" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="424" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="432" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="440" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="448" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="456" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="464" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="472" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="480" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="488" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="496" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="504" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="512" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="520" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="528" y="219" width="8" height="27" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="24" y="262" width="13" height="13" rx="2" fill="#fff0d3" stroke="#a56b19"/>
+  <text x="44" y="275" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">符号 1 位</text>
+  <rect x="153" y="262" width="13" height="13" rx="2" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="173" y="275" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">指数 11 位</text>
+  <rect x="294" y="262" width="13" height="13" rx="2" fill="#d9efeb" stroke="#348276"/>
+  <text x="314" y="275" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">尾数 52 位</text>
+</svg>

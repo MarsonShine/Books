@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="373" viewBox="0 0 560 373" role="img" aria-labelledby="title desc">
+  <title id="title">按执行账本处理工具调用</title>
+  <desc id="desc">LLM 提出调用后，Runtime 为工具名和规范化参数计算 fingerprint 并查询 Execution Ledger。已有有效结果则复用，执行中则等待或共享结果，无记录才执行并登记。</desc>
+  <rect x="1" y="1" width="558" height="371" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="42" y="15" width="476" height="42" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="42" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">LLM 提出 Tool Call</text>
+    <path d="M280 57v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,74 284.2,66 275.8,66" fill="#486175" />
+    <rect x="42" y="78" width="476" height="58" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="101.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Runtime 计算 fingerprint</text>
+    <text x="280" y="124.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">使用工具名和规范化参数</text>
+    <path d="M280 136v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,153 284.2,145 275.8,145" fill="#486175" />
+    <rect x="42" y="157" width="476" height="42" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="280" y="184" font-size="17" text-anchor="middle" font-weight="650" fill="#83500a">查询 Execution Ledger</text>
+    <path d="M280 199v14H31v132" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M31 239H51" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="51,239 43,234.8 43,243.2" fill="#486175" />
+    <rect x="55" y="220" width="470" height="38" rx="6" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="66" y="245" font-size="16" text-anchor="start" font-weight="650" fill="#183548">已执行且结果仍有效</text>
+    <text x="255" y="245" font-size="16" text-anchor="start" font-weight="400" fill="#183548">复用 ResultRef</text>
+    <path d="M31 289H51" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="51,289 43,284.8 43,293.2" fill="#486175" />
+    <rect x="55" y="270" width="470" height="38" rx="6" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="66" y="295" font-size="16" text-anchor="start" font-weight="650" fill="#183548">正在执行</text>
+    <text x="255" y="295" font-size="16" text-anchor="start" font-weight="400" fill="#183548">等待或共享同一个结果</text>
+    <path d="M31 339H51" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="51,339 43,334.8 43,343.2" fill="#486175" />
+    <rect x="55" y="320" width="470" height="38" rx="6" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="66" y="345" font-size="16" text-anchor="start" font-weight="650" fill="#183548">没有记录</text>
+    <text x="255" y="345" font-size="16" text-anchor="start" font-weight="400" fill="#183548">执行工具并写入 Ledger</text>
+  </g>
+</svg>

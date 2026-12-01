@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="258" viewBox="0 0 480 258" role="img" aria-labelledby="title desc">
+<title id="title">分支的向量时钟与部分顺序</title>
+<desc id="desc">从共同祖先 master (1,0,0) 往上，三个分支各自推进。A 的两个版本为 (1,1,0)、(1,2,0)，master 为 (2,0,0)、(3,0,0)，B 为 (1,0,1)、(1,0,2)。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<path d="M 240 187 L 83 148" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 83 116 L 83 77" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 240 187 L 240 148" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 240 116 L 240 77" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 240 187 L 397 148" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M 397 116 L 397 77" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<text x="83" y="29" text-anchor="middle" font-size="17" font-weight="700" fill="#25649a" font-family="Consolas, monospace">branch A</text>
+<rect x="27" y="43" width="112" height="32" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="83" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">(1,2,0)</text>
+<rect x="27" y="114" width="112" height="32" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="83" y="136" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">(1,1,0)</text>
+<text x="240" y="29" text-anchor="middle" font-size="17" font-weight="700" fill="#13776e" font-family="Consolas, monospace">master</text>
+<rect x="184" y="43" width="112" height="32" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="240" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">(3,0,0)</text>
+<rect x="184" y="114" width="112" height="32" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="240" y="136" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">(2,0,0)</text>
+<text x="397" y="29" text-anchor="middle" font-size="17" font-weight="700" fill="#955712" font-family="Consolas, monospace">branch B</text>
+<rect x="341" y="43" width="112" height="32" rx="9" fill="#fff3da" stroke="#955712" stroke-width="1.4"/><text x="397" y="65" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">(1,0,2)</text>
+<rect x="341" y="114" width="112" height="32" rx="9" fill="#fff3da" stroke="#955712" stroke-width="1.4"/><text x="397" y="136" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">(1,0,1)</text>
+<rect x="184" y="186" width="112" height="34" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="240" y="209" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">(1,0,0)</text>
+<text x="240" y="243" text-anchor="middle" font-size="15" font-weight="500" fill="#4e6578">共同祖先 · master</text>
+</g>
+</svg>

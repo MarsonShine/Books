@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="416" viewBox="0 0 560 416" role="img" aria-labelledby="title desc">
+  <title id="title">Observation Runtime 的输入、处理和输出</title>
+  <desc id="desc">电脑环境的五类信号经过运行时的六项处理，统一为 Observation Event 供 Agent 或 LLM 使用。</desc>
+  <rect x="1" y="1" width="558" height="414" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="24" y="16" width="512" height="123" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="40" y="46" font-size="19" text-anchor="start" font-weight="650" fill="#35495c">电脑环境</text>
+    <text x="40" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#183548">屏幕与窗口　·　音频与麦克风</text>
+    <text x="40" y="96" font-size="16" text-anchor="start" font-weight="400" fill="#183548">浏览器 DOM / Accessibility Tree</text>
+    <text x="40" y="121" font-size="16" text-anchor="start" font-weight="400" fill="#183548">鼠标、键盘和系统通知　·　文件系统和网络状态</text>
+    <path d="M280 139v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,156 284.2,148 275.8,148" fill="#486175" />
+    <rect x="24" y="160" width="512" height="98" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="40" y="190" font-size="19" text-anchor="start" font-weight="650" fill="#245582">Observation Runtime</text>
+    <text x="40" y="215" font-size="16" text-anchor="start" font-weight="400" fill="#183548">变化检测　·　关键帧采样　·　VAD / ASR</text>
+    <text x="40" y="240" font-size="16" text-anchor="start" font-weight="400" fill="#183548">状态估计　·　事件聚合　·　视觉与多模态摘要</text>
+    <path d="M280 258v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,275 284.2,267 275.8,267" fill="#486175" />
+    <rect x="24" y="279" width="512" height="50" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="40" y="309" font-size="19" text-anchor="start" font-weight="650" fill="#176457">统一 Observation Event</text>
+    <path d="M280 329v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,346 284.2,338 275.8,338" fill="#486175" />
+    <rect x="24" y="350" width="512" height="50" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="40" y="380" font-size="19" text-anchor="start" font-weight="650" fill="#176457">Agent / LLM</text>
+  </g>
+</svg>

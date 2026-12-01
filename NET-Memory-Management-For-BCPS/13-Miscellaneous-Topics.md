@@ -2511,38 +2511,11 @@ public unsafe struct DiscriminatedUnion
 > - **需要额外标识**：通常需要额外字段标识当前存储的类型
 > - **类型不安全**：需要程序员确保类型使用的正确性
 
-若要检查类型的布局，有几种方法可用。推荐两款优秀的免费工具：其一是Sergey Teplyakov开发的 [ObjectLayoutInspector](https://github.com/SergeyTeplyakov/ObjectLayoutInspector) 库（GitHub开源且提供NuGet包），专用于检查对象内存布局。通过简单的方法调用即可分析类型（见清单13-89），结果会以ASCII图表直观呈现（见清单13-90）。
+若要检查类型的布局，有几种方法可用。推荐两款优秀的免费工具：其一是Sergey Teplyakov开发的 [ObjectLayoutInspector](https://github.com/SergeyTeplyakov/ObjectLayoutInspector) 库（GitHub开源且提供NuGet包），专用于检查对象内存布局。通过简单的方法调用即可分析类型（见清单13-89），工具会列出字段偏移、大小和填充字节（见下图）。
 
-清单 13-90. 清单 13-89 程序打印的结果
+清单 13-90 的布局结果按字节偏移重绘如下。
 
-```
-Type layout for 'AlignedDouble'
-Size: 24 bytes. Paddings: 11 bytes (%45 of empty space)
-|===========================|
-| 0: Byte B (1 byte) |
-|---------------------------|
-| 1-7: padding (7 bytes) |
-|---------------------------|
-| 8-15: Double D (8 bytes) |
-|---------------------------|
-| 16-19: Int32 I (4 bytes) |
-|---------------------------|
-| 20-23: padding (4 bytes) |
-|===========================|
-Type layout for 'AlignedDoubleWithReference'
-Size: 24 bytes. Paddings: 3 bytes (%12 of empty space)
-|===========================|
-| 0-7: Object O (8 bytes) |
-|---------------------------|
-| 8-15: Double D (8 bytes) |
-|---------------------------|
-| 16-19: Int32 I (4 bytes) |
-|---------------------------|
-| 20: Byte B (1 byte) |
-|---------------------------|
-| 21-23: padding (3 bytes) |
-|===========================|
-```
+[![两个结构体的 24 字节逐格对齐，灰色填充从 11 字节减少到 3 字节。](asserts/aligned-double-padding.svg)](asserts/aligned-double-padding.svg)
 
 如果你不想直接使用控制台应用程序来打印对象的布局，可以通过手动方式消费分析后的布局（参见代码清单13-91）。
 

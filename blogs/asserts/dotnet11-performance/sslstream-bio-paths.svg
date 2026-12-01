@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="475" height="349" viewBox="0 0 475 349" role="img" aria-labelledby="title desc">
+<title id="title">Linux 上的 SslStream 解密路径</title>
+<desc id="desc">旧路径经内存 BIO 和 SslStream 内部明文缓冲中转；自定义 BIO 让 OpenSSL 直接读已有缓冲，解密后尽可能直接写入用户缓冲。</desc>
+<rect x="0.5" y="0.5" width="474" height="348" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">Linux 上的 SslStream 解密路径</text>
+<text x="123.5" y="62" font-size="17" fill="#14668a" text-anchor="middle" font-weight="700">内存 BIO</text>
+<text x="350.5" y="62" font-size="17" fill="#00756c" text-anchor="middle" font-weight="700">自定义 BIO</text>
+<rect x="20" y="80" width="207" height="34" rx="5" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="123.5" y="103" font-size="15" fill="#17334a" text-anchor="middle">收到密文</text>
+<path d="M123.5 115l0 7.5" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="123.5,131 128.18,122 118.82,122" fill="#14668a"/>
+<rect x="20" y="134" width="207" height="34" rx="5" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="123.5" y="157" font-size="15" fill="#17334a" text-anchor="middle">复制到内存 BIO</text>
+<path d="M123.5 169l0 7.5" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="123.5,185 128.18,176 118.82,176" fill="#14668a"/>
+<rect x="20" y="188" width="207" height="34" rx="5" fill="#f5f8fa" stroke="#99aeba"/>
+<text x="123.5" y="211" font-size="15" fill="#17334a" text-anchor="middle">OpenSSL 解密</text>
+<path d="M123.5 223l0 7.5" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="123.5,239 128.18,230 118.82,230" fill="#14668a"/>
+<rect x="20" y="242" width="207" height="34" rx="5" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="123.5" y="265" font-size="15" fill="#17334a" text-anchor="middle">SslStream 内部明文缓冲</text>
+<path d="M123.5 277l0 7.5" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="123.5,293 128.18,284 118.82,284" fill="#14668a"/>
+<rect x="20" y="296" width="207" height="34" rx="5" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="123.5" y="319" font-size="15" fill="#17334a" text-anchor="middle">复制到用户缓冲</text>
+<rect x="247" y="80" width="207" height="34" rx="5" fill="#def3ef" stroke="#99aeba"/>
+<text x="350.5" y="103" font-size="15" fill="#17334a" text-anchor="middle">收到密文</text>
+<path d="M350.5 115l0 7.5" fill="none" stroke="#00756c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="350.5,131 355.18,122 345.82,122" fill="#00756c"/>
+<rect x="247" y="134" width="207" height="34" rx="5" fill="#def3ef" stroke="#99aeba"/>
+<text x="350.5" y="157" font-size="15" fill="#17334a" text-anchor="middle">直接读取已有缓冲</text>
+<path d="M350.5 169l0 7.5" fill="none" stroke="#00756c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="350.5,185 355.18,176 345.82,176" fill="#00756c"/>
+<rect x="247" y="188" width="207" height="34" rx="5" fill="#f5f8fa" stroke="#99aeba"/>
+<text x="350.5" y="211" font-size="15" fill="#17334a" text-anchor="middle">OpenSSL 解密</text>
+<path d="M350.5 223l0 7.5" fill="none" stroke="#00756c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="350.5,239 355.18,230 345.82,230" fill="#00756c"/>
+<rect x="247" y="242" width="207" height="34" rx="5" fill="#def3ef" stroke="#99aeba"/>
+<text x="350.5" y="265" font-size="15" fill="#17334a" text-anchor="middle">尽可能直接写入用户缓冲</text>
+</g>
+</svg>

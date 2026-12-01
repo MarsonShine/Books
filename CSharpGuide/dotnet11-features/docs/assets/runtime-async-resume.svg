@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="563" height="332" viewBox="0 0 563 332" role="img" aria-labelledby="title desc">
+  <title id="title">价格等待与恢复</title>
+  <desc id="desc">CalculateTotalAsync 调用 LoadPriceAsync，调用方取得未完成的任务，调用 gate.SetResult(120) 后，异步方法恢复，依次得到 130 和 110。</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="18" y="33" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#1c3046" text-anchor="start">价格尚未就绪的一次调用</text>
+  <text x="22" y="66" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">调用方</text>
+  <text x="317" y="66" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">异步方法</text>
+  <path d="M37 82 L37 311" fill="none" stroke="#91a8b5" stroke-width="1"/>
+  <path d="M322 82 L322 311" fill="none" stroke="#91a8b5" stroke-width="1"/>
+  <text x="55" y="109" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">调用 CalculateTotalAsync</text>
+  <path d="M39 121 H320" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="320,121 311,125.3 311,116.7" fill="#476578"/>
+  <text x="338" y="145" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">LoadPriceAsync 等待价格</text>
+  <text x="56" y="165" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">返回尚未完成的任务</text>
+  <path d="M321 176 H39" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="39,176 48,171.7 48,180.3" fill="#476578"/>
+  <text x="55" y="205" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">IsCompleted 为 False</text>
+  <text x="55" y="243" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">gate.SetResult(120)</text>
+  <path d="M39 255 H320" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="320,255 311,259.3 311,250.7" fill="#476578"/>
+  <text x="338" y="278" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">恢复执行</text>
+  <text x="338" y="304" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">依次算出 130 和 110</text>
+</svg>

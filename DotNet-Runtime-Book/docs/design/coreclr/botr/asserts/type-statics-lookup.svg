@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="658" viewBox="0 0 540 658" role="img" aria-labelledby="title desc">
+  <title id="title">从类型找到静态数据</title>
+  <desc id="desc">MethodTable 的 m_pAuxData 指向辅助数据，根据类型是否具有静态变量、泛型静态变量和线程静态变量取得对应信息。</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="18" y="33" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#1c3046" text-anchor="start">从类型找到静态数据</text>
+  <rect x="27" y="51" width="484" height="75" rx="8" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="42" y="80" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">MethodTable</text>
+  <text x="42" y="102" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">MethodTableAuxiliaryData* m_pAuxData</text>
+  <path d="M75 128 V151" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="75,151 70.7,142 79.3,142" fill="#476578"/>
+  <rect x="29" y="155" width="480" height="46" rx="6" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="46" y="184" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">MethodTableAuxiliaryData</text>
+  <path d="M74 201 V548" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M74 265 H105" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="105,265 96,269.3 96,260.7" fill="#476578"/>
+  <rect x="109" y="223" width="400" height="130" rx="8" fill="#d9efeb" stroke="#348276"/>
+  <text x="124" y="252" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">DynamicStaticsInfo</text>
+  <text x="124" y="277" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">类型具有静态变量</text>
+  <text x="124" y="301" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">StaticsPointer m_pGCStatics</text>
+  <text x="124" y="325" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">StaticsPointer m_pNonGCStatics</text>
+  <path d="M74 419 H105" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="105,419 96,423.3 96,414.7" fill="#476578"/>
+  <rect x="109" y="377" width="400" height="106" rx="8" fill="#d9efeb" stroke="#348276"/>
+  <text x="124" y="406" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">GenericStaticsInfo</text>
+  <text x="124" y="431" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">泛型类型具有静态变量</text>
+  <text x="124" y="455" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">FieldDesc* m_pFieldDescs</text>
+  <path d="M74 548 H105" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="105,548 96,552.3 96,543.7" fill="#476578"/>
+  <rect x="109" y="506" width="400" height="130" rx="8" fill="#d9efeb" stroke="#348276"/>
+  <text x="124" y="535" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">ThreadStaticsInfo</text>
+  <text x="124" y="560" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">类型具有线程静态变量</text>
+  <text x="124" y="584" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">TLSIndex NonGCTlsIndex</text>
+  <text x="124" y="608" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">TLSIndex GCTlsIndex</text>
+</svg>

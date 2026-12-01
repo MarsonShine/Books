@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="192" viewBox="0 0 424 192" role="img" aria-labelledby="title desc">
+<title id="title">单个引用字段的偏移与大小</title>
+<desc id="desc">64 位示例中，对象头、方法表指针和 Field1 各占 8 字节。从 MethodTable* 起算，Field1 的偏移是 8，编码的大小为 8 − 24 = −16。</desc>
+<rect x="0.5" y="0.5" width="423" height="191" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">单个引用字段 · 64 位示例</text>
+<rect x="95" y="51" width="167" height="31" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="95" y="51" width="4" height="31" rx="0" fill="#41586b" stroke="none"/>
+<text x="109" y="72.0" font-size="16" fill="#17334a" text-anchor="start">Object header</text>
+<rect x="95" y="82" width="167" height="31" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<rect x="95" y="82" width="4" height="31" rx="0" fill="#14668a" stroke="none"/>
+<text x="109" y="103.0" font-size="16" fill="#17334a" text-anchor="start">MethodTable*</text>
+<rect x="95" y="113" width="167" height="31" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="95" y="113" width="4" height="31" rx="0" fill="#00756c" stroke="none"/>
+<text x="109" y="134.0" font-size="16" fill="#17334a" text-anchor="start">Field1  (ref)</text>
+<text x="78" y="103" font-size="15" fill="#14668a" text-anchor="end">起点 0</text>
+<path d="M82 98l4.3 0" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="92,98 85.8,101.224 85.8,94.776" fill="#14668a"/>
+<text x="78" y="134" font-size="15" fill="#00756c" text-anchor="end">偏移 8</text>
+<path d="M82 129l4.3 0" fill="none" stroke="#00756c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="92,129 85.8,132.224 85.8,125.776" fill="#00756c"/>
+<path d="M273,53h7v89h-7" fill="none" stroke="#41586b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="287" y="102.5" font-size="15" fill="#41586b" text-anchor="start" font-weight="700">共 24 字节</text>
+<text x="25" y="171" font-size="15" fill="#17334a" text-anchor="start">Size = 引用区 8 字节 − 对象 24 字节 = −16</text>
+</g>
+</svg>

@@ -102,14 +102,11 @@ static int Total(IEnumerable<int> source)
 
 现在假设某条快速路径已经确定源是某种具体集合。优化会沿着下面的依赖关系展开：
 
-```text
-确定集合类型
-  → 确定 GetEnumerator 的实现
-  → 内联后看见枚举器的创建
-  → 确定 MoveNext / Current 的实现
-  → 判断枚举器是否会逃出当前计算
-  → 可以时去掉堆分配，再把枚举器字段拆成局部值
-```
+1. 确定集合类型，从而确定 `GetEnumerator` 的实现。
+2. 内联 `GetEnumerator`，看见枚举器的创建。
+3. 确定 `MoveNext` 和 `Current` 的实现。
+4. 判断枚举器是否会逃出当前计算。
+5. 条件满足时，去掉堆分配，再把枚举器字段拆成局部值。
 
 最棘手的是备用路径。JIT 仍要保留接口调用，普通的保守分析可能因此认为“这个枚举器也许会被未知方法保存”。条件逃逸分析需要证明：快速路径创建的那个具体枚举器，不会走到不兼容类型的备用调用。证明成立后，才能针对快速路径消除分配。
 
@@ -203,12 +200,11 @@ static async Task<int> GetTotalAsync(bool cacheHit, int deliveryFee)
 
 假设商品价格为 120，运费传入 10，最终结果就是 110。方法之间的关系是：
 
-```text
-GetTotalAsync
-    等 AddDeliveryFeeAsync 算出含运费的金额，再减 20
-        等 LoadPriceAsync 取得价格，再加运费
-            命中缓存就立即得到 120，否则读取文件
-```
+| 调用的方法 | 等待的结果 | 接下来的计算 |
+| --- | --- | --- |
+| `GetTotalAsync` | `AddDeliveryFeeAsync` 算出的含运费金额 | 减去 20 |
+| `AddDeliveryFeeAsync` | `LoadPriceAsync` 取得的商品价格 | 加上运费 10 |
+| `LoadPriceAsync` | 缓存命中时立即取得 120，否则等待文件读取 | 返回商品价格 |
 
 调用方可以这样取得最终任务，查询它的状态，再等待结果：
 
@@ -228,13 +224,7 @@ int total = await totalTask;
 
 先走缓存命中的情况。`LoadPriceAsync` 立即得到 120，但返回给上一层的是 `Task<int>`。`AddDeliveryFeeAsync` 从这个已完成的任务里取得 120，加上运费，再返回一个结果为 130 的任务。最外层同样取得 130，减去优惠，返回结果为 110 的任务。
 
-```text
-LoadPriceAsync：      得到 120 → 返回结果为 120 的 Task<int>
-                                      ↓ await 取得 120
-AddDeliveryFeeAsync： 加上 10 → 返回结果为 130 的 Task<int>
-                                      ↓ await 取得 130
-GetTotalAsync：       减去 20 → 返回结果为 110 的 Task<int>
-```
+[![传统方式中，各层返回任务。调用方依次 await 取得 120 和 130，最终任务结果为 110。](../asserts/dotnet11-performance/async-task-returns.svg)](../asserts/dotnet11-performance/async-task-returns.svg)
 
 这一次谁都没有真的等文件，三个方法都可以在当前线程上接着执行。但是方法之间仍然按任务来传递结果。具体新建多少对象，还受任务缓存和其他优化影响；图里描述的是传递过程，不能直接当作分配计数。
 
@@ -263,12 +253,7 @@ GetTotalAsync：       减去 20 → 返回结果为 110 的 Task<int>
 2. `AddDeliveryFeeAsync` 加上 10，把 130 直接交给 `GetTotalAsync`。
 3. `GetTotalAsync` 减去 20，得到 110。假设外部调用方要拿到一个任务，就由通常入口提供结果为 110 的 `Task<int>`。
 
-```text
-LoadPriceAsync          AddDeliveryFeeAsync          GetTotalAsync
-    120 ──直接传值──→      120 + 10 ──直接传值──→       130 - 20
-                                                          ↓
-                                            向外部提供 Task<int>，结果是 110
-```
+[![Runtime Async 在缓存命中时跨两层直接传递整数 120 和 130，向外部调用方返回结果为 110 的任务。](../asserts/dotnet11-performance/async-direct-returns.svg)](../asserts/dotnet11-performance/async-direct-returns.svg)
 
 **中间两层可以直接传递整数，不必先返回任务、再从任务里取出整数。**原来的三个方法仍然分工清楚，业务计算一项也没少，运行时省下了这两处任务相关的处理。
 
@@ -294,29 +279,19 @@ LoadPriceAsync          AddDeliveryFeeAsync          GetTotalAsync
 
 文件读取完成后，运行时按之前记下的关系恢复执行。假设文本是 `"120"`，过程就是：
 
-```text
-读取完成，文本为 "120"
-    ↓
-继续 LoadPriceAsync：解析成整数 120
-    ↓ 把结果交给下一步
-继续 AddDeliveryFeeAsync：取得运费 10，算出 130
-    ↓ 把结果交给下一步
-继续 GetTotalAsync：减去 20，算出 110
-    ↓
-外部拿到的 Task<int> 完成，结果为 110
-```
+1. 文件返回文本 `"120"`，恢复的 `LoadPriceAsync` 将它解析成整数 120。
+2. `AddDeliveryFeeAsync` 接过 120，加上运费 10，把 130 交给下一步。
+3. `GetTotalAsync` 从 130 减去 20，得到 110。
+4. 外部调用方等待的 `Task<int>` 完成，结果为 110。
 
 这里仍然需要保存现场，因为运费和恢复位置不能在等待期间丢掉。但在符合条件的这条调用链中，运行时可以直接安排各步恢复和结果传递，省去为每个中间方法另外提供一个任务的需要。
 
 对照传统方式看，差别就更具体了：
 
-```text
-传统方式：内层任务完成 → 恢复加运费的状态机 → 该层任务完成
-                     → 恢复减优惠的状态机 → 最外层任务完成
-
-Runtime Async：按照保存的恢复关系继续计算，把结果逐步交给后续代码
-                     → 完成外部需要的任务
-```
+| 实现 | 读取完成后如何向外传递结果 |
+| --- | --- |
+| 传统状态机 | 内层任务完成后恢复加运费的状态机。该层任务完成后再恢复减优惠的状态机，最后使最外层任务完成。 |
+| Runtime Async | 按照保存的恢复关系继续计算，逐步把结果交给后续代码，最后使外部需要的任务完成。 |
 
 两种方式都能让线程离开等待现场。Runtime Async 改进的是保存现场、恢复执行和方法之间传递结果的安排。文件读取本身仍需完成，也仍可能有底层 I/O 所需的对象和资源。
 
@@ -342,14 +317,11 @@ int price = await priceTask;
 
 传统状态机会捕获这个方法没有处理的异常，把它记入 `LoadPriceAsync` 返回的任务。然后，加运费的方法执行 `await` 时发现任务失败，把异常重新抛出；它自己的状态机又捕获异常，记入自己的任务。减优惠的方法再重复一次。
 
-```text
-LoadPriceAsync 解析失败
-    → 记录到读取价格的任务
-    → AddDeliveryFeeAsync 的 await 重新抛出
-    → 记录到含运费金额的任务
-    → GetTotalAsync 的 await 再次抛出
-    → 记录到最终任务
-```
+| 所在方法 | 异常如何向外传递 |
+| --- | --- |
+| `LoadPriceAsync` | 解析失败，状态机把异常记录到读取价格的任务。 |
+| `AddDeliveryFeeAsync` | `await` 重新抛出异常，状态机把它记录到计算含运费金额的任务。 |
+| `GetTotalAsync` | `await` 再次抛出异常，状态机把它记录到最终任务。 |
 
 这几层业务代码都没有写 `catch`，它们并不打算处理错误。重复的捕获和记录，是为了通过各自的任务把失败传出去。
 
@@ -597,12 +569,12 @@ static byte ToSmallByte(uint value)
 
 向量选择可以理解为逐项执行 `condition ? a : b`。例如：
 
-```text
-A：    [10, 20, 30, 40]
-B：    [ 1,  2,  3,  4]
-选择 A：[是, 否, 是, 否]
-结果： [10,  2, 30,  4]
-```
+| 向量槽位 | 0 | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: | ---: |
+| A | 10 | 20 | 30 | 40 |
+| B | 1 | 2 | 3 | 4 |
+| 选择 A | 是 | 否 | 是 | 否 |
+| 结果 | **10** | **2** | **30** | **4** |
 
 如果条件全是“是”，结果就是 A，B 和选择操作都用不上。如果某一边全是零，有些选择又能改成更简单的按位与。.NET 11 把这些化简补到了更多 `ConditionalSelect` 和 `BlendVariable` 用法中。[实现修改](https://github.com/dotnet/runtime/pull/123146)
 
@@ -624,9 +596,7 @@ B：    [ 1,  2,  3,  4]
 
 假设缓存对象 `Catalog` 已经活了很久，进入了老年代。现在创建一个新 `Item`，把它保存到缓存里：
 
-```text
-老年代 Catalog ──字段引用──→ 年轻代 Item
-```
+[![老年代的 Catalog 对象通过字段引用年轻代的 Item 对象。](../asserts/dotnet11-performance/generational-reference.svg)](../asserts/dotnet11-performance/generational-reference.svg)
 
 下一次只回收年轻代时，GC 必须知道 `Catalog` 还在使用这个 `Item`，否则就可能把仍然有用的对象当成垃圾。但如果每次都扫描整个老年代，分代回收节省的工作又做回来了。
 
@@ -660,11 +630,7 @@ values[0] = "ok";
 
 下面只是为了说明两类字段的区别，不代表所有结构体都按这个顺序布局：
 
-```text
-[引用 A][数值 1][数值 2][数值 3][数值 4][引用 B]
-  ↑           中间这段可以批量复制           ↑
-需要 GC 处理                           需要 GC 处理
-```
+[![引用 A 与引用 B 的写入需要 GC 处理；两者之间的四个普通数值可以批量复制。](../asserts/dotnet11-performance/copy-reference-fields.svg)](../asserts/dotnet11-performance/copy-reference-fields.svg)
 
 .NET 11 移除了一个旧的特殊复制辅助方法，改用合适的引用写入操作，再单独复制普通数据。这样，中间的数据就能使用 SIMD 等更高效的复制方式，而不必跟着旧辅助方法逐段处理。[实现修改](https://github.com/dotnet/runtime/pull/128542)
 
@@ -811,10 +777,10 @@ await operation.WaitAsync(TimeSpan.FromSeconds(3), cancellationToken);
 
 比如 `12345678`，可以每两位分一组，也可以每四位分一组：
 
-```text
-每两位一组： [12] [34] [56] [78]     四组
-每四位一组： [1234] [5678]          两组
-```
+| 每组位数 | 从左到右分组 | 组数 |
+| --- | --- | ---: |
+| 两位 | `12`、`34`、`56`、`78` | 4 |
+| 四位 | `1234`、`5678` | 2 |
 
 两种写法表示的都是同一个整数，只是每组装的位数不同。它们不是四个或两个互不相关的数；每组所在的位置也决定了它在整个数里的大小。
 
@@ -917,10 +883,7 @@ a 的 e 次方，除以 m 后的余数
 
 仍然用二进制 `1111`，这次用两个二进制位作为窗口来演示：
 
-```text
-逐位看：1 1 1 1
-分组看：11 | 11
-```
+逐位读取要处理四个 `1`。以两位为一个窗口，则先读高位的 `11`，再读低位的 `11`。
 
 二进制 `11` 是十进制 3。既然要按组处理，就先准备 `7³ % 11`：
 
@@ -1190,11 +1153,11 @@ readonly struct DescendingIntComparer : IComparer<int>
 
 两边如果还是按相同规则排序的集合，比较会更简单：
 
-```text
-左侧：1 → 4 → 7 → 9
-右侧：1 → 4 → 8 → 9
-      相同 相同 不同，到这里就能结束
-```
+| 枚举位置 | 第 1 项 | 第 2 项 | 第 3 项 | 第 4 项 |
+| --- | ---: | ---: | ---: | ---: |
+| 左侧集合 | 1 | 4 | **7** | 9 |
+| 右侧集合 | 1 | 4 | **8** | 9 |
+| 比较 | 相同 | 相同 | 不同，结束 | 无需比较 |
 
 两个枚举器一起往前走，每个位置比较一次即可。`ImmutableSortedSet.SetEquals` 现在会利用这一点，避免再建临时树，也避免对每一项分别做一次树查找。[实现修改](https://github.com/dotnet/runtime/pull/126549)
 
@@ -1332,15 +1295,7 @@ OpenSSL 通过 BIO 与调用方交换数据。旧的 `SslStream` 使用内存 BI
 
 .NET 11 改用自定义 BIO，让 OpenSSL 在调用期间直接访问 .NET 已有的缓冲，并尽可能把解密后的明文直接写进用户目标缓冲。加密输出也能直接写进待发送的缓冲。设置缓冲、执行 OpenSSL 操作和清理的几个原生调用，还合并成了一个。[实现修改](https://github.com/dotnet/runtime/pull/128245)
 
-```text
-旧的常见解密过程：
-收到密文 → 复制到内存 BIO → OpenSSL 解密
-         → SslStream 内部明文缓冲 → 复制到用户缓冲
-
-新的常见解密过程：
-收到密文 → 自定义 BIO 直接读取现有缓冲 → OpenSSL 解密
-         → 尽可能直接写入用户缓冲
-```
+[![旧路径经内存 BIO 和 SslStream 内部明文缓冲中转；自定义 BIO 让 OpenSSL 直接读已有缓冲，解密后尽可能直接写入用户缓冲。](../asserts/dotnet11-performance/sslstream-bio-paths.svg)](../asserts/dotnet11-performance/sslstream-bio-paths.svg)
 
 这里省掉的是 .NET 与 OpenSSL 之间的一些中转复制。OpenSSL 内部仍有处理，目标缓冲太小或者出现 TLS 控制消息时，也仍要保存剩余数据。托管内存的地址只在有效的原生调用期间交给 BIO 使用，调用结束后不能继续保留它。
 

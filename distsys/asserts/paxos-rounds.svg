@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="368" viewBox="0 0 570 368" role="img" aria-labelledby="title desc">
+<title id="title">Paxos 的两轮通信</title>
+<desc id="desc">提议者发送 Prepare(n)，接受者承诺并报告先前接受的提案。提议者依规则选择值后发送 AcceptRequest(n, value)，接受者回复 Accepted(n, value)。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="18" y="10" width="116" height="38" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="76" y="35" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">提议者</text>
+<rect x="435" y="10" width="116" height="38" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="493" y="35" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">接受者</text>
+<path d="M 76 49 L 76 361" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<path d="M 493 49 L 493 361" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<rect x="9" y="62" width="552" height="139" rx="7" fill="#f6f9fb" stroke="#d7e3e9" stroke-width="1.4"/>
+<text x="20" y="83" text-anchor="start" font-size="14" font-weight="700" fill="#4e6578">准备阶段</text>
+<path d="M 76 88 L 76 196" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<path d="M 493 88 L 493 196" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<text x="285" y="104" text-anchor="middle" font-size="16" font-weight="600" fill="#172d42" font-family="Consolas, monospace">Prepare(n)</text>
+<path d="M 76 115 L 493 115" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<text x="285" y="152" text-anchor="middle" font-size="16" font-weight="600" fill="#172d42" font-family="Consolas, monospace">Promise(n, …)</text>
+<path d="M 493 163 L 76 163" fill="none" stroke="#25649a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)" />
+<text x="285" y="182" text-anchor="middle" font-size="14" font-weight="500" fill="#4e6578">若已接受过提案，返回以前的提案编号与值</text>
+<rect x="9" y="207" width="552" height="152" rx="7" fill="#f6f9fb" stroke="#d7e3e9" stroke-width="1.4"/>
+<text x="20" y="228" text-anchor="start" font-size="14" font-weight="700" fill="#4e6578">接受阶段</text>
+<path d="M 76 233 L 76 354" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<path d="M 493 233 L 493 354" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<text x="285" y="249" text-anchor="middle" font-size="16" font-weight="600" fill="#172d42" font-family="Consolas, monospace">AcceptRequest(n, value)</text>
+<path d="M 76 260 L 493 260" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<text x="285" y="279" text-anchor="middle" font-size="14" font-weight="500" fill="#4e6578">有已接受的提案时，沿用报告中编号最高的值；否则用自己的值</text>
+<text x="285" y="314" text-anchor="middle" font-size="16" font-weight="600" fill="#172d42" font-family="Consolas, monospace">Accepted(n, value)</text>
+<path d="M 493 325 L 76 325" fill="none" stroke="#25649a" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)" />
+</g>
+</svg>

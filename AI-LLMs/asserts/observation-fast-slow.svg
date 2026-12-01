@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="564" viewBox="0 0 560 564" role="img" aria-labelledby="title desc">
+  <title id="title">多速率观察中的 Fast Path 与 Slow Path</title>
+  <desc id="desc">快速路径监控连续环境，稳定状态留在本地。模糊、异常或与任务相关的变化进入慢速路径，结合历史和多模态证据，由模型决定下一组动作。</desc>
+  <rect x="1" y="1" width="558" height="562" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="22" y="16" width="516" height="73" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="38" y="46" font-size="19" text-anchor="start" font-weight="650" fill="#35495c">连续环境</text>
+    <text x="38" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#183548">屏幕、音频、DOM、系统事件</text>
+    <path d="M280 89v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,108 284.2,100 275.8,100" fill="#486175" />
+    <rect x="22" y="112" width="516" height="123" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="38" y="142" font-size="19" text-anchor="start" font-weight="650" fill="#245582">Fast Path · 廉价观察层</text>
+    <text x="38" y="167" font-size="16" text-anchor="start" font-weight="400" fill="#183548">像素与区域变化检测　·　VAD</text>
+    <text x="38" y="192" font-size="16" text-anchor="start" font-weight="400" fill="#183548">DOM / Accessibility / Network 状态</text>
+    <text x="38" y="217" font-size="16" text-anchor="start" font-weight="400" fill="#183548">已知状态机　·　动作执行与等待</text>
+    <path d="M280 235v12H145v13" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="145,260 149.2,252 140.8,252" fill="#486175" />
+    <path d="M280 247H414v13" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="414,260 418.2,252 409.8,252" fill="#486175" />
+    <rect x="12" y="264" width="266" height="66" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="145" y="291.5" font-size="17" text-anchor="middle" font-weight="650" fill="#35495c">熟悉且稳定的状态</text>
+    <text x="145" y="314.5" font-size="17" text-anchor="middle" font-weight="400" fill="#35495c">本地处理、合并或忽略</text>
+    <rect x="298" y="264" width="250" height="66" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="423" y="291.5" font-size="17" text-anchor="middle" font-weight="650" fill="#83500a">模糊、异常</text>
+    <text x="423" y="314.5" font-size="17" text-anchor="middle" font-weight="400" fill="#83500a">或与任务相关的变化</text>
+    <path d="M414 330v23" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="414,353 418.2,345 409.8,345" fill="#486175" />
+    <rect x="22" y="357" width="516" height="123" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="38" y="387" font-size="19" text-anchor="start" font-weight="650" fill="#176457">Slow Path · 语义理解与推理</text>
+    <text x="38" y="412" font-size="16" text-anchor="start" font-weight="400" fill="#183548">关键帧或代表片段　·　语音转写结果</text>
+    <text x="38" y="437" font-size="16" text-anchor="start" font-weight="400" fill="#183548">结构化环境事件　·　当前任务和历史状态</text>
+    <text x="38" y="462" font-size="16" text-anchor="start" font-weight="400" fill="#183548">VLM / LLM 决策</text>
+    <path d="M280 480v18" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,498 284.2,490 275.8,490" fill="#486175" />
+    <rect x="100" y="502" width="360" height="46" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="280" y="531" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">新一组动作</text>
+  </g>
+</svg>

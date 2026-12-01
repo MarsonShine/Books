@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="230" viewBox="0 0 510 230" role="img" aria-labelledby="title desc">
+<title id="title">FTP 客户端与服务器的连接跟踪状态</title>
+<desc id="desc">客户端 client.me.com（202.54.1.10）向 ftp.me.com（64.67.33.76）发起连接，状态为 NEW；在已建立的连接上从服务器下载文件时为 ESTABLISHED。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="15" y="12" width="192" height="86" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/>
+<rect x="303" y="12" width="192" height="86" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/>
+<text x="111" y="37" text-anchor="middle" font-size="17" font-weight="700" fill="#172d42">客户端</text>
+<text x="111" y="62" text-anchor="middle" font-size="16" font-weight="500" fill="#172d42" font-family="Consolas, monospace">202.54.1.10</text>
+<text x="111" y="83" text-anchor="middle" font-size="15" font-weight="500" fill="#4e6578" font-family="Consolas, monospace">client.me.com</text>
+<text x="399" y="37" text-anchor="middle" font-size="17" font-weight="700" fill="#172d42">FTP 服务器</text>
+<text x="399" y="62" text-anchor="middle" font-size="16" font-weight="500" fill="#172d42" font-family="Consolas, monospace">64.67.33.76</text>
+<text x="399" y="83" text-anchor="middle" font-size="15" font-weight="500" fill="#4e6578" font-family="Consolas, monospace">ftp.me.com</text>
+<path d="M 111 99 L 111 215" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<path d="M 399 99 L 399 215" fill="none" stroke="#bacbd6" stroke-width="2" stroke-dasharray="5 5" />
+<text x="255" y="121" text-anchor="middle" font-size="17" font-weight="650" fill="#172d42">发起连接 · NEW</text>
+<path d="M 111 134 L 399 134" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<text x="255" y="176" text-anchor="middle" font-size="16" font-weight="650" fill="#172d42">已建立连接 · ESTABLISHED</text>
+<path d="M 399 190 L 111 190" fill="none" stroke="#25649a" stroke-width="2" marker-end="url(#arrow)" />
+<text x="255" y="213" text-anchor="middle" font-size="14" font-weight="500" fill="#4e6578">从服务器下载文件</text>
+</g>
+</svg>

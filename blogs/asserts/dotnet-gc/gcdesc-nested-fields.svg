@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="218" viewBox="0 0 434 218" role="img" aria-labelledby="title desc">
+<title id="title">嵌套结构中的引用</title>
+<desc id="desc">Field3 和 NestedField1 是由非引用 Field1 隔开的两段引用。嵌套字段 Field2 内部仍按 NestedField1、NestedField2 排列。</desc>
+<rect x="0.5" y="0.5" width="433" height="217" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">包含嵌套结构的对象</text>
+<text x="19" y="60" font-size="14" fill="#41586b" text-anchor="start">偏移 / 字节</text>
+<rect x="92" y="70" width="202" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="92" y="70" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="106" y="91.5" font-size="16" fill="#17334a" text-anchor="start">Field3  (ref)</text>
+<rect x="92" y="102" width="202" height="32" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="92" y="102" width="4" height="32" rx="0" fill="#41586b" stroke="none"/>
+<text x="106" y="123.5" font-size="16" fill="#17334a" text-anchor="start">Field1</text>
+<rect x="92" y="134" width="202" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="92" y="134" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="106" y="155.5" font-size="16" fill="#17334a" text-anchor="start">NestedField1  (ref)</text>
+<rect x="92" y="166" width="202" height="32" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="92" y="166" width="4" height="32" rx="0" fill="#41586b" stroke="none"/>
+<text x="106" y="187.5" font-size="16" fill="#17334a" text-anchor="start">NestedField2</text>
+<text x="67" y="91" font-size="15" fill="#41586b" text-anchor="end">8</text>
+<text x="67" y="123" font-size="15" fill="#41586b" text-anchor="end">16</text>
+<text x="67" y="155" font-size="15" fill="#41586b" text-anchor="end">24</text>
+<text x="67" y="187" font-size="15" fill="#41586b" text-anchor="end">32</text>
+<path d="M302,136h7v60h-7" fill="none" stroke="#14668a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="316" y="171.0" font-size="15" fill="#14668a" text-anchor="start" font-weight="700">Field2</text>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="427" height="122" viewBox="0 0 427 122" role="img" aria-labelledby="title desc">
+<title id="title">跨代的字段引用</title>
+<desc id="desc">老年代的 Catalog 对象通过字段引用年轻代的 Item 对象。</desc>
+<rect x="0.5" y="0.5" width="426" height="121" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="15" y="21" width="128" height="78" rx="7" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="79" y="48" font-size="15" fill="#41586b" text-anchor="middle">老年代</text>
+<text x="79" y="78" font-size="22" fill="#17334a" text-anchor="middle" font-weight="700">Catalog</text>
+<rect x="286" y="21" width="125" height="78" rx="7" fill="#def3ef" stroke="#99aeba"/>
+<text x="349" y="48" font-size="15" fill="#41586b" text-anchor="middle">年轻代</text>
+<text x="349" y="78" font-size="22" fill="#17334a" text-anchor="middle" font-weight="700">Item</text>
+<text x="214" y="51" font-size="16" fill="#14668a" text-anchor="middle" font-weight="700">字段引用</text>
+<path d="M148 63l123.5 0" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="280,63 271,67.68 271,58.32" fill="#14668a"/>
+</g>
+</svg>

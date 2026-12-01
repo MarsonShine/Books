@@ -338,28 +338,7 @@ finallyEntryLabel:
 
 从状态 -1 或 N 调用 DisposeAsync 的结果未指明。编译器在这种情况下会生成 `throw new NotSupportedException`。
 
-```
-   DisposeAsync                              await
- +------------------------+             +------------------------> N
- |                        |             |                          |
- v   GetAsyncEnumerator   |             |        resuming          |
--2 --------------------> -3 --------> -1 <-------------------------+    Dispose mode = false
- ^                                   |  |                          |
- |         done and disposed         |  |      yield return        |
- +-----------------------------------+  +-----------------------> -N
- |        or exception thrown        |                             |
- |                                   |                             |
- |                             yield |                             |
- |                             break |           DisposeAsync      |
- |                                   |  +--------------------------+
- |                                   |  |
- |                                   |  |
- |         done and disposed         v  v    suspension (await)
- +----------------------------------- -1 ------------------------> N
-                                        ^                          |    Dispose mode = true
-                                        |         resuming         |
-                                        +--------------------------+
-```
+[![异步迭代器从就绪、执行和暂停进入清理的状态转换。](../asserts/async-iterator-states.svg)](../asserts/async-iterator-states.svg)
 
 
 

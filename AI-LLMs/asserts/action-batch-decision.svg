@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="461" viewBox="0 0 560 461" role="img" aria-labelledby="title desc">
+  <title id="title">动作组在决策边界处交回模型</title>
+  <desc id="desc">LLM / VLM 观察状态并决定动作组。本地运行时连续执行并监控环境。未达到边界则继续等待或执行，到达边界则获取新观察并再次调用模型。</desc>
+  <rect x="1" y="1" width="558" height="459" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="66" y="16" width="428" height="73" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="82" y="46" font-size="19" text-anchor="start" font-weight="650" fill="#245582">LLM / VLM 观察当前状态</text>
+    <text x="82" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#183548">决定下一组动作</text>
+    <path d="M280 89v15" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,104 284.2,96 275.8,96" fill="#486175" />
+    <rect x="66" y="108" width="428" height="73" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="82" y="138" font-size="19" text-anchor="start" font-weight="650" fill="#245582">本地 Computer Runtime 连续执行</text>
+    <text x="82" y="163" font-size="16" text-anchor="start" font-weight="400" fill="#183548">mouse move、click、keypress、scroll、wait</text>
+    <path d="M280 181v15" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,196 284.2,188 275.8,188" fill="#486175" />
+    <rect x="66" y="200" width="428" height="73" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="82" y="230" font-size="19" text-anchor="start" font-weight="650" fill="#245582">本地监控</text>
+    <text x="82" y="255" font-size="16" text-anchor="start" font-weight="400" fill="#183548">屏幕、DOM、窗口和网络状态</text>
+    <path d="M280 273v15" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,288 284.2,280 275.8,280" fill="#486175" />
+    <rect x="66" y="292" width="428" height="50" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="82" y="322" font-size="19" text-anchor="start" font-weight="650" fill="#83500a">是否到达决策边界？</text>
+    <path d="M280 342v15" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,357 284.2,349 275.8,349" fill="#486175" />
+    <path d="M280 358H143v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="143,377 147.2,369 138.8,369" fill="#486175" />
+    <path d="M280 358H417v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="417,377 421.2,369 412.8,369" fill="#486175" />
+    <rect x="16" y="381" width="254" height="62" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="143" y="406.5" font-size="17" text-anchor="middle" font-weight="650" fill="#35495c">否</text>
+    <text x="143" y="429.5" font-size="17" text-anchor="middle" font-weight="400" fill="#35495c">继续等待或执行当前动作组</text>
+    <rect x="290" y="381" width="254" height="62" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="417" y="406.5" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">是</text>
+    <text x="417" y="429.5" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">获取新观察并再次调用模型</text>
+  </g>
+</svg>

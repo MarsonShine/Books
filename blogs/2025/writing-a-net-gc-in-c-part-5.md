@@ -24,17 +24,7 @@
 
 每个类型都有自己的 `GCDesc`。为了提高效率，它并不描述对象的完整布局，而只描述那些包含引用的部分。此外，它还指出了引用所在的内存范围，而不是每个字段的确切偏移量。举个实际例子，请看下面的对象布局：
 
-```
-+-----------------+
-|  Field1 (ref)   |
-+-----------------+
-|  Field2 (ref)   |
-+-----------------+
-|  Field3         |
-+-----------------+
-|  Field4 (ref)   |
-+-----------------+
-```
+[![四个字段各占 8 字节。Field1 和 Field2 构成第一段连续引用，Field3 是值，Field4 单独构成第二段。](../asserts/dotnet-gc/gcdesc-reference-ranges.svg)](../asserts/dotnet-gc/gcdesc-reference-ranges.svg)
 
 假设所有字段长度均为 8 字节，除 `Field3` 外，其他字段均存储引用。`GCDesc` 中存储的信息将是引用所在的内存范围，例如 `[0, 16] [24, 32]`。由于存储引用的字段大小始终相同（指针的大小），这些信息足以推断出对象中存储了多少个引用以及它们的位置。
 
@@ -42,23 +32,7 @@
 
 `GCDesc` 保存在类型的方法表旁边。或者更准确地说，就在它的前面。
 
-```
-                                         +-----------------+
-                      Object             |                 |
-                +-----------------+      |                 |
-                | Object header   |      |  GCDesc         |
-                +-----------------+      +-----------------+
-Object ref ---> | MethodTable*    | ---> |  MethodTable    |
-                +-----------------+      |                 |
-                |  Field1         |      |                 |
-                +-----------------+      |                 |
-                |  Field2         |      |                 |
-                +-----------------+      +-----------------+
-                |  Field3         |
-                +-----------------|
-                |  Field4         |
-                +-----------------+
-```
+[![对象引用指向 MethodTable* 槽；该槽指向方法表，GCDesc 位于方法表之前。对象中其余四个槽为 Field1 至 Field4。](../asserts/dotnet-gc/gcdesc-method-table.svg)](../asserts/dotnet-gc/gcdesc-method-table.svg)
 
 ## GCDesc 编码
 
@@ -85,37 +59,11 @@ internal struct GCDescSeries
 
 因此，计数2的 `GCDesc` 结构看起来就像：
 
-```
-+-----------------+
-|  Size2          |
-+-----------------+
-|  Offset2        |
-+-----------------+
-|  Size1          |
-+-----------------+
-|  Offset1        |
-+-----------------+
-|  Count          |
-+-----------------+
-|  MethodTable    |
-|                 |
-|                 |
-|                 |
-|                 |
-+-----------------+
-```
+[![从方法表沿地址递减方向依次读到 Count = 2、Offset1、Size1、Offset2、Size2。](../asserts/dotnet-gc/gcdesc-positive-series.svg)](../asserts/dotnet-gc/gcdesc-positive-series.svg)
 
 `GCDescSeries` 的偏移量相对于对象的起始位置（请记住，对象的起始位置是方法表指针，而不是头部）。`GCDescSeries` 的大小非常奇怪，因为对象的基本大小已经从中减去，所以我们必须将其加回来。举个实际例子，请看这个对象：
 
-```
-+-----------------+
-| Object header   |
-+-----------------+
-| MethodTable*    |
-+-----------------+
-|  Field1 (ref)   |
-+-----------------+
-```
+[![64 位示例中，对象头、方法表指针和 Field1 各占 8 字节。从 MethodTable* 起算，Field1 的偏移是 8，编码的大小为 8 − 24 = −16。](../asserts/dotnet-gc/gcdesc-single-reference.svg)](../asserts/dotnet-gc/gcdesc-single-reference.svg)
 
 对于 64 位进程，假设 `Field1` 是引用，那么 `GCDesc` 将包含一个偏移量为 8、大小为 -16 的 `GCDescSeries`（范围的实际大小为 8，但对象的基本大小为 24，因此值编码为 `8 - 24 = -16`）。大小的单位是字节，因此我们必须用它除以指针的大小，才能得到引用的次数。
 
@@ -303,17 +251,7 @@ internal class ObjectWithMultipleSeries
 
 其中的布局是这样的（注意，引用 `Field3` 被移到了对象的开头，然后按顺序排列值类型）：
 
-```
-+----------------------+
-|  Field3 (ref)        |
-+----------------------+
-|  Field1              |
-+----------------------+
-|  NestedField1 (ref)  |
-+----------------------+
-|  NestedField2        |
-+----------------------+
-```
+[![Field3 和 NestedField1 是由非引用 Field1 隔开的两段引用。嵌套字段 Field2 内部仍按 NestedField1、NestedField2 排列。](../asserts/dotnet-gc/gcdesc-nested-fields.svg)](../asserts/dotnet-gc/gcdesc-nested-fields.svg)
 
 将会显示：
 
@@ -342,15 +280,7 @@ internal class ObjectWithMultipleSeries : BaseClass
 
 它的布局如下：
 
-```
-+--------------------+
-|  BaseField1 (ref)  |
-+--------------------+
-|  BaseField2        |
-+--------------------+
-|  Field1 (ref)      |
-+--------------------+
-```
+[![基类的 BaseField1 是引用、BaseField2 是普通字段；派生类的引用 Field1 接在基类字段之后。](../asserts/dotnet-gc/gcdesc-inherited-fields.svg)](../asserts/dotnet-gc/gcdesc-inherited-fields.svg)
 
 好极了！我们还可以检查代码是否正确处理了引用类型数组：
 
@@ -375,43 +305,13 @@ class Program
 
 例如，如果我们使用前面定义的 `NestedStruct` 类型制作一个数组，其布局将是：
 
-```
-+----------------------+
-|  NestedField1 (ref)  |
-+----------------------+
-|  NestedField2        |
-+----------------------+
-|  NestedField1 (ref)  |
-+----------------------+
-|  NestedField2        |
-+----------------------+
-|  NestedField1 (ref)  |
-+----------------------+
-|  NestedField2        |
-+----------------------+
-```
+[![三个结构元素各自连续包含 NestedField1 引用和 NestedField2 普通字段。](../asserts/dotnet-gc/gcdesc-value-array.svg)](../asserts/dotnet-gc/gcdesc-value-array.svg)
 
 在这种情况下，`GCDesc` 会切换到不同的编码。当计数为负数时，计数的绝对值表示后面的 `ValSerieItem` 的数量，前面是一个偏移量（再次提醒，我们是在逆向增长，所以“前面”实际上意味着它在内存中的位置更高）。`ValSerieItem` 包含两个字段：范围内指针的个数，以及跳过查找下一个范围的字节数。每个字段的大小都是指针大小的一半（整个 `ValSerieItem` 适合放在一个指针中）。
 
 如果计数为 -2，`GCDesc` 将如下所示：
 
-```
-+-----------------+
-|  ValSerieItem   |
-+-----------------+
-|  ValSerieItem   |
-+-----------------+
-|  Offset         |
-+-----------------+
-|  Count          |
-+-----------------+
-|  MethodTable    |
-|                 |
-|                 |
-|                 |
-|                 |
-+-----------------+
-```
+[![从方法表向低地址依次是 Count = −2、起始 Offset 和两个 ValSerieItem。每个 ValSerieItem 描述指针数及跳过的字节数。](../asserts/dotnet-gc/gcdesc-negative-series.svg)](../asserts/dotnet-gc/gcdesc-negative-series.svg)
 
 在 C# 中表示 `ValSerieItem` 非常麻烦，因为没有内置类型来存储半个指针。相反，我们可以使用单个 `nint` 作为底层存储，然后使用位掩码来提取值：
 

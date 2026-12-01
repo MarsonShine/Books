@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="355" viewBox="0 0 530 355" role="img" aria-labelledby="title desc">
+  <title id="title">StaticsPointer 与 TLSIndex 的字段</title>
+  <desc id="desc">StaticsPointer 表示静态数据基址和类构造方法是否运行；TLSIndex 记录索引类型和 24 位偏移。</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="18" y="33" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#1c3046" text-anchor="start">静态数据的指针与线程索引</text>
+  <rect x="18" y="55" width="494" height="130" rx="8" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="33" y="84" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">StaticsPointer</text>
+  <text x="33" y="109" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">占一个指针大小的整数</text>
+  <text x="33" y="133" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">void* PointerToStaticBase</text>
+  <text x="33" y="157" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">bool HasClassConstructorBeenRun</text>
+  <rect x="18" y="206" width="494" height="130" rx="8" fill="#d9efeb" stroke="#348276"/>
+  <text x="33" y="235" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">TLSIndex</text>
+  <text x="33" y="260" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">32 位整数</text>
+  <text x="33" y="284" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">TLSIndexType indexType</text>
+  <text x="33" y="308" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="start">24bit int indexOffset</text>
+</svg>

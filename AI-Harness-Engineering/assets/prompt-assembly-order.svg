@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="427" viewBox="0 0 560 427" role="img" aria-labelledby="title desc">
+  <title id="title">提示词内容的组装顺序</title>
+  <desc id="desc">从最前面的角色与格式硬约束，依次排列核心任务、风格、条件性指令、负向约束，最后放用户输入数据。</desc>
+  <rect x="1" y="1" width="558" height="425" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="12" y="12" width="536" height="66" rx="7" fill="#f8fafc" stroke="#d3dfe6" stroke-width="1.5" />
+    <rect x="12" y="12" width="211" height="66" rx="7" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="24" y="51" font-size="16" text-anchor="start" font-weight="650" fill="#245582">1　角色 / 格式硬约束</text>
+    <text x="236" y="39.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">最前，最高权重</text>
+    <text x="236" y="62.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">不可违反的规则</text>
+    <rect x="12" y="84" width="536" height="66" rx="7" fill="#f8fafc" stroke="#d3dfe6" stroke-width="1.5" />
+    <rect x="12" y="84" width="211" height="66" rx="7" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="24" y="123" font-size="16" text-anchor="start" font-weight="650" fill="#245582">2　核心任务描述</text>
+    <text x="236" y="111.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">正向引导</text>
+    <text x="236" y="134.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">告诉 LLM 要做什么</text>
+    <rect x="12" y="156" width="536" height="43" rx="7" fill="#f8fafc" stroke="#d3dfe6" stroke-width="1.5" />
+    <rect x="12" y="156" width="211" height="43" rx="7" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="24" y="183.5" font-size="16" text-anchor="start" font-weight="650" fill="#245582">3　风格 / 语气要求</text>
+    <text x="236" y="183.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">质量要求</text>
+    <rect x="12" y="205" width="536" height="66" rx="7" fill="#f8fafc" stroke="#d3dfe6" stroke-width="1.5" />
+    <rect x="12" y="205" width="211" height="66" rx="7" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="24" y="244" font-size="16" text-anchor="start" font-weight="650" fill="#176457">4　条件性指令</text>
+    <text x="236" y="232.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">按需加入</text>
+    <text x="236" y="255.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">场景特化</text>
+    <rect x="12" y="277" width="536" height="66" rx="7" fill="#f8fafc" stroke="#d3dfe6" stroke-width="1.5" />
+    <rect x="12" y="277" width="211" height="66" rx="7" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="24" y="316" font-size="16" text-anchor="start" font-weight="650" fill="#176457">5　负向约束 / 禁止列表</text>
+    <text x="236" y="304.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">靠后，作为安全网</text>
+    <text x="236" y="327.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">避免放在最前面</text>
+    <rect x="12" y="349" width="536" height="66" rx="7" fill="#f8fafc" stroke="#d3dfe6" stroke-width="1.5" />
+    <rect x="12" y="349" width="211" height="66" rx="7" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="24" y="388" font-size="16" text-anchor="start" font-weight="650" fill="#83500a">6　用户输入数据</text>
+    <text x="236" y="376.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">最后放入</text>
+    <text x="236" y="399.5" font-size="16" text-anchor="start" font-weight="400" fill="#183548">避免被 LLM 误解释为指令</text>
+  </g>
+</svg>

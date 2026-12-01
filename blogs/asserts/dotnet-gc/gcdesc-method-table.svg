@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="262" viewBox="0 0 438 262" role="img" aria-labelledby="title desc">
+<title id="title">从对象找到方法表与 GCDesc</title>
+<desc id="desc">对象引用指向 MethodTable* 槽；该槽指向方法表，GCDesc 位于方法表之前。对象中其余四个槽为 Field1 至 Field4。</desc>
+<rect x="0.5" y="0.5" width="437" height="261" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">对象与类型元数据</text>
+<text x="94" y="63" font-size="15" fill="#41586b" text-anchor="start">对象</text>
+<text x="295" y="63" font-size="15" fill="#41586b" text-anchor="start">类型元数据</text>
+<rect x="93" y="75" width="149" height="28" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="93" y="75" width="4" height="28" rx="0" fill="#41586b" stroke="none"/>
+<text x="107" y="94.5" font-size="16" fill="#17334a" text-anchor="start">Object header</text>
+<rect x="93" y="103" width="149" height="28" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<rect x="93" y="103" width="4" height="28" rx="0" fill="#14668a" stroke="none"/>
+<text x="107" y="122.5" font-size="16" fill="#17334a" text-anchor="start">MethodTable*</text>
+<rect x="93" y="131" width="149" height="28" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="93" y="131" width="4" height="28" rx="0" fill="#41586b" stroke="none"/>
+<text x="107" y="150.5" font-size="16" fill="#17334a" text-anchor="start">Field1</text>
+<rect x="93" y="159" width="149" height="28" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="93" y="159" width="4" height="28" rx="0" fill="#41586b" stroke="none"/>
+<text x="107" y="178.5" font-size="16" fill="#17334a" text-anchor="start">Field2</text>
+<rect x="93" y="187" width="149" height="28" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="93" y="187" width="4" height="28" rx="0" fill="#41586b" stroke="none"/>
+<text x="107" y="206.5" font-size="16" fill="#17334a" text-anchor="start">Field3</text>
+<rect x="93" y="215" width="149" height="28" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="93" y="215" width="4" height="28" rx="0" fill="#41586b" stroke="none"/>
+<text x="107" y="234.5" font-size="16" fill="#17334a" text-anchor="start">Field4</text>
+<rect x="292" y="75" width="129" height="28" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="292" y="75" width="4" height="28" rx="0" fill="#00756c" stroke="none"/>
+<text x="306" y="94.5" font-size="16" fill="#17334a" text-anchor="start">GCDesc</text>
+<rect x="292" y="103" width="129" height="75" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<rect x="292" y="103" width="4" height="75" rx="0" fill="#14668a" stroke="none"/>
+<text x="306" y="146.0" font-size="16" fill="#17334a" text-anchor="start">MethodTable</text>
+<text x="10" y="108" font-size="15" fill="#14668a" text-anchor="start" font-weight="700">对象引用</text>
+<path d="M37 116l43.5 0" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="89,116 80,120.68 80,111.32" fill="#14668a"/>
+<path d="M246 117l33.5 0" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="288,117 279,121.68 279,112.32" fill="#14668a"/>
+</g>
+</svg>

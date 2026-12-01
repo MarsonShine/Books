@@ -874,36 +874,24 @@ JIT 会在运行时异步方法中保存当前的 `ExecutionContext` 与 `Synchr
 5. 显式布局（explicit layout）的结构体总是按值在栈上传递。
 6. 下表描述了 System V x86_64 ABI 下的寄存器用法：
 
-```text
-| Register      | Usage                                   | Preserved across  |
-|               |                                         | function calls    |
-|---------------|-----------------------------------------|-------------------|
-| %rax          | temporary register; with variable argu- | No                |
-|               | ments passes information about the      |                   |
-|               | number of SSE registers used;           |                   |
-|               | 1st return argument                     |                   |
-| %rbx          | callee-saved register; optionally used  | Yes               |
-|               | as base pointer                         |                   |
-| %rcx          | used to pass 4st integer argument to    | No                |
-|               | to functions                            |                   |
-| %rdx          | used to pass 3rd argument to functions  | No                |
-|               | 2nd return register                     |                   |
-| %rsp          | stack pointer                           | Yes               |
-| %rbp          | callee-saved register; optionally used  | Yes               |
-|               | as frame pointer                        |                   |
-| %rsi          | used to pass 2nd argument to functions  | No                |
-| %rdi          | used to pass 1st argument to functions  | No                |
-| %r8           | used to pass 5th argument to functions  | No                |
-| %r9           | used to pass 6th argument to functions  | No                |
-| %r10          | temporary register, used for passing a  | No                |
-|               | function's static chain pointer         |                   |
-| %r11          | temporary register                      | No                |
-| %r12-%r15     | callee-saved registers                  | Yes               |
-| %xmm0-%xmm1   | used to pass and return floating point  | No                |
-|               | arguments                               |                   |
-| %xmm2-%xmm7   | used to pass floating point arguments   | No                |
-| %xmm8-%xmm31  | temporary registers                     | No                |
-```
+| Register | Usage | Preserved across function calls |
+| --- | --- | --- |
+| `%rax` | temporary register; with variable arguments passes information about the number of SSE registers used; 1st return argument | No |
+| `%rbx` | callee-saved register; optionally used as base pointer | Yes |
+| `%rcx` | used to pass 4th integer argument to functions | No |
+| `%rdx` | used to pass 3rd argument to functions 2nd return register | No |
+| `%rsp` | stack pointer | Yes |
+| `%rbp` | callee-saved register; optionally used as frame pointer | Yes |
+| `%rsi` | used to pass 2nd argument to functions | No |
+| `%rdi` | used to pass 1st argument to functions | No |
+| `%r8` | used to pass 5th argument to functions | No |
+| `%r9` | used to pass 6th argument to functions | No |
+| `%r10` | temporary register, used for passing a function's static chain pointer | No |
+| `%r11` | temporary register | No |
+| `%r12-%r15` | callee-saved registers | Yes |
+| `%xmm0-%xmm1` | used to pass and return floating point arguments | No |
+| `%xmm2-%xmm7` | used to pass floating point arguments | No |
+| `%xmm8-%xmm31` | temporary registers | No |
 
 # x86 的调用约定细节（Calling convention specifics for x86）
 

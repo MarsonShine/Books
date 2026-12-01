@@ -45,34 +45,15 @@ CALM（逻辑单调性一致性）猜想是同一原则的另一种表达：它�
 
 让我们设想一个由三个副本组成的系统，每个副本都与其他副本分开。例如，这些副本可能位于不同的数据中心，由于某种原因无法通信。在分区期间，每个副本都保持可用，接受来自某些客户端的读取和写入：
 
-```
-[Clients]   - > [A]
-
---- Partition ---
-
-[Clients]   - > [B]
-
---- Partition ---
-
-[Clients]   - > [C]
-```
+[![网络分区时，每个分区的客户端仍可向本地副本 A、B 或 C 读写。](asserts/partitioned-replicas.svg)](asserts/partitioned-replicas.svg)
 
 一段时间后，分区恢复，复制服务器交换信息。它们从不同的客户端接收到不同的更新，彼此产生了分歧，因此需要进行某种调节。我们希望所有副本的结果都趋于一致。
 
-```
-[A] \
-    --> [merge]
-[B] /     |
-          |
-[C] ----[merge]---> result
-```
+[![副本 A 与 B 的状态先合并，再与 C 合并得到结果。](asserts/replica-merge.svg)](asserts/replica-merge.svg)
 
 另一种思考弱一致性保证系统的方法是想象一组客户按一定顺序向两个副本发送信息。由于不存在强制执行单一总顺序的协调协议，因此信息在两个副本中的传递顺序可能不同：
 
-```
-[Clients]  --> [A]  1, 2, 3
-[Clients]  --> [B]  2, 3, 1
-```
+[![同一组消息到达副本 A 的顺序为 1、2、3，到达副本 B 的顺序为 2、3、1。](asserts/replica-delivery-orders.svg)](asserts/replica-delivery-orders.svg)
 
 从本质上讲，这就是我们需要协调协议的原因。例如，假设我们要连接一个字符串，信息 1、2 和 3 中的操作分别是
 
@@ -97,25 +78,7 @@ Dynamo 优先考虑可用性而非一致性；它不保证单拷贝一致性。�
 
 由于 Dynamo 是一个完整的系统设计，除了核心的复制任务之外，还有许多不同的部分需要考虑。下图展示了一些任务，特别是如何将写入操作路由到一个节点并写入多个副本。
 
-```
-[ Client ]
-    |
-( Mapping keys to nodes )
-    |
-    V
-[ Node A ]
-    |     \
-( Synchronous replication task: minimum durability )
-    |        \
-[ Node B]  [ Node C ]
-    A
-    |
-( Conflict detection; asynchronous replication task:
-  ensuring that partitioned / recovered nodes recover )
-    |
-    V
-[ Node D]
-```
+[![Dynamo 将键映射到 A，同步复制到 B、C，再由 B 与恢复连接的 D 异步同步。](asserts/dynamo-replication-tasks.svg)](asserts/dynamo-replication-tasks.svg)
 
 在了解写入是如何被初始接受后，我们将了解冲突是如何被检测到的，以及异步复制同步任务。由于采用高可用性设计，节点可能会暂时不可用（宕机或分区），因此需要这项任务。复制同步任务可确保节点即使在发生故障后也能迅速赶上。
 
@@ -172,10 +135,7 @@ N 很少超过 3，因为保留这么多大量数据副本的成本很高！
 
 这并不是完全没有根据：`R + W > N` 的系统可以检测到读/写冲突，因为任何读法定人数和任何写法定人数都共享一个成员。例如，两个法定人数中至少有一个节点：
 
-```
- 1     2   N/2+1     N/2+2    N
-[...] [R]  [R + W]   [W]    [...]
-```
+[![固定的 N 个节点中，读集合 R 和写集合 W 在 N/2+1 处重叠。](asserts/quorum-overlap.svg)](asserts/quorum-overlap.svg)
 
 这保证了之前的写操作将在随后的读操作中被看到。然而，这仅在节点集 N 永不改变的情况下成立。因此，Dynamo 不符合这个条件，因为在 Dynamo 中，如果节点发生故障，集群成员可以变化。
 
@@ -271,10 +231,7 @@ PBS 通过使用关于反熵（gossip）速率、网络延迟和本地处理延�
 
 让我们以本章开头的例子为例，但使用不同的操作。在这种情况下，客户端向两个节点发送消息，而这两个节点以不同的顺序查看操作：
 
-```
-[Clients]  --> [A]  1, 2, 3
-[Clients]  --> [B]  2, 3, 1
-```
+[![同一组消息到达副本 A 的顺序为 1、2、3，到达副本 B 的顺序为 2、3、1。](asserts/replica-delivery-orders.svg)](asserts/replica-delivery-orders.svg)
 
 假设我们要查找一组整数的最大值（例如 MAX()），而不是字符串连接。信息 1、2 和 3 分别是
 
@@ -331,13 +288,7 @@ CRDTs（convergent replicated datatypes, 收敛复制数据类型）利用了特
 
 例如，这里有两个格：一个是为集合绘制的格，合并运算符是 `union(items)`；另一个是为严格递增的整数计数器绘制的格，合并运算符是 `max(values)`：
 
-```
-   { a, b, c }              7
-  /      |    \            /  \
-{a, b} {b,c} {a,c}        5    7
-  |  \  /  | /           /   |  \
-  {a} {b} {c}            3   5   7
-```
+[![集合按并集汇聚到 {a,b,c}，整数 3、5、7 按最大值汇聚到 7。](asserts/semilattice-joins.svg)](asserts/semilattice-joins.svg)
 
 可以表示为半格的数据类型可以让副本以任何模式进行通信，并以任何顺序接收更新，只要它们最终看到相同的信息，它们最终会就最终结果达成一致。这是一个强大的特性，只要前提条件成立，就能得到保证。
 
@@ -429,14 +380,11 @@ CRDT 数据结构的基础在于认识到可以表示为半格的数据结构是
 
 在日常推理中，我们做出所谓的[开放世界假设](https://en.wikipedia.org/wiki/Open_world_assumption)：我们假设我们不知道一切，因此不能从缺乏知识中得出结论。也就是说，任何句子可能是真的，假的或未知的。
 
-```
-                                OWA +             |  OWA +
-                                Monotonic logic   |  Non-monotonic logic
-Can derive P(true)      |   Can assert P(true)    |  Cannot assert P(true)
-Can derive P(false)     |   Can assert P(false)   |  Cannot assert P(true)
-Cannot derive P(true)   |   Unknown               |  Unknown
-or P(false)
-```
+| 推导结果 | OWA · 单调逻辑 | OWA · 非单调逻辑 |
+| --- | --- | --- |
+| 能推导 P(true) | 可断言 P(true) | 不能断言 P(true) |
+| 能推导 P(false) | 可断言 P(false) | 不能断言 P(true) |
+| 无法推导 P(true) 或 P(false) | 未知 | 未知 |
 
 在做出开放世界假设时，我们只能安全地断言我们可以从已知中推导出的东西。我们关于世界的信息被假定是不完整的。
 
@@ -452,15 +400,11 @@ or P(false)
 
 我们还需要一种方法来得出明确的断言：[逻辑界定](https://en.wikipedia.org/wiki/Circumscription_%28logic%29)。界定是一种形式化的推测规则。领域界定推测已知实体就是所有存在的实体。我们需要能够假设已知实体就是所有存在的实体，以便得出明确的结论。
 
-```
-                                CWA +             |  CWA +
-                                Circumscription + |  Circumscription +
-                                Monotonic logic   |  Non-monotonic logic
-Can derive P(true)      |   Can assert P(true)    |  Can assert P(true)
-Can derive P(false)     |   Can assert P(false)   |  Can assert P(false)
-Cannot derive P(true)   |   Can assert P(false)   |  Can assert P(false)
-or P(false)
-```
+| 推导结果 | CWA + 逻辑界定 · 单调逻辑 | CWA + 逻辑界定 · 非单调逻辑 |
+| --- | --- | --- |
+| 能推导 P(true) | 可断言 P(true) | 可断言 P(true) |
+| 能推导 P(false) | 可断言 P(false) | 可断言 P(false) |
+| 无法推导 P(true) 或 P(false) | 可断言 P(false) | 可断言 P(false) |
 
 特别地，非单调推理需要这种假设。只有在我们假设已经掌握了完整信息的情况下，我们才能做出自信的断言，因为额外的信息可能会使我们的断言失效。
 

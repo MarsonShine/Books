@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="279" viewBox="0 0 560 279" role="img" aria-labelledby="title desc">
+  <title id="title">代码中的规划、组装与执行</title>
+  <desc id="desc">输入由 LLM 的 Plan 阶段生成结构化结果。Build 阶段由纯代码组装最终 Prompt，交给 LLM、图像模型等执行。</desc>
+  <rect x="1" y="1" width="558" height="277" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="15" y="15" width="530" height="249" rx="10" fill="#f8fafc" stroke="#aebeca" stroke-width="1.5" />
+    <text x="31" y="43" font-size="19" text-anchor="start" font-weight="650" fill="#183548">你的代码</text>
+    <rect x="33" y="65" width="93" height="52" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="79.5" y="97" font-size="17" text-anchor="middle" font-weight="650" fill="#35495c">输入</text>
+    <path d="M126 91h28" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="154,91 146,86.8 146,95.2" fill="#486175" />
+    <rect x="157" y="65" width="174" height="52" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="244" y="85.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Plan 阶段</text>
+    <text x="244" y="108.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">LLM</text>
+    <path d="M331 91h26" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="357,91 349,86.8 349,95.2" fill="#486175" />
+    <rect x="361" y="65" width="167" height="52" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="444.5" y="97" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">结构化结果</text>
+    <path d="M445 117v25" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="445,142 449.2,134 440.8,134" fill="#486175" />
+    <rect x="361" y="147" width="167" height="58" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="444.5" y="170.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Build 阶段</text>
+    <text x="444.5" y="193.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">纯代码</text>
+    <path d="M361 176H334" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="334,176 342,180.2 342,171.8" fill="#486175" />
+    <rect x="165" y="147" width="165" height="58" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="247.5" y="182" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">最终 Prompt</text>
+    <path d="M165 176H139" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="139,176 147,180.2 147,171.8" fill="#486175" />
+    <rect x="32" y="147" width="102" height="58" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="83" y="182" font-size="17" text-anchor="middle" font-weight="650" fill="#83500a">执行阶段</text>
+    <text x="34" y="237" font-size="16" text-anchor="start" font-weight="400" fill="#183548">执行端可以是 LLM、图像模型等。</text>
+  </g>
+</svg>

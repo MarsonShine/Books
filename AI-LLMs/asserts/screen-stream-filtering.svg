@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="600" viewBox="0 0 560 600" role="img" aria-labelledby="title desc">
+  <title id="title">从原始画面筛选语义事件</title>
+  <desc id="desc">廉价检测、特征相似性和时间窗口先筛出片段，只把任务相关的代表帧或关键片段送给视觉模型。</desc>
+  <rect x="1" y="1" width="558" height="598" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="24" y="16" width="512" height="50" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="40" y="46" font-size="19" text-anchor="start" font-weight="650" fill="#35495c">原始视频 / 屏幕流</text>
+    <path d="M280 66v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,83 284.2,75 275.8,75" fill="#486175" />
+    <rect x="24" y="87" width="512" height="73" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="40" y="117" font-size="19" text-anchor="start" font-weight="650" fill="#245582">廉价变化检测</text>
+    <text x="40" y="142" font-size="16" text-anchor="start" font-weight="400" fill="#183548">筛掉明显无关的变化</text>
+    <path d="M280 160v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,177 284.2,169 275.8,169" fill="#486175" />
+    <rect x="24" y="181" width="512" height="73" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="40" y="211" font-size="19" text-anchor="start" font-weight="650" fill="#245582">视觉特征或 Embedding</text>
+    <text x="40" y="236" font-size="16" text-anchor="start" font-weight="400" fill="#183548">判断语义相似性</text>
+    <path d="M280 254v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,271 284.2,263 275.8,263" fill="#486175" />
+    <rect x="24" y="275" width="512" height="73" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="40" y="305" font-size="19" text-anchor="start" font-weight="650" fill="#245582">时间窗口聚合</text>
+    <text x="40" y="330" font-size="16" text-anchor="start" font-weight="400" fill="#183548">把连续帧组成片段</text>
+    <path d="M280 348v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,365 284.2,357 275.8,357" fill="#486175" />
+    <rect x="24" y="369" width="512" height="50" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="40" y="399" font-size="19" text-anchor="start" font-weight="650" fill="#83500a">任务相关的边界判断</text>
+    <path d="M280 419v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,436 284.2,428 275.8,428" fill="#486175" />
+    <rect x="24" y="440" width="512" height="73" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="40" y="470" font-size="19" text-anchor="start" font-weight="650" fill="#176457">VLM / Video Model</text>
+    <text x="40" y="495" font-size="16" text-anchor="start" font-weight="400" fill="#183548">只分析代表帧或关键片段</text>
+    <path d="M280 513v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,530 284.2,522 275.8,522" fill="#486175" />
+    <rect x="24" y="534" width="512" height="50" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="40" y="564" font-size="19" text-anchor="start" font-weight="650" fill="#176457">Semantic Event</text>
+  </g>
+</svg>

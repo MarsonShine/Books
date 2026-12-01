@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="384" viewBox="0 0 560 384" role="img" aria-labelledby="title desc">
+  <title id="title">从持久状态到模型工作集</title>
+  <desc id="desc">事件、长期记忆、任务状态与能力注册表送入 Context Compiler。LLM 读取工作集并提出计划、回答或工具调用，Runtime 校验、执行、记录并更新状态。</desc>
+  <rect x="1" y="1" width="558" height="382" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="82" y="14" width="396" height="60" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="280" y="38.5" font-size="17" text-anchor="middle" font-weight="650" fill="#35495c">完整事件 · 长期记忆</text>
+    <text x="280" y="61.5" font-size="17" text-anchor="middle" font-weight="400" fill="#35495c">任务状态 · 能力注册表</text>
+    <path d="M280 74v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,93 284.2,85 275.8,85" fill="#486175" />
+    <rect x="82" y="97" width="396" height="42" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="124" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Context Compiler</text>
+    <path d="M280 139v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,158 284.2,150 275.8,150" fill="#486175" />
+    <rect x="82" y="162" width="396" height="42" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="189" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">当前工作集 Context</text>
+    <path d="M280 204v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,223 284.2,215 275.8,215" fill="#486175" />
+    <rect x="82" y="227" width="396" height="60" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="251.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">LLM</text>
+    <text x="280" y="274.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">提出计划、回答或 Tool Call</text>
+    <path d="M280 287v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,306 284.2,298 275.8,298" fill="#486175" />
+    <rect x="82" y="310" width="396" height="60" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="280" y="334.5" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">Runtime</text>
+    <text x="280" y="357.5" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">校验、执行、记录并更新状态</text>
+  </g>
+</svg>

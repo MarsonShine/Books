@@ -62,22 +62,7 @@ private void ScanRoots(GCObject* root, ScanContext* context, GcCallFlags flags)
 var obj = new MyObject();
 ```
 
-```
-                     MyObject
-                +-----------------+  
-                | Object header   |  
-                +-----------------+  
-       obj ---> | MethodTable*    | 
-                +-----------------+ 
-                |  Field1         | 
-                +-----------------+ 
-                |  Field2         | 
-                +-----------------+ 
-                |  Field3         |
-                +-----------------|
-                |  Field4         |
-                +-----------------+
-```
+[![MyObject 中，普通引用 obj 指向对象头后的 MethodTable*，其后依次是 Field1 至 Field4。](../asserts/dotnet-gc/object-reference.svg)](../asserts/dotnet-gc/object-reference.svg)
 
 而内部指针会指向对象内部的某个位置：
 
@@ -86,22 +71,7 @@ var obj = new MyObject();
 ref var ptr = ref obj.Field2;
 ```
 
-```
-                     MyObject  
-                +-----------------+  
-                | Object header   |  
-                +-----------------+  
-       obj ---> | MethodTable*    | 
-                +-----------------+ 
-                |  Field1         | 
-                +-----------------+ 
-       ptr ---> |  Field2         | 
-                +-----------------+ 
-                |  Field3         |
-                +-----------------|
-                |  Field4         |
-                +-----------------+
-```
+[![obj 指向 MyObject 的 MethodTable*，内部引用 ptr 指向同一对象内的 Field2。](../asserts/dotnet-gc/object-interior-reference.svg)](../asserts/dotnet-gc/object-interior-reference.svg)
 
 直接让内部指针指向对象字段，这种情况其实并不常见；但在现代高性能 C# 代码中，获取底层数组某个元素的引用却越来越普遍。比如，假设有一个用来存放计数器的字典：
 
@@ -140,26 +110,7 @@ var slice = span.Slice(2);
 
 在底层实现上，span 就是靠着持有一个直接指向数组内部的引用来工作的：
 
-```
-                      long[]         
-                +-----------------+  
-                | Object header   |  
-                +-----------------+  
-     array ---> | MethodTable*    | 
-                +-----------------+ 
-                |  Length         | 
-                +-----------------+ 
-                |  Padding        | 
-                +-----------------+ 
-      span ---> |  1              |
-                +-----------------|
-                |  2              |
-                +-----------------|
-     slice ---> |  3              |
-                +-----------------|
-                |  4              |
-                +-----------------+
-```
+[![array 指向 long[] 的 MethodTable*。经过 Length 和 Padding 后，span 指向第一个元素 1，Slice(2) 的 slice 指向第三个元素 3。](../asserts/dotnet-gc/array-span-interior-references.svg)](../asserts/dotnet-gc/array-span-interior-references.svg)
 
 总之，到这里你应该已经明白了：引用并不一定指向对象的起始位置。但这为什么会成为一个问题呢？
 
@@ -190,19 +141,7 @@ GC 在标记对象时，至少需要读取方法表（method-table）指针，�
 
 对于普通引用，这对 GC 来说很简单，因为它拿到的就是方法表指针所在的地址。可对于内部指针，它必须想办法往回找到对象的起始位置。
 
-```
-                |                 |
-                |                 |
-                |                 |
-                |       ???       |
-                |                 |
-                |                 |
-                +-----------------|
-       ptr ---> |  3              |
-                +-----------------|
-                |  4              |
-                +-----------------+
-```
+[![ptr 指向数值 3，后一个槽为 4。之前的内容未知，单看此指针无法确定对象从哪里开始。](../asserts/dotnet-gc/interior-pointer-unknown-origin.svg)](../asserts/dotnet-gc/interior-pointer-unknown-origin.svg)
 
 从原理上说，向后读取内存并没有问题，问题在于：什么时候该停？GC 怎么知道自己已经找到了对象的开头？一个很诱人的方案是：只要看到某个值指向一个合法的方法表，就把它当成对象起点。但这种做法很容易出现误判。比如下面这段代码：
 
@@ -229,32 +168,17 @@ var obj = new MyObject { Handle = typeof(string).TypeHandle.Value };
 
 想把它继续缩小，就得接受砖块表不再是穷举的：它不再直接给出内部指针所指对象的精确地址，而是给出附近某个对象的地址，然后我们再稍微遍历一下堆，找到正确的对象。举例来说，如果每一位覆盖 64 字节，那么砖块表就能缩小到 2 MB。不过这时位图方案的局限也暴露出来了：既然我们需要知道对象到底从哪里开始，那就只能标记那些恰好落在 64 字节边界上的对象，这会极大削弱砖块表的效果。如果你不太容易脑补出来，可以看下面这个示意图：
 
-```
-----------------------------------------
-        |        |        |        |
-----------------------------------------
-        0        0        0        0
-```
+[![位图监视四个相隔 64 字节的边界，初始四位均是 0。](../asserts/dotnet-gc/brick-bitmap-empty.svg)](../asserts/dotnet-gc/brick-bitmap-empty.svg)
 
-每一条竖线 `|` 都表示一个 64 字节边界，并映射到位图中的一个 bit。如果一个对象（`*`）恰好分配在边界起点，我们就可以把对应的 bit 置 1，表示它的位置：
+每个 64 字节区间的左边界对应位图中的一个 bit。下图用橙点表示对象起点。如果它恰好落在左边界上，我们就可以把对应的 bit 置 1，表示它的位置：
 
-```
-----------------------------------------
-        |*       |        |        |
-----------------------------------------
-        1        0        0        0
-```
+[![对象从第一个 64 字节边界开始，对应位图为 1、0、0、0。](../asserts/dotnet-gc/brick-bitmap-boundary.svg)](../asserts/dotnet-gc/brick-bitmap-boundary.svg)
 
 因此，当我们扫描砖块表时，只要看到某个 bit 被置位，就知道有对象位于那块 64 字节内存的起点。
 
 但如果对象位于中间某个位置：
 
-```
-----------------------------------------
-        |     *  |        |        |
-----------------------------------------
-        0        0        0        0
-```
+[![对象从第一个 64 字节区间内部开始，没有对齐监视边界，四个位仍都是 0。](../asserts/dotnet-gc/brick-bitmap-interior.svg)](../asserts/dotnet-gc/brick-bitmap-interior.svg)
 
 那我们就没法标记这个 bit。否则，当我们扫描位图、看到某个 bit 被置位时，就只能知道对象位于这 64 字节范围内的_某个位置_，却无法知道它究竟从哪里开始。问题于是又回到了原点：我们到底该怎么识别对象的起始位置？
 

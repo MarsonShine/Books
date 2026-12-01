@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="473" height="225" viewBox="0 0 473 225" role="img" aria-labelledby="title desc">
+<title id="title">固定节点集上的读写交集</title>
+<desc id="desc">当 R + W 大于 N，读集合和写集合至少共享一个节点。图中的共享节点是 N/2+1，左边标出 1 和 2，右边标出 N/2+2 和 N。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="29" text-anchor="start" font-size="19" font-weight="700" fill="#172d42">同一组节点上的读写法定人数</text>
+<text x="20" y="75" text-anchor="start" font-size="14" font-weight="500" fill="#4e6578">节点</text>
+<text x="94" y="75" text-anchor="middle" font-size="16" font-weight="500" fill="#172d42" font-family="Consolas, monospace">1</text>
+<text x="175" y="75" text-anchor="middle" font-size="16" font-weight="500" fill="#172d42" font-family="Consolas, monospace">2</text>
+<text x="256" y="75" text-anchor="middle" font-size="16" font-weight="500" fill="#172d42" font-family="Consolas, monospace">N/2+1</text>
+<text x="337" y="75" text-anchor="middle" font-size="16" font-weight="500" fill="#172d42" font-family="Consolas, monospace">N/2+2</text>
+<text x="418" y="75" text-anchor="middle" font-size="16" font-weight="500" fill="#172d42" font-family="Consolas, monospace">N</text>
+<rect x="69" y="89" width="219" height="37" rx="7" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/>
+<text x="177" y="113" text-anchor="middle" font-size="17" font-weight="650" fill="#25649a">读集合 R</text>
+<rect x="224" y="137" width="219" height="37" rx="7" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/>
+<text x="336" y="162" text-anchor="middle" font-size="17" font-weight="650" fill="#13776e">写集合 W</text>
+<path d="M 256 81 L 256 186" fill="none" stroke="#955712" stroke-width="1.5" stroke-dasharray="5 5" />
+<text x="256" y="207" text-anchor="middle" font-size="17" font-weight="700" fill="#955712">共同节点</text>
+</g>
+</svg>

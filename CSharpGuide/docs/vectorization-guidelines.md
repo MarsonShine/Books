@@ -27,17 +27,7 @@
 
 单个 `Vector128` 操作允许您操作：16（s）字节、8（u）短整型、4（u）整数/浮点数或 2（u）长整型/双精度数。
 
-```
-------------------------------128-bits---------------------------
-|             64                |               64              |
------------------------------------------------------------------
-|      32       |      32       |      32       |      32       |
-----------------------------------------------------------------|
-|  16   |  16   |  16   |  16   |  16   |  16   |  16   |  16   |
------------------------------------------------------------------
-| 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
------------------------------------------------------------------
-```
+[![同样的 128 位分别容纳 2 个 64 位、4 个 32 位、8 个 16 位或 16 个 8 位元素。](asserts/vector128-element-widths.svg)](asserts/vector128-element-widths.svg)
 
 `Vector256<T>` 是 `Vector128<T>` 的两倍，所以当它被硬件加速、数据足够大、并且基准测试证明它提供了更好的性能时，你应该考虑使用它而不是 `Vector128<T>` 。对代码进行基准测试可能很重要，因为并非所有平台都以相同的方式处理较大的向量。
 
@@ -257,13 +247,11 @@ AMD Ryzen Threadripper PRO 3945WX 12-Cores, 1 CPU, 24 logical and 12 physical co
   Vector256 : .NET 7.0.4 (7.0.423.11508), X64 RyuJIT AVX2
 ```
 
-```
-|   Method |       Job | Size |       Mean |    StdDev | Ratio | Code Size |
-|--------- |---------- |----- |-----------:|----------:|------:|----------:|
-| Contains |    Scalar | 1024 | 143.844 ns | 0.6234 ns |  1.00 |     206 B |
-| Contains | Vector128 | 1024 | 104.544 ns | 1.2792 ns |  0.73 |     335 B |
-| Contains | Vector256 | 1024 |  55.769 ns | 0.6720 ns |  0.39 |     391 B |
-```
+| Method | Job | Size | Mean | StdDev | Ratio | Code Size |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Contains | Scalar | 1024 | 143.844 ns | 0.6234 ns | 1.00 | 206 B |
+| Contains | Vector128 | 1024 | 104.544 ns | 1.2792 ns | 0.73 | 335 B |
+| Contains | Vector256 | 1024 | 55.769 ns | 0.6720 ns | 0.39 | 391 B |
 
 注意：如您所见，即使是像 [Contains](https://learn.microsoft.com/dotnet/api/system.memoryextensions.contains) 这样简单的方法也没有观察到完美的性能提升：x8 表示 `Vector256`（256/32）和 `x4 表示 1`（128/32）。要了解原因，我们需要使用一个分析器来提供有关 CPU 指令级别的信息，根据硬件的不同，这可能是[英特尔 VTune](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html) 或 [amd uprof](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html)。
 
@@ -688,16 +676,14 @@ AMD Ryzen Threadripper PRO 3945WX 12-Cores, 1 CPU, 24 logical and 12 physical co
   [Host]   : .NET 7.0.4 (7.0.423.11508), X64 RyuJIT AVX2
 ```
 
-```
-|                     Method | Size |      Mean | Ratio | Code Size |
-|--------------------------- |----- |----------:|------:|----------:|
-|                     Scalar | 1024 | 252.13 ns |  1.00 |      69 B |
-|             GreaterThanAny | 1024 |  32.49 ns |  0.13 |     178 B |
-|                LessThanAny | 1024 |  29.33 ns |  0.12 |     146 B |
-|                        And | 1024 |  26.13 ns |  0.10 |     138 B |
-|                      TestZ | 1024 |  27.26 ns |  0.11 |     129 B |
-| ExtractMostSignificantBits | 1024 |  27.33 ns |  0.11 |     141 B |
-```
+| Method | Size | Mean | Ratio | Code Size |
+| --- | --- | ---: | ---: | ---: |
+| Scalar | 1024 | 252.13 ns | 1.00 | 69 B |
+| GreaterThanAny | 1024 | 32.49 ns | 0.13 | 178 B |
+| LessThanAny | 1024 | 29.33 ns | 0.12 | 146 B |
+| And | 1024 | 26.13 ns | 0.10 | 138 B |
+| TestZ | 1024 | 27.26 ns | 0.11 | 129 B |
+| ExtractMostSignificantBits | 1024 | 27.33 ns | 0.11 | 141 B |
 
 即使是这样一个简单的问题也可以用至少 5 种不同的方式解决，并且每种方式在不同的硬件上的表现都明显不同。使用复杂的特定于硬件的指令并不总是提供最佳性能，因此使用新的 `Vector128` 和 `Vector256` API，我们不需要成为汇编语言专家来编写快速的矢量化代码。
 
@@ -954,17 +940,7 @@ public static Vector128<ulong> AsUInt64<T>(this Vector128<T> vector)
 
 每个向量的前半部分称为“低”，第二个部分称为“高”。
 
-```c#
-------------------------------128-bits---------------------------
-|           LOWER               |             UPPER             |
------------------------------------------------------------------
-|      32       |      32       |      32       |      32       |
-----------------------------------------------------------------|
-|  16   |  16   |  16   |  16   |  16   |  16   |  16   |  16   |
------------------------------------------------------------------
-| 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
------------------------------------------------------------------
-```
+[![向量的低 64 位和高 64 位分别占一半，四行展示不同的元素宽度。](asserts/vector128-lower-upper.svg)](asserts/vector128-lower-upper.svg)
 
 对于 `Vector128` ， `GetLower` 获取低 64 位的值作为新的 `Vector64` ， `GetUpper` 获取高 64 位。
 

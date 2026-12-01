@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="130" viewBox="0 0 528 130" role="img" aria-labelledby="title desc">
+<title id="title">文件中相邻的加锁和未加锁范围</title>
+<desc id="desc">沿字节偏移递增的方向，依次是已有的锁区域、被锁定的区域、未被锁定的区域。长度为示意。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="24" y="26" text-anchor="start" font-size="18" font-weight="700" fill="#172d42">文件内的字节范围</text>
+<path d="M 26 91 L 506 91" fill="none" stroke="#25649a" stroke-width="1.6" marker-end="url(#arrow)" />
+<text x="505" y="115" text-anchor="end" font-size="15" font-weight="500" fill="#4e6578">字节偏移增大</text>
+<rect x="24" y="39" width="160" height="43" rx="0" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/>
+<text x="104" y="66" text-anchor="middle" font-size="16" font-weight="650" fill="#172d42">已有的锁区域</text>
+<rect x="184" y="39" width="160" height="43" rx="0" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/>
+<text x="264" y="66" text-anchor="middle" font-size="16" font-weight="650" fill="#172d42">被锁定的区域</text>
+<rect x="344" y="39" width="160" height="43" rx="0" fill="#f4f6f8" stroke="#bacbd6" stroke-width="1.4"/>
+<text x="424" y="66" text-anchor="middle" font-size="16" font-weight="650" fill="#172d42">未被锁定的区域</text>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="555" height="335" viewBox="0 0 555 335" role="img" aria-labelledby="title desc">
+  <title id="title">同一数组的 JSON 和 CBOR 字节</title>
+  <desc id="desc">JSON 用七个字符表示 [10,20]。CBOR 用 82 标出两元素数组，再用 0A 和 14 表示整数 10 和 20。</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="18" y="34" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#1c3046" text-anchor="start">数组 [10, 20] 的两种编码</text>
+  <text x="18" y="73" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">JSON · 7 个 UTF-8 字节</text>
+  <rect x="18" y="88" width="68" height="72" rx="6" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="52" y="116" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">[</text>
+  <text x="52" y="143" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">5B</text>
+  <rect x="94" y="88" width="68" height="72" rx="6" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="128" y="116" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">1</text>
+  <text x="128" y="143" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">31</text>
+  <rect x="170" y="88" width="68" height="72" rx="6" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="204" y="116" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">0</text>
+  <text x="204" y="143" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">30</text>
+  <rect x="246" y="88" width="68" height="72" rx="6" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="280" y="116" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">,</text>
+  <text x="280" y="143" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">2C</text>
+  <rect x="322" y="88" width="68" height="72" rx="6" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="356" y="116" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">2</text>
+  <text x="356" y="143" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">32</text>
+  <rect x="398" y="88" width="68" height="72" rx="6" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="432" y="116" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">0</text>
+  <text x="432" y="143" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">30</text>
+  <rect x="474" y="88" width="68" height="72" rx="6" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="508" y="116" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">]</text>
+  <text x="508" y="143" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">5D</text>
+  <text x="18" y="205" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">CBOR · 3 个字节</text>
+  <rect x="18" y="219" width="167" height="66" rx="6" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="101" y="244" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">82</text>
+  <text x="101" y="270" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="middle">数组 · 2 个元素</text>
+  <rect x="196" y="219" width="167" height="66" rx="6" fill="#d9efeb" stroke="#348276"/>
+  <text x="279" y="244" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">0A</text>
+  <text x="279" y="270" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="middle">整数 10</text>
+  <rect x="374" y="219" width="167" height="66" rx="6" fill="#d9efeb" stroke="#348276"/>
+  <text x="457" y="244" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">14</text>
+  <text x="457" y="270" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="middle">整数 20</text>
+  <text x="18" y="317" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">字节值以十六进制表示。</text>
+</svg>

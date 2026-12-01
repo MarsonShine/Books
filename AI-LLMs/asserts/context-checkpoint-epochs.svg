@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="192" viewBox="0 0 560 192" role="img" aria-labelledby="title desc">
+  <title id="title">检查点跨 Epoch 的变化</title>
+  <desc id="desc">稳定前缀在 Epoch 17 和 18 中复用。第 12 轮之后到达压缩边界，只生成一次新检查点，第 13 轮进入 Epoch 18。</desc>
+  <rect x="1" y="1" width="558" height="190" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="16" y="22" width="211" height="148" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="121.5" y="67.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Epoch 17</text>
+    <text x="121.5" y="90.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">Stable Prefix</text>
+    <text x="121.5" y="113.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">Checkpoint #17</text>
+    <text x="121.5" y="136.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">Turn 1 … Turn 12</text>
+    <rect x="333" y="22" width="211" height="148" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="438.5" y="67.5" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">Epoch 18</text>
+    <text x="438.5" y="90.5" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">Stable Prefix</text>
+    <text x="438.5" y="113.5" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">Checkpoint #18</text>
+    <text x="438.5" y="136.5" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">Turn 13 …</text>
+    <path d="M228 98H330" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="330,98 322,93.8 322,102.2" fill="#486175" />
+    <text x="280" y="66" font-size="15" text-anchor="middle" font-weight="650" fill="#183548">压缩边界</text>
+    <text x="280" y="129" font-size="15" text-anchor="middle" font-weight="400" fill="#183548">只生成一次</text>
+  </g>
+</svg>

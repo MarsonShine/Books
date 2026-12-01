@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="224" viewBox="0 0 420 224" role="img" aria-labelledby="title desc">
+<title id="title">引用字段对应的两段范围</title>
+<desc id="desc">四个字段各占 8 字节。Field1 和 Field2 构成第一段连续引用，Field3 是值，Field4 单独构成第二段。</desc>
+<rect x="0.5" y="0.5" width="419" height="223" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">对象字段中的引用范围</text>
+<text x="20" y="59" font-size="14" fill="#41586b" text-anchor="start">字节偏移</text>
+<rect x="72" y="73" width="189" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="72" y="73" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="86" y="94.5" font-size="16" fill="#17334a" text-anchor="start">Field1  (ref)</text>
+<rect x="72" y="105" width="189" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="72" y="105" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="86" y="126.5" font-size="16" fill="#17334a" text-anchor="start">Field2  (ref)</text>
+<rect x="72" y="137" width="189" height="32" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="72" y="137" width="4" height="32" rx="0" fill="#41586b" stroke="none"/>
+<text x="86" y="158.5" font-size="16" fill="#17334a" text-anchor="start">Field3</text>
+<rect x="72" y="169" width="189" height="32" rx="0" fill="#def3ef" stroke="#99aeba"/>
+<rect x="72" y="169" width="4" height="32" rx="0" fill="#00756c" stroke="none"/>
+<text x="86" y="190.5" font-size="16" fill="#17334a" text-anchor="start">Field4  (ref)</text>
+<text x="55" y="78" font-size="14" fill="#41586b" text-anchor="end">0</text>
+<text x="55" y="110" font-size="14" fill="#41586b" text-anchor="end">8</text>
+<text x="55" y="142" font-size="14" fill="#41586b" text-anchor="end">16</text>
+<text x="55" y="174" font-size="14" fill="#41586b" text-anchor="end">24</text>
+<text x="55" y="206" font-size="14" fill="#41586b" text-anchor="end">32</text>
+<path d="M270,75h7v60h-7" fill="none" stroke="#00756c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="284" y="110.0" font-size="15" fill="#00756c" text-anchor="start" font-weight="700">引用范围 1</text>
+<path d="M270,171h7v28h-7" fill="none" stroke="#00756c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="284" y="190.0" font-size="15" fill="#00756c" text-anchor="start" font-weight="700">引用范围 2</text>
+</g>
+</svg>

@@ -4,13 +4,12 @@
 
 技能的核心是一个包含 `SKILL.md` 文件的文件夹。这个文件包含元数据（至少包括 `name` 和 `description`）以及指示代理如何执行特定任务的说明。技能还可以捆绑脚本、模板和参考材料。
 
-```
-my-skill/ 
-├── SKILL.md # 必需：说明 + 元数据 
-├── scripts/ # 可选：可执行代码 
-├── references/ # 可选：文档 
-└── assets/ # 可选：模板、资源
-```
+`my-skill/` 的内容：
+
+- `SKILL.md`（必需）保存说明和元数据。
+- `scripts/`（可选）保存可执行代码。
+- `references/`（可选）保存文档。
+- `assets/`（可选）保存模板和资源。
 
 ## 技能如何工作
 
@@ -82,10 +81,7 @@ Markdown 体包含实际的说明，结构和内容没有具体的限制。
 
 技能是一个包含至少 `SKILL.md` 文件的目录：
 
-```
-skill-name/
-└── SKILL.md          # 必需
-```
+最小目录只需包含 `skill-name/SKILL.md`。
 
 ## `SKILL.md` 格式
 

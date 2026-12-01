@@ -25,23 +25,7 @@
 
 于是，Agent 不再是“把全部历史塞给模型”，而是一个循环：
 
-```text
-完整事件 / 长期记忆 / 任务状态 / 能力注册表
-                    │
-                    ▼
-             Context Compiler
-                    │
-                    ▼
-              当前工作集 Context
-                    │
-                    ▼
-                    LLM
-                    │
-          提出计划、回答或 Tool Call
-                    │
-                    ▼
-       Runtime 校验、执行、记录并更新状态
-```
+[![事件、长期记忆、任务状态与能力注册表送入 Context Compiler。LLM 读取工作集并提出计划、回答或工具调用，Runtime 校验、执行、记录并更新状态。](asserts/context-compiler-runtime.svg)](asserts/context-compiler-runtime.svg)
 
 下面分别看四个问题。这四部分不是四套孤立的技巧，而是同一套 Context Runtime 的不同侧面。
 
@@ -64,41 +48,13 @@
 
 一个实用的布局可以分成四层：
 
-```text
-┌─────────────────────────────────────────────┐
-│ L0 Stable Prefix                            │
-│ Agent 身份、策略、基础协议、输出契约          │
-│ 长时间保持不变                                │
-├─────────────────────────────────────────────┤
-│ L1 Frozen Checkpoint                        │
-│ 当前任务状态、已确认事实、决策、TODO           │
-│ 一个 Epoch 内保持不变                         │
-├─────────────────────────────────────────────┤
-│ L2 Working Set                              │
-│ 最近对话、当前步骤依赖的事实和少量相关历史       │
-├─────────────────────────────────────────────┤
-│ L3 Ephemeral Context                        │
-│ 本轮检索结果、临时 Skill、Tool Result、当前时间  │
-└─────────────────────────────────────────────┘
-```
+[![L0 稳定前缀长期不变，L1 检查点在一个 Epoch 内不变，L2 保存最近对话和当前步骤所需的事实与历史，L3 保存本轮检索结果等即时信息。](asserts/context-stability-layers.svg)](asserts/context-stability-layers.svg)
 
 L0 是适合缓存的稳定前缀；L1 是让任务跨越上下文重建仍能继续的状态快照；L2 是模型真正工作的近期材料；L3 是随请求变化最快、最容易被清除的临时信息。
 
 这里的关键设计是 **Epoch Checkpoint**。不要每一轮都重写 Summary，而是在达到某个边界时生成一次新的 Checkpoint，例如：Context 使用率接近预算、近期历史超过一定长度，或者任务完成了一个阶段。
 
-```text
-Epoch 17
-Stable Prefix
-Checkpoint #17
-Turn 1 ... Turn 12
-
-        ↓ 到达压缩边界，只生成一次
-
-Epoch 18
-Stable Prefix
-Checkpoint #18
-Turn 13 ...
-```
+[![稳定前缀在 Epoch 17 和 18 中复用。第 12 轮之后到达压缩边界，只生成一次新检查点，第 13 轮进入 Epoch 18。](asserts/context-checkpoint-epochs.svg)](asserts/context-checkpoint-epochs.svg)
 
 这样做不是为了永远不让缓存失效，而是把“每轮都改变前缀”变成“每个阶段改变一次前缀”。Checkpoint 不应只是模糊的自然语言摘要，至少应该保留：
 
@@ -129,18 +85,7 @@ Turn 13 ...
 
 调用链可以是：
 
-```text
-LLM 提出 Tool Call
-        │
-        ▼
-Runtime 对工具名和规范化参数计算 fingerprint
-        │
-        ▼
-查询 Execution Ledger
-   ├─ 已执行且结果仍有效：复用 ResultRef
-   ├─ 正在执行：等待或共享同一个结果
-   └─ 没有记录：执行工具并写入 Ledger
-```
+[![LLM 提出调用后，Runtime 为工具名和规范化参数计算 fingerprint 并查询 Execution Ledger。已有有效结果则复用，执行中则等待或共享结果，无记录才执行并登记。](asserts/tool-call-ledger.svg)](asserts/tool-call-ledger.svg)
 
 读操作和副作用操作的策略不同：
 
@@ -160,23 +105,14 @@ Runtime 对工具名和规范化参数计算 fingerprint
 
 因此，Skill Discovery 不应该是：
 
-```text
-LLM 猜测是否存在相关 Skill
-        ↓
-决定是否加载
-```
+由 LLM 猜测相关 Skill，再决定是否加载。
 
 而应该是：
 
-```text
-硬规则触发
-        +
-高召回 Router
-        +
-LLM 精排
-        +
-运行时失败后的能力扩展
-```
+1. 用硬规则触发已知能力。
+2. 用高召回 Router 寻找候选项。
+3. 用 LLM 精排候选项。
+4. 运行时失败后再扩展可用能力。
 
 ### 第一层：建立便宜的 Skill Manifest
 
@@ -221,12 +157,12 @@ Runtime 可以用文件扩展名、MIME 类型、规则、BM25、Embedding 或�
 
 有些能力不需要模型决定：
 
-```text
-.pdf  → 确保 PDF Skill 可用
-.xlsx → 确保 Spreadsheet Skill 可用
-.pptx → 确保 Slides Skill 可用
-部署到 Netlify → 确保 Netlify 部署能力可用
-```
+| 触发条件 | 需要确保可用的能力 |
+| --- | --- |
+| `.pdf` | PDF Skill |
+| `.xlsx` | Spreadsheet Skill |
+| `.pptx` | Slides Skill |
+| 部署到 Netlify | Netlify 部署能力 |
 
 这类规则属于 capability prerequisite。它们不代表模型一定要使用该能力，只代表 Runtime 不能让模型在缺少必要契约的情况下自行猜测。
 
@@ -256,17 +192,11 @@ Runtime 可以用文件扩展名、MIME 类型、规则、BM25、Embedding 或�
 
 可以把信息进入行动的过程拆成五步：
 
-```text
-信息存在
-   ↓
-信息被寻址 / 找到
-   ↓
-信息被理解
-   ↓
-信息参与推理
-   ↓
-推理结果被正确执行
-```
+1. 信息存在。
+2. 信息可以被寻址或找到。
+3. 信息被理解。
+4. 信息参与推理。
+5. 推理结果得到正确执行。
 
 “信息在 Context 里”只证明了第一步，不等于它被模型有效找到，更不等于它被理解和使用。`Lost in the Middle` 一类研究显示，在信息内容不变的情况下，仅仅改变相关信息在长上下文中的位置，也可能改变模型表现。这说明 Context Size 不等于 Effective Memory。
 
@@ -320,9 +250,7 @@ Evidence
 
 于是 Agent 的工作循环变成：
 
-```text
-Retrieve → Reason → Write State → Retrieve → Reason
-```
+检索后进行推理，把结果写入状态，再次检索并继续推理。
 
 每次推理不只消费上下文，还要把新的事实、决策、结果引用和未决问题写回外部状态。这样下一次上下文重建时，Runtime 可以根据当前 Step 的依赖重新编译工作集，而不必把整个历史重新播放给模型。
 

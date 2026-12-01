@@ -29,11 +29,11 @@
 
 ### 这一步的验收标准
 
-```text
-dotnet restore  → 0
-dotnet build -c Release → 0 警告 0 错误
-dotnet test -c Release  → 0 失败
-```
+| 命令 | 基线结果 |
+| --- | --- |
+| `dotnet restore` | 退出码 0 |
+| `dotnet build -c Release` | 0 警告，0 错误 |
+| `dotnet test -c Release` | 0 失败 |
 
 `MS.Microservice` 的记录：48 个测试项目，3,554 通过、158 跳过、0 失败；`knowledge_graph`：整体 2,154 项通过，其中 Web 1,321 通过 / 8 项在线测试跳过，题库全量 762 通过。数字本身不重要，重要的是“先有绿色基线，再谈语言特性”，否则后面每一次报错都分不清是新语法还是升级本身。
 

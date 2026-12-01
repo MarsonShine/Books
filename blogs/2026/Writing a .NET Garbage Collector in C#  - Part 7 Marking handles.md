@@ -476,11 +476,9 @@ public unsafe class HandleSegmentList
 
 但这样仍然不够。考虑下面这张对象图：
 
-```csharp
-A ··> B --> C ··> D
-```
+[![根 A 通过依赖句柄保活 B；B 通过普通引用保活 C；C 通过依赖句柄保活 D。](../asserts/dotnet-gc/dependent-handle-chain.svg)](../asserts/dotnet-gc/dependent-handle-chain.svg)
 
-这里，`A` 通过依赖句柄（用 `··>` 表示）让 `B` 保活；`B` 又通过普通引用（`-->`）让 `C` 保活；而 `C` 再通过另一个依赖句柄让 `D` 保活。假设 `A` 本身是某种根。
+图中的虚线表示依赖句柄，实线表示普通引用。`A` 通过依赖句柄让 `B` 保活，`B` 通过普通引用让 `C` 保活，`C` 再通过依赖句柄让 `D` 保活。假设 `A` 本身是某种根。
 
 标记阶段开始时，我们只能先找到 `A`。随后扫描依赖句柄，发现 `A` 让 `B` 活着，于是继续标记，进而找到 `C`。到这里都没问题。
 

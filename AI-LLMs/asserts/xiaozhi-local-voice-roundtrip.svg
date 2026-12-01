@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="335" viewBox="0 0 560 335" role="img" aria-labelledby="title desc">
+  <title id="title">设备与家庭服务器之间的语音往返</title>
+  <desc id="desc">设备唤醒后采集麦克风并编码 Opus，经 Wi-Fi 和 WebSocket 到服务器。家庭服务器依次解码、检测语音、转写、推理、合成并编码，通过 WebSocket 返回。设备解码后播放。</desc>
+  <rect x="1" y="1" width="558" height="333" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="28" y="14" width="504" height="68" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="42.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">设备</text>
+    <text x="280" y="65.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">本地唤醒、麦克风采集、Opus 编码</text>
+    <path d="M183 82v34" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="183,116 187.2,108 178.8,108" fill="#486175" />
+    <text x="198" y="105" font-size="16" text-anchor="start" font-weight="400" fill="#183548">Wi-Fi / WebSocket</text>
+    <rect x="28" y="120" width="504" height="94" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="280" y="150" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">家庭服务器</text>
+    <text x="280" y="173" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">Opus 解码、VAD、ASR</text>
+    <text x="280" y="196" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">LLM、TTS、Opus 编码</text>
+    <path d="M183 214v34" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="183,248 187.2,240 178.8,240" fill="#486175" />
+    <text x="198" y="237" font-size="16" text-anchor="start" font-weight="400" fill="#183548">WebSocket</text>
+    <rect x="28" y="252" width="504" height="68" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="280.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">设备</text>
+    <text x="280" y="303.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">Opus 解码、扬声器播放</text>
+  </g>
+</svg>

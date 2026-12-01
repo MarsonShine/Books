@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="368" viewBox="0 0 560 368" role="img" aria-labelledby="title desc">
+  <title id="title">任务规划、动作规划和本地执行的三层分工</title>
+  <desc id="desc">第 3 层 LLM 提出任务，第 2 层 VLM / CUA 规划界面动作，第 1 层 Local Runtime 执行输入和等待。</desc>
+  <rect x="1" y="1" width="558" height="366" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="24" y="16" width="512" height="98" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="40" y="46" font-size="19" text-anchor="start" font-weight="650" fill="#245582">Level 3 · Task Planner</text>
+    <text x="40" y="71" font-size="16" text-anchor="start" font-weight="400" fill="#183548">LLM</text>
+    <text x="40" y="96" font-size="16" text-anchor="start" font-weight="400" fill="#183548">“登录后台并修改订单。”</text>
+    <path d="M280 114v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,131 284.2,123 275.8,123" fill="#486175" />
+    <rect x="24" y="135" width="512" height="98" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="40" y="165" font-size="19" text-anchor="start" font-weight="650" fill="#245582">Level 2 · Action Planner</text>
+    <text x="40" y="190" font-size="16" text-anchor="start" font-weight="400" fill="#183548">VLM / CUA</text>
+    <text x="40" y="215" font-size="16" text-anchor="start" font-weight="400" fill="#183548">“打开 Orders，搜索 1234，再进入 Edit。”</text>
+    <path d="M280 233v17" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,250 284.2,242 275.8,242" fill="#486175" />
+    <rect x="24" y="254" width="512" height="98" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="40" y="284" font-size="19" text-anchor="start" font-weight="650" fill="#176457">Level 1 · Execution Controller</text>
+    <text x="40" y="309" font-size="16" text-anchor="start" font-weight="400" fill="#183548">Local Runtime</text>
+    <text x="40" y="334" font-size="16" text-anchor="start" font-weight="400" fill="#183548">“移动鼠标、点击、输入、滚动、等待。”</text>
+  </g>
+</svg>

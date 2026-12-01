@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="286" viewBox="0 0 560 286" role="img" aria-labelledby="title desc">
+  <title id="title">正式版本执行与离线更新循环</title>
+  <desc id="desc">正式版本执行并保存轨迹，经过评价与对照形成候选更新，再经过隔离试运行、独立测试与小范围验证，发布或回滚后返回正式执行。</desc>
+  <rect x="1" y="1" width="558" height="284" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <path d="M166 47h38" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="204,47 196,42.8 196,51.2" fill="#486175" />
+    <path d="M353 47h38" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="391,47 383,42.8 383,51.2" fill="#486175" />
+    <path d="M467 78v31" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="467,109 471.2,101 462.8,101" fill="#486175" />
+    <path d="M467 174v31" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="467,205 471.2,197 462.8,197" fill="#486175" />
+    <path d="M394 239h-38" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="356,239 364,243.2 364,234.8" fill="#486175" />
+    <path d="M207 239h-38" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="169,239 177,243.2 177,234.8" fill="#486175" />
+    <path d="M93 208V81" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="93,81 88.8,89 97.2,89" fill="#486175" />
+    <rect x="20" y="16" width="146" height="62" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="93" y="53" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">正式版本执行</text>
+    <rect x="207" y="16" width="146" height="62" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="280" y="53" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">保存轨迹</text>
+    <rect x="394" y="16" width="146" height="62" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="467" y="53" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">评价与对照</text>
+    <rect x="394" y="112" width="146" height="62" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="467" y="149" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">候选更新</text>
+    <rect x="394" y="208" width="146" height="62" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="467" y="245" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">隔离试运行</text>
+    <rect x="207" y="208" width="146" height="62" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="280" y="233.5" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">独立测试</text>
+    <text x="280" y="256.5" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">与小范围验证</text>
+    <rect x="20" y="208" width="146" height="62" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="93" y="245" font-size="17" text-anchor="middle" font-weight="650" fill="#83500a">发布或回滚</text>
+  </g>
+</svg>

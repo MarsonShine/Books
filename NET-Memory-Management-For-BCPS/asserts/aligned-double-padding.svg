@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="459" viewBox="0 0 548 459" role="img" aria-labelledby="title desc">
+  <title id="title">两种 24 字节布局的字段偏移与填充</title>
+  <desc id="desc">AlignedDouble 包含 Byte、7 字节填充、Double、Int32、4 字节填充。带引用版本依次为 Object、Double、Int32、Byte 和 3 字节填充。</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="18" y="33" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#1c3046" text-anchor="start">字段顺序怎样影响填充</text>
+  <text x="18" y="62" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">两种布局都是 24 字节，每个格子占 1 字节。</text>
+  <text x="18" y="101" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">AlignedDouble</text>
+  <text x="18" y="125" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">11 字节填充 · 工具显示 45%</text>
+  <rect x="18" y="139" width="21" height="26" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="39" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="60" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="81" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="102" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="123" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="144" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="165" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="186" y="139" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="207" y="139" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="228" y="139" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="249" y="139" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="270" y="139" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="291" y="139" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="312" y="139" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="333" y="139" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="354" y="139" width="21" height="26" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="375" y="139" width="21" height="26" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="396" y="139" width="21" height="26" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="417" y="139" width="21" height="26" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="438" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="459" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="480" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="501" y="139" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="18" y="179" width="12" height="12" rx="1" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="38" y="191" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">0     Byte B</text>
+  <rect x="278" y="179" width="12" height="12" rx="1" fill="#ebeff2" stroke="#8a98a4"/>
+  <text x="298" y="191" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">1–7   填充</text>
+  <rect x="18" y="203" width="12" height="12" rx="1" fill="#d9efeb" stroke="#348276"/>
+  <text x="38" y="215" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">8–15  Double D</text>
+  <rect x="278" y="203" width="12" height="12" rx="1" fill="#fff0d3" stroke="#a56b19"/>
+  <text x="298" y="215" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">16–19 Int32 I</text>
+  <rect x="18" y="227" width="12" height="12" rx="1" fill="#ebeff2" stroke="#8a98a4"/>
+  <text x="38" y="239" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">20–23 填充</text>
+  <text x="18" y="300" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">AlignedDoubleWithReference</text>
+  <text x="18" y="324" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="start">3 字节填充 · 工具显示 12%</text>
+  <rect x="18" y="338" width="21" height="26" rx="0" fill="#244969" stroke="#244969"/>
+  <rect x="39" y="338" width="21" height="26" rx="0" fill="#244969" stroke="#244969"/>
+  <rect x="60" y="338" width="21" height="26" rx="0" fill="#244969" stroke="#244969"/>
+  <rect x="81" y="338" width="21" height="26" rx="0" fill="#244969" stroke="#244969"/>
+  <rect x="102" y="338" width="21" height="26" rx="0" fill="#244969" stroke="#244969"/>
+  <rect x="123" y="338" width="21" height="26" rx="0" fill="#244969" stroke="#244969"/>
+  <rect x="144" y="338" width="21" height="26" rx="0" fill="#244969" stroke="#244969"/>
+  <rect x="165" y="338" width="21" height="26" rx="0" fill="#244969" stroke="#244969"/>
+  <rect x="186" y="338" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="207" y="338" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="228" y="338" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="249" y="338" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="270" y="338" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="291" y="338" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="312" y="338" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="333" y="338" width="21" height="26" rx="0" fill="#d9efeb" stroke="#348276"/>
+  <rect x="354" y="338" width="21" height="26" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="375" y="338" width="21" height="26" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="396" y="338" width="21" height="26" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="417" y="338" width="21" height="26" rx="0" fill="#fff0d3" stroke="#a56b19"/>
+  <rect x="438" y="338" width="21" height="26" rx="0" fill="#dcecf8" stroke="#3874a2"/>
+  <rect x="459" y="338" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="480" y="338" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="501" y="338" width="21" height="26" rx="0" fill="#ebeff2" stroke="#8a98a4"/>
+  <rect x="18" y="378" width="12" height="12" rx="1" fill="#244969" stroke="#244969"/>
+  <text x="38" y="390" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">0–7   Object O</text>
+  <rect x="278" y="378" width="12" height="12" rx="1" fill="#d9efeb" stroke="#348276"/>
+  <text x="298" y="390" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">8–15  Double D</text>
+  <rect x="18" y="402" width="12" height="12" rx="1" fill="#fff0d3" stroke="#a56b19"/>
+  <text x="38" y="414" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">16–19 Int32 I</text>
+  <rect x="278" y="402" width="12" height="12" rx="1" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="298" y="414" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">20    Byte B</text>
+  <rect x="18" y="426" width="12" height="12" rx="1" fill="#ebeff2" stroke="#8a98a4"/>
+  <text x="38" y="438" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">21–23 填充</text>
+</svg>

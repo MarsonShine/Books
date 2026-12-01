@@ -8,13 +8,7 @@
 
 ## 1. 架构、术语与数据去向
 
-```text
-设备：本地唤醒 → 麦克风采集 → Opus 编码
-                         ↓ Wi-Fi / WebSocket
-家庭服务器：Opus 解码 → VAD → ASR → LLM → TTS → Opus 编码
-                         ↓ WebSocket
-设备：Opus 解码 → 扬声器播放
-```
+[![设备唤醒后采集麦克风并编码 Opus，经 Wi-Fi 和 WebSocket 到服务器。家庭服务器依次解码、检测语音、转写、推理、合成并编码，通过 WebSocket 返回。设备解码后播放。](asserts/xiaozhi-local-voice-roundtrip.svg)](asserts/xiaozhi-local-voice-roundtrip.svg)
 
 - **OTA** 原意为空中升级；这里还承担启动配置与服务发现，告诉设备连接哪个后端。修改 OTA 地址不等于必然升级固件。
 - **WebSocket** 是双向连接，承载控制 JSON 和二进制语音。

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="655" viewBox="0 0 610 655" role="img" aria-labelledby="title desc">
+  <title id="title">异步迭代器的状态转换</title>
+  <desc id="desc">−2 获取枚举器后为 −3，未开始枚举时可直接释放。正常执行在 −1、await 的 N 和 yield return 的 −N 之间切换；yield break 或从 −N 释放进入清理模式，清理可 await，结束后为 −2。</desc>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="18" y="34" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="700" fill="#1c3046" text-anchor="start">异步迭代器的状态转换</text>
+  <rect x="24" y="62" width="158" height="59" rx="6" fill="#ebeff2" stroke="#8a98a4"/>
+  <text x="103" y="87" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">−2</text>
+  <text x="103" y="109" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">初始 / 已结束</text>
+  <rect x="422" y="62" width="158" height="59" rx="6" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="501" y="87" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">−3</text>
+  <text x="501" y="109" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">枚举器就绪</text>
+  <path d="M184 77 H419" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="419,77 410,81.3 410,72.7" fill="#476578"/>
+  <text x="302" y="69" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">GetAsyncEnumerator</text>
+  <path d="M422 107 H185" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="185,107 194,102.7 194,111.3" fill="#476578"/>
+  <text x="303" y="130" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">DisposeAsync</text>
+  <rect x="15" y="161" width="580" height="237" rx="10" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="31" y="193" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">正常枚举</text>
+  <text x="31" y="219" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">从 −3 调用 MoveNext，进入执行状态 −1。</text>
+  <rect x="40" y="270" width="143" height="62" rx="6" fill="#dcecf8" stroke="#3874a2"/>
+  <text x="111.5" y="295" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">−1</text>
+  <text x="111.5" y="317" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">执行中</text>
+  <rect x="410" y="230" width="160" height="60" rx="6" fill="#d9efeb" stroke="#348276"/>
+  <text x="490" y="255" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">N（从 0 增长）</text>
+  <text x="490" y="277" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">等待任务</text>
+  <rect x="410" y="321" width="160" height="60" rx="6" fill="#d9efeb" stroke="#348276"/>
+  <text x="490" y="346" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">−N（从 −4 递减）</text>
+  <text x="490" y="368" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">产出元素后暂停</text>
+  <path d="M183 284 H212 V247 H407" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="407,247 398,251.3 398,242.7" fill="#476578"/>
+  <text x="314" y="240" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">await</text>
+  <path d="M410 273 H241 V296 H186" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="186,296 195,291.7 195,300.3" fill="#476578"/>
+  <text x="323" y="267" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">恢复执行</text>
+  <path d="M183 311 H257 V338 H407" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="407,338 398,342.3 398,333.7" fill="#476578"/>
+  <text x="329" y="331" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">yield return</text>
+  <path d="M410 363 H220 V324 H186" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="186,324 195,319.7 195,328.3" fill="#476578"/>
+  <text x="316" y="357" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">MoveNext</text>
+  <path d="M65 399 V443" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="65,443 60.7,434 69.3,434" fill="#476578"/>
+  <text x="82" y="423" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">−1 遇到 yield break，或在 −N 调用 DisposeAsync</text>
+  <rect x="15" y="449" width="580" height="151" rx="10" fill="#f3f7fa" stroke="#c3d0da"/>
+  <text x="32" y="480" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="start">清理模式</text>
+  <rect x="40" y="509" width="144" height="60" rx="6" fill="#fff0d3" stroke="#a56b19"/>
+  <text x="112" y="534" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">−1</text>
+  <text x="112" y="556" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">执行清理</text>
+  <rect x="411" y="509" width="160" height="60" rx="6" fill="#d9efeb" stroke="#348276"/>
+  <text x="491" y="534" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1c3046" text-anchor="middle">N</text>
+  <text x="491" y="556" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">等待任务</text>
+  <path d="M185 527 H408" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="408,527 399,531.3 399,522.7" fill="#476578"/>
+  <text x="296" y="521" font-family="Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="400" fill="#19344f" text-anchor="middle">await</text>
+  <path d="M411 553 H187" fill="none" stroke="#476578" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="187,553 196,548.7 196,557.3" fill="#476578"/>
+  <text x="297" y="571" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="15" font-weight="400" fill="#1c3046" text-anchor="middle">恢复清理</text>
+  <text x="21" y="634" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="400" fill="#1c3046" text-anchor="start">正常结束或抛出异常，以及清理完成时，都回到 −2。</text>
+</svg>

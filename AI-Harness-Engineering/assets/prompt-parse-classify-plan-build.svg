@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="201" viewBox="0 0 560 201" role="img" aria-labelledby="title desc">
+  <title id="title">从输入到输出格式的四阶段管线</title>
+  <desc id="desc">Stage 1 Parse 用代码解析输入，Stage 2 Classify 用代码得到类型，Stage 3 Plan 交由 LLM 给出规格，Stage 4 Build 由代码生成最终格式。</desc>
+  <rect x="1" y="1" width="558" height="199" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <path d="M266.5 51H290.5" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="290.5,51 282.5,46.8 282.5,55.2" fill="#486175" />
+    <path d="M417.75 84V114" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="417.75,114 421.95,106 413.55,106" fill="#486175" />
+    <path d="M293.5 150H269.5" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="269.5,150 277.5,154.2 277.5,145.8" fill="#486175" />
+    <rect x="18" y="18" width="248.5" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="142.25" y="45.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Stage 1 · Parse</text>
+    <text x="142.25" y="68.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">纯代码 · 输入</text>
+    <rect x="293.5" y="18" width="248.5" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="417.75" y="45.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Stage 2 · Classify</text>
+    <text x="417.75" y="68.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">纯代码 · 类型</text>
+    <rect x="293.5" y="117" width="248.5" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="417.75" y="144.5" font-size="17" text-anchor="middle" font-weight="650" fill="#245582">Stage 3 · Plan</text>
+    <text x="417.75" y="167.5" font-size="17" text-anchor="middle" font-weight="400" fill="#245582">LLM · 规格</text>
+    <rect x="18" y="117" width="248.5" height="66" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="142.25" y="144.5" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">Stage 4 · Build</text>
+    <text x="142.25" y="167.5" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">纯代码 · 最终格式</text>
+  </g>
+</svg>

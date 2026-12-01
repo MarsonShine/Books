@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="172" viewBox="0 0 414 172" role="img" aria-labelledby="title desc">
+<title id="title">托管引用的起点</title>
+<desc id="desc">对象头占一个指针宽度，GCObject* 指向紧随其后的 MethodTable*，其后是对象数据。</desc>
+<rect x="0.5" y="0.5" width="413" height="171" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">托管引用的起点</text>
+<rect x="174" y="47" width="211" height="34" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="174" y="47" width="4" height="34" rx="0" fill="#41586b" stroke="none"/>
+<text x="188" y="69.5" font-size="16" fill="#17334a" text-anchor="start">Object header</text>
+<rect x="174" y="81" width="211" height="34" rx="0" fill="#e8f3f9" stroke="#99aeba"/>
+<rect x="174" y="81" width="4" height="34" rx="0" fill="#14668a" stroke="none"/>
+<text x="188" y="103.5" font-size="16" fill="#17334a" text-anchor="start">MethodTable*</text>
+<rect x="174" y="115" width="211" height="34" rx="0" fill="#f5f8fa" stroke="#99aeba"/>
+<rect x="174" y="115" width="4" height="34" rx="0" fill="#41586b" stroke="none"/>
+<text x="188" y="137.5" font-size="16" fill="#17334a" text-anchor="start">Data</text>
+<text x="20" y="103" font-size="16" fill="#14668a" text-anchor="start" font-weight="700">GCObject*</text>
+<path d="M113 98l49.5 0" fill="none" stroke="#14668a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="171,98 162,102.68 162,93.32" fill="#14668a"/>
+</g>
+</svg>

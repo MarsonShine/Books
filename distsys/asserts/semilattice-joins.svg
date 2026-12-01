@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="426" viewBox="0 0 480 426" role="img" aria-labelledby="title desc">
+<title id="title">从下往上合并集合或整数</title>
+<desc id="desc">每条边连接输入与合并结果。单元素集合可组成 {a,b}、{b,c}、{a,c}，再汇为 {a,b,c}；3 和 5 取 5，5 和 7 取 7，再合并仍为 7。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#25649a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="system-ui, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="8" y="8" width="464" height="200" rx="11" fill="#f7fafc" stroke="#d4e0e8" stroke-width="1.4"/>
+<text x="23" y="38" text-anchor="start" font-size="19" font-weight="700" fill="#172d42">集合并集</text>
+<text x="458" y="38" text-anchor="end" font-size="15" font-weight="500" fill="#4e6578" font-family="Consolas, monospace">union(items)</text>
+<path d="M 92 159 L 92 127" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 240 159 L 92 127" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 92 99 L 240 76" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 240 159 L 240 127" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 388 159 L 240 127" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 240 99 L 240 76" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 92 159 L 388 127" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 388 159 L 388 127" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 388 99 L 240 76" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<rect x="172" y="47" width="136" height="36" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="240" y="71" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">{a, b, c}</text>
+<rect x="41" y="97" width="102" height="32" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="92" y="119" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">{a, b}</text>
+<rect x="62" y="158" width="60" height="33" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="92" y="180.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">{a}</text>
+<rect x="189" y="97" width="102" height="32" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="240" y="119" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">{b, c}</text>
+<rect x="210" y="158" width="60" height="33" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="240" y="180.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">{b}</text>
+<rect x="337" y="97" width="102" height="32" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="388" y="119" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">{a, c}</text>
+<rect x="358" y="158" width="60" height="33" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="388" y="180.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">{c}</text>
+<rect x="8" y="217" width="464" height="201" rx="11" fill="#f7fafc" stroke="#d4e0e8" stroke-width="1.4"/>
+<text x="23" y="248" text-anchor="start" font-size="19" font-weight="700" fill="#172d42">取最大值</text>
+<text x="458" y="248" text-anchor="end" font-size="15" font-weight="500" fill="#4e6578" font-family="Consolas, monospace">max(values)</text>
+<path d="M 93 368 L 160 337" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 240 368 L 160 337" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 240 368 L 318 337" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 388 368 L 318 337" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 160 313 L 240 284" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<path d="M 318 313 L 240 284" fill="none" stroke="#85a6b8" stroke-width="1.7" />
+<rect x="213" y="253" width="54" height="35" rx="9" fill="#e5f4ef" stroke="#13776e" stroke-width="1.4"/><text x="240" y="276.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">7</text>
+<rect x="133" y="309" width="54" height="34" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="160" y="332" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">5</text>
+<rect x="291" y="309" width="54" height="34" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="318" y="332" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">7</text>
+<rect x="66" y="369" width="54" height="33" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="93" y="391.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">3</text>
+<rect x="213" y="369" width="54" height="33" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="240" y="391.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">5</text>
+<rect x="361" y="369" width="54" height="33" rx="9" fill="#e9f2fa" stroke="#25649a" stroke-width="1.4"/><text x="388" y="391.5" text-anchor="middle" font-size="17" font-weight="600" fill="#172d42">7</text>
+</g>
+</svg>

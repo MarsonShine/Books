@@ -221,13 +221,13 @@ PostgreSQL 的做法是把 42 亿个刻度一刀对半：
 -- S₁（事务 T1）
 BEGIN;
 SELECT xmin, xmax, note FROM demo_mvcc WHERE id = 1;
-
-┌──────┬──────┬────────┐
-│ xmin │ xmax │ note   │
-├──────┼──────┼────────┤
-│  575 │    0 │ origin │   ← xmax = 0 表示“尚未删除”
-└──────┴──────┴────────┘
 ```
+
+| `xmin` | `xmax` | `note` |
+| --- | --- | --- |
+| `575` | `0` | `origin` |
+
+`xmax = 0` 表示“尚未删除”。
 
 T1 的快照里没有活跃事务，且 `xmax = InvalidXID`。按 MVCC 规则：行可见——这是最朴素的一种情况。
 
@@ -241,13 +241,13 @@ UPDATE demo_mvcc SET note = 'edited by T2' WHERE id = 1;  -- 产生新版本
 
 -- S₁ 仍在原事务中再次读
 SELECT xmax, note FROM demo_mvcc WHERE id = 1;
-
-┌──────┬─────────────┐
-│ xmax │ note        │
-├──────┼─────────────┤
-│  576 │ origin      │   ← xmax=576 但 T2 未提交
-└──────┴─────────────┘
 ```
+
+| `xmax` | `note` |
+| --- | --- |
+| `576` | `origin` |
+
+`xmax = 576`，但 T2 未提交。
 
 T1 的快照把 T2 视为活跃；`xmax` 虽然非零，却对应“未完成事务”。**删除尚未生效**，旧版本仍然对 T1 可见。
 
@@ -259,13 +259,13 @@ COMMIT;               -- T2 now COMMITTED
 
 -- S₁ 仍保持原快照再次读
 SELECT xmax, note FROM demo_mvcc WHERE id = 1;
-
-┌──────┬─────────────┐
-│ xmax │ note        │
-├──────┼─────────────┤
-│  576 │ origin      │   ← t_xmax state = COMMITTED
-└──────┴─────────────┘
 ```
+
+| `xmax` | `note` |
+| --- | --- |
+| `576` | `origin` |
+
+此时 `t_xmax` 对应事务的状态为 `COMMITTED`。
 
 **关键点**：T1 启动得更早，快照里依旧把 576 视作“活跃”。因此，即便系统全局显示 576 已提交，T1 还是把该删除操作当作“未来事件”，继续看见旧版本。
 
@@ -307,13 +307,11 @@ SELECT xmin, xmax, note FROM demo_mvcc WHERE id = 2;
 ```postgresql
 VACUUM FREEZE demo_mvcc;        -- 12+ 亿行才常见，此处强行演示
 SELECT xmin, xmax, note FROM demo_mvcc WHERE id = 1;
-
-┌──────┬──────┬───────────┐
-│ xmin │ xmax │ note      │
-├──────┼──────┼───────────┤
-│    2 │  576 │ origin    │
-└──────┴──────┴───────────┘
 ```
+
+| `xmin` | `xmax` | `note` |
+| --- | --- | --- |
+| `2` | `576` | `origin` |
 
 `xmin` 被改写为特殊值 2（`FrozenXID`），意为“久远过去的行”。任何未来快照都会把它当成历史数据直接可见，而不再与具体事务状态关联。
 

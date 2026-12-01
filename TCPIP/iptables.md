@@ -17,31 +17,15 @@ $ iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
 
 接着用 FTP 的案例来理解上述四种状态
 
-```
-Client										FTP Server
-202.54.1.10								64.67.33.76
-client.me.com							ftp.me.com
-```
+[![客户端 client.me.com（202.54.1.10）向 ftp.me.com（64.67.33.76）发起 NEW 连接，随后通过 ESTABLISHED 连接下载文件。](asserts/ftp-connection-states.svg)](asserts/ftp-connection-states.svg)
 
 1. 连接 FTP 服务器：`ftp ftp.me.com`;
 
    这时它会在 ftp 服务器打开新连接-- `NEW`
 
-   ```
-   client          NEW        FTP Server
-   202.54.1.10     --->       64.67.33.76
-   client.me.com              ftp.me.com
-   ```
-
 2. 下载文件：`get bigfile.tar.gz`
 
    当客户端从 ftp 服务器上下载文件时，我们称之为已建立连接（`ESTABLISHED`）
-
-   ```
-   client          ESTABLISHED   FTP Server
-   202.54.1.10              64.67.33.76
-   client.me.com                 ftp.me.com
-   ```
 
    请注意，当您看到用户名/密码提示时，您的连接已经建立，对 ftp 服务器的访问在认证成功后被授予。
 

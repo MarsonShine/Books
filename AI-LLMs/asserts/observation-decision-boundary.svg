@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="392" viewBox="0 0 560 392" role="img" aria-labelledby="title desc">
+  <title id="title">先聚合变化，再判断是否调用模型</title>
+  <desc id="desc">环境变化持续进入本地聚合。未到决策边界时继续本地处理，到达边界时调用模型重新规划。</desc>
+  <rect x="1" y="1" width="558" height="390" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="66" y="16" width="428" height="50" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="82" y="46" font-size="19" text-anchor="start" font-weight="650" fill="#245582">持续观察环境</text>
+    <path d="M280 66v15" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,81 284.2,73 275.8,73" fill="#486175" />
+    <rect x="66" y="85" width="428" height="50" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="82" y="115" font-size="19" text-anchor="start" font-weight="650" fill="#245582">筛选并聚合变化</text>
+    <path d="M280 135v15" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,150 284.2,142 275.8,142" fill="#486175" />
+    <rect x="66" y="154" width="428" height="50" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+    <text x="82" y="184" font-size="19" text-anchor="start" font-weight="650" fill="#245582">形成语义状态或事件</text>
+    <path d="M280 204v15" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,219 284.2,211 275.8,211" fill="#486175" />
+    <rect x="66" y="223" width="428" height="50" rx="9" fill="#fff4de" stroke="#e5c581" stroke-width="1.5" />
+    <text x="82" y="253" font-size="19" text-anchor="start" font-weight="650" fill="#83500a">是否到达决策边界？</text>
+    <path d="M280 273v15" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="280,288 284.2,280 275.8,280" fill="#486175" />
+    <path d="M280 289H143v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="143,308 147.2,300 138.8,300" fill="#486175" />
+    <path d="M280 289H417v19" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+    <polygon points="417,308 421.2,300 412.8,300" fill="#486175" />
+    <rect x="16" y="312" width="254" height="62" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+    <text x="143" y="337.5" font-size="17" text-anchor="middle" font-weight="650" fill="#35495c">否</text>
+    <text x="143" y="360.5" font-size="17" text-anchor="middle" font-weight="400" fill="#35495c">继续本地处理</text>
+    <rect x="290" y="312" width="254" height="62" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+    <text x="417" y="337.5" font-size="17" text-anchor="middle" font-weight="650" fill="#176457">是</text>
+    <text x="417" y="360.5" font-size="17" text-anchor="middle" font-weight="400" fill="#176457">调用模型重新规划</text>
+  </g>
+</svg>

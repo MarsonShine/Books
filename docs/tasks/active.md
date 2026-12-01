@@ -6,6 +6,8 @@ Next: 等待下一项任务。
 
 ## 最近完成
 
+2026-12-01 将技术笔记中的字符示意图重绘为可放大的本地 SVG，并将字段对照与目录树转为表格或列表（`T-READABLE-DIAGRAMS`）。图件和站点的验收见[记录](../status.md)。
+
 2026-11-30 修复 C++ 文本查询、Java 邮局与日期区间、.NET 对象池（`T-LIBRARY-EXAMPLE-CONTRACTS`）。各模块的复现、测试和运行说明见[验收记录](../status.md)。
 
 2026-11-30 修复第 6 章组合枚举的范围和 FunctionalCSharp 搜索树映射后的查找（`T-COMBINATION-BST`）。两个独立回归项目的命令和结果见[验收记录](../status.md)。

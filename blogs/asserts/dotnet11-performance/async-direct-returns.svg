@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="337" viewBox="0 0 454 337" role="img" aria-labelledby="title desc">
+<title id="title">Runtime Async · 内层直接传值</title>
+<desc id="desc">Runtime Async 在缓存命中时跨两层直接传递整数 120 和 130，向外部调用方返回结果为 110 的任务。</desc>
+<rect x="0.5" y="0.5" width="453" height="336" rx="10" fill="#fff" stroke="#d0dce3"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="20" y="32" font-size="19" fill="#17334a" text-anchor="start" font-weight="700">Runtime Async · 内层直接传值</text>
+<rect x="23" y="51" width="407" height="49" rx="6" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="35" y="82" font-size="16" fill="#17334a" text-anchor="start" font-weight="700">LoadPriceAsync</text>
+<text x="411" y="82" font-size="17" fill="#00756c" text-anchor="end" font-weight="700">120</text>
+<path d="M57 102l0 20.5" fill="none" stroke="#00756c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="57,131 61.68,122 52.32,122" fill="#00756c"/>
+<text x="76" y="122" font-size="15" fill="#41586b" text-anchor="start">直接传递整数 120</text>
+<rect x="23" y="135" width="407" height="49" rx="6" fill="#e8f3f9" stroke="#99aeba"/>
+<text x="35" y="166" font-size="16" fill="#17334a" text-anchor="start" font-weight="700">AddDeliveryFeeAsync</text>
+<text x="411" y="166" font-size="17" fill="#00756c" text-anchor="end" font-weight="700">120 + 10 = 130</text>
+<path d="M57 186l0 20.5" fill="none" stroke="#00756c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="57,215 61.68,206 52.32,206" fill="#00756c"/>
+<text x="76" y="206" font-size="15" fill="#41586b" text-anchor="start">直接传递整数 130</text>
+<rect x="23" y="219" width="407" height="49" rx="6" fill="#def3ef" stroke="#99aeba"/>
+<text x="35" y="250" font-size="16" fill="#17334a" text-anchor="start" font-weight="700">GetTotalAsync</text>
+<text x="411" y="250" font-size="17" fill="#00756c" text-anchor="end" font-weight="700">130 − 20 = 110</text>
+<path d="M57 270l0 6.5" fill="none" stroke="#00756c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><polygon points="57,285 61.68,276 52.32,276" fill="#00756c"/>
+<rect x="23" y="288" width="407" height="35" rx="6" fill="#def3ef" stroke="#99aeba"/>
+<text x="35" y="311" font-size="16" fill="#17334a" text-anchor="start">外部调用方取得 Task&lt;int&gt;，结果为 110</text>
+</g>
+</svg>

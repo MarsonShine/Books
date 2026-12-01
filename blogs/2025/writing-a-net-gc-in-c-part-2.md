@@ -442,17 +442,7 @@ public GCObject* Alloc(ref gc_alloc_context acontext, nint size, GC_ALLOC_FLAGS 
 - 对象的起始位置前面有一个指针大小的字段，用于存储**对象头（Object Header）**。
 - 因此，我们在分配对象时，需要偏移 `IntPtr.Size`，确保返回的指针正确指向 Method Table。
 
-```
-+-----------------+ 
-| Object header   | 
-+-----------------+
-| MethodTable*    |   <----- GCObject*
-+-----------------+
-|                 |
-| Data            |
-|                 |
-+-----------------+
-```
+[![对象头占一个指针宽度，GCObject* 指向紧随其后的 MethodTable*，其后是对象数据。](../asserts/dotnet-gc/managed-reference.svg)](../asserts/dotnet-gc/managed-reference.svg)
 
 这个设计确保了 `.NET` 运行时在访问对象时，能够正确地找到该对象的类型信息和元数据。
 
