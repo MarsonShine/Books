@@ -1,9 +1,14 @@
 # 当前状态
 
-更新：2026-12-01
+更新：2026-12-04
 Status: idle
 Task: none
 Next: 等待下一项任务。
+
+## 2026-12-04 Stephen Cleary《Runtime Async》中译
+
+- 新增 [Runtime Async 译文](../blogs/2026/runtime-async.md)，按原文译出 5 个小节和 4 段代码，10 个外链全部保留；代码、`MethodImplOptions.Async`、`AsyncHelpers.Await` 等标识符未改。行文按中文技术读者的习惯重写，去掉逐句直译留下的生硬句式。
+- 2026 年“中文译文”目录补入该文（[博客索引](../blogs/README.md)）。`python -m mkdocs build --strict` 通过，`python scripts/check_homepage.py site` 检查了 63 个本地链接和锚点、55 个目标页面；生成的 `site/blogs/2026/runtime-async/index.html` 含 5 个小节和 4 个 C# 代码块，博客索引页已出现该条目。
 
 ## 2026-12-01 技术示意图
 
