@@ -6,6 +6,16 @@ Next: 等待下一项任务。
 
 ## 最近完成
 
+2026-12-09 检查 VS 卡顿，缩小自定义选值的补全触发范围，减少诊断的临时分配（`T-CHOICE-PERF`）。[对照结果](../status.md#2026-12-09-bookschoice-编辑性能)
+
+2026-12-09 在真实 VS 18.13 验证 `Ctrl+J` 与灯泡选值，补齐 `BOOKS001` 快速修复和业务项目的单包接入步骤（`T-CHOICE-BUSINESS`）。[验收记录](../status.md#2026-12-09-visual-studio-选值与业务项目接入)
+
+2026-12-09 为 `Books.Choice` 增加编辑器候选列表，验证书目参数和性别字符串属性的输入、替换与拼写诊断（`T-STRING-SYNTAX-CHOICES`）。[验收记录](../status.md#2026-12-09-自定义字符串选值补全)
+
+2026-12-09 在现有 SourceGeneratorDemo 加入 [StringSyntax 学习板块](../../CSharpGuide/docs/string-syntax.md)，示例和测试升级到 .NET 11（`T-CSHARP-STRING-SYNTAX`）。运行输出、Roslyn 提示和站点验证见[验收记录](../status.md#2026-12-09-stringsyntax-学习板块)。
+
+2026-12-04 恢复 GitHub Pages 的 MkDocs 部署（`T-PAGES-DEPLOY`）。发布源已切到 GitHub Actions，构建与部署成功，三个公开页面均通过 HTTP 和内容检查。[验收记录](../status.md#2026-12-04-github-pages-恢复发布)
+
 2026-12-01 将技术笔记中的字符示意图重绘为可放大的本地 SVG，并将字段对照与目录树转为表格或列表（`T-READABLE-DIAGRAMS`）。图件和站点的验收见[记录](../status.md)。
 
 2026-11-30 修复 C++ 文本查询、Java 邮局与日期区间、.NET 对象池（`T-LIBRARY-EXAMPLE-CONTRACTS`）。各模块的复现、测试和运行说明见[验收记录](../status.md)。

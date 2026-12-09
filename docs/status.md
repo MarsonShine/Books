@@ -1,9 +1,43 @@
 # 当前状态
 
-更新：2026-12-04
+更新：2026-12-09
 Status: idle
 Task: none
 Next: 等待下一项任务。
+
+## 2026-12-09 Books.Choice 编辑性能
+
+- 检查期间 VS 打开的是 `MySourceGenerator/ChoiceSyntax.cs`。解决方案中只有消费项目 `SourceGeneratorGuide` 把这份 DLL 注册为分析器。14:23 起连续三段约 4 秒采样中，VS 窗口均有响应，进程占整机 CPU 约 0–2.3%，同期系统可用物理内存约 39 GiB。未捕获卡顿当时的调用栈。
+- 用 VS 随附的 Roslyn 5.13 对照无扩展、旧版、新版。普通字符串的闭引号、行注释和块注释里的示例引号，新版组件的触发判断均从 true 变为 false。宿主在三组中都会检查这些位置并返回 0 项。性别属性的开引号、首字母和手动列出成员三种操作，无扩展时 0 项，旧版和新版均为 3 项。
+- 在 .NET 11.0.1、Roslyn 5.12 中单线程交错运行旧版、新版、空操作回调与无回调对照，各预热 2 轮后取 9 轮中位数。对两个标注目标做 256 次传参和 256 次赋值，两次独立测量的诊断回调耗时分别由 0.839 降至 0.344 ms、由 1.184 降至 0.307 ms；整轮分析均少分配约 292 KiB。未标注的 512 处和实际示例文件分别少分配约 40 KiB、4 KiB，这两组耗时差异落在测量波动内。上述时间仅计分析器回调。
+- `dotnet test CSharpGuide/SourceGeneratorDemo/SourceGeneratorTests` 的 Debug、Release 各 8 项通过。`dotnet pack CSharpGuide/SourceGeneratorDemo/MySourceGenerator -c ChoiceTools` 产出 1.0.1，只含一份分析器 DLL。`python -X utf8 -m mkdocs build --strict --quiet` 退出 0。[业务项目接入](../CSharpGuide/docs/string-syntax.md#在自己的业务项目里接入)
+
+## 2026-12-09 Visual Studio 选值与业务项目接入
+
+- 在独立的 VS 18.13 窗口中把光标放在 `Gender = ""` 的两个引号中间。用菜单“编辑 → IntelliSense → 列出成员”以及 `Ctrl+J` 均显示 `female`、`male`、`unknown`，单独按 `Ctrl+Space` 没有列表，临时插桩也没有收到新的补全请求。具体按键映射或拦截原因未确定。灯泡中的“显示修复方案”能列出三个替换项，在临时文件中选择 `female` 后已核对保存的源码。教程和示例注释采用实测的 `Ctrl+J`。[编辑指南](../CSharpGuide/docs/string-syntax.md)
+- 原有诊断现配有 `ChoiceCodeFixProvider`。Debug、Release 均运行了 `dotnet test CSharpGuide/SourceGeneratorDemo/SourceGeneratorDemo.sln`，各 7 项通过，覆盖空字符串、错拼、保留注释和转义、常量引用。
+- `dotnet pack CSharpGuide/SourceGeneratorDemo/MySourceGenerator/MySourceGenerator.csproj -c ChoiceTools` 产出 `Books.StringSyntax.Choice.1.0.0.nupkg`，只携带一份分析器 DLL，未声明运行时依赖。从教程提取 NuGet.Config、PackageReference 和 Program.cs，在全新缓存中以相对本地源还原并运行，输出 `female`，将值清空后以 `-warnaserror:BOOKS001` 构建只报告预期错误。业务输出中的 DLL 仅有 Business.dll。已从实际安装的包运行 5 项补全与修复用例。
+
+## 2026-12-09 自定义字符串选值补全
+
+- 原来的 `Books.Choice` 只会对拼写错误报告 `BOOKS001`。现有分析器项目加入补全提供器，与诊断共用特性中的可选值。教程演示 `ReadField("")` 的书目字段和 `new ReaderProfile { Gender = "" }` 的性别代码。[编辑步骤与排查方法](../CSharpGuide/docs/string-syntax.md)
+- 使用项目实际生成的 DLL 和示例源码，在临时进程中分别以 SDK 的 Roslyn 5.12、Visual Studio 18.13 随附的 Roslyn 5.13 从项目分析器引用加载补全。书目返回 2 项，性别返回 3 项。已核对键入引号、输入首字母、手动触发、在错拼词中间替换及普通字符串对照。未操作 Visual Studio 窗口。
+- `dotnet test CSharpGuide/SourceGeneratorDemo/SourceGeneratorDemo.sln -c Release` 的 3 项测试通过，覆盖命名参数、属性赋值、合法和非法常量、接受含引号及反斜杠的候选。`dotnet build` 在 Debug 和 Release 均通过，完整构建仍有原有的打包与可空性警告。临时项目副本将 `titel` 和 `femlae` 一起传入，`-warnaserror:BOOKS001` 准确报告两个位置，恢复合法值后构建通过。
+- `dotnet run --project CSharpGuide/SourceGeneratorDemo/SourceGeneratorGuide -c Release -- string-syntax` 输出 `资料 JSON = {"gender":"female"}`，默认生成器入口运行正常。`python -X utf8 -m mkdocs build --strict` 通过，教程的 6 个本地附件与源码逐字节相同。
+
+## 2026-12-09 StringSyntax 学习板块
+
+- 现有 `SourceGeneratorDemo` 的控制台和测试项目升级至 .NET 11、C# 15，分析器保留 `netstandard2.0` 以便 IDE 宿主加载。教程覆盖 15 个内置标识、包装 API 和自定义 `Books.Choice` 诊断。[学习指南](../CSharpGuide/docs/string-syntax.md)
+- 用 SDK 11.0.101 运行 `dotnet build CSharpGuide/SourceGeneratorDemo/SourceGeneratorDemo.sln -c Release` 及同一解决方案的 `dotnet test -c Release` 通过，2 项测试通过。还原使用 `RestoreSources=https://api.nuget.org/v3/index.json`。完整重建仍可看到原有打包及可空性警告。
+- `dotnet run --project CSharpGuide/SourceGeneratorDemo/SourceGeneratorGuide -c Release --no-build -- string-syntax` 的 20 行输出逐行吻合，无参数运行保留原来的 4 行输出。在临时副本中把 `ReadField("title")` 改为 `ReadField("titel")`，以 `-warnaserror:BOOKS001` 构建，只有预期的实参被报错。
+- 在实际示例源码上用 Roslyn 5.12 的 C# 语言服务核对分类、补全和诊断。BCL 正则、字段、自定义方法均返回 62 个正则候选，日期格式调用和属性初始化返回 59 个日期候选。错误输入分别触发 `RE0001`、`JSON001`、`BOOKS001`。Visual Studio 的实际窗口效果留待更新后观察。
+- `python -X utf8 -m mkdocs build --strict` 通过，已核对生成的 C# 指南入口与教程中的 4 个本地附件。`python -X utf8 scripts/check_homepage.py site` 检查了 63 个本地链接与锚点、55 个目标页面。
+
+## 2026-12-04 GitHub Pages 恢复发布
+
+- Pages 的发布源设为 `master` 根目录，GitHub 默认的分支部署和仓库内的 MkDocs 工作流同时运行，公开首页返回 HTTP 404。将 Pages 发布源切换为 GitHub Actions 后，手动运行 `master` 上提交 `9f12339` 的 `pages.yml`，构建和部署均成功。[部署记录](https://github.com/MarsonShine/Books/actions/runs/47300296431)
+- `python -X utf8 -m unittest discover -s tests -p test_prepare_docs.py -v` 的 4 项测试通过，`python -X utf8 -m mkdocs build --strict` 通过，`python -X utf8 scripts/check_homepage.py site` 检查了 63 个链接和锚点、55 个目标页面。
+- 使用 `curl.exe --noproxy '*' --fail --silent --show-error --location` 访问正式地址，首页、博客索引和最新译文均返回 HTTP 200。分别核对了 MkDocs 样式引用、索引里的译文链接和译文正文。[首页](https://marsonshine.github.io/Books/) · [博客索引](https://marsonshine.github.io/Books/blogs/) · [Runtime Async 译文](https://marsonshine.github.io/Books/blogs/2026/runtime-async/)
 
 ## 2026-12-04 Stephen Cleary《Runtime Async》中译
 

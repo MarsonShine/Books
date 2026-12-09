@@ -72,6 +72,7 @@ nav:
     - GetHashCode 指南: CSharpGuide/docs/Guidelines-And-Rules-For-GetHashCode.md
     - 向量化指南: CSharpGuide/docs/vectorization-guidelines.md
     - 高效安全代码: CSharpGuide/docs/Write_Safe_And_Efficient_Code.md
+    - StringSyntax 与 IDE 提示: CSharpGuide/docs/string-syntax.md
     - C# 15 实战:
       - 总览: CSharpGuide/dotnet11-features/docs/csharp15/index.md
       - 联合类型: CSharpGuide/dotnet11-features/docs/csharp15/unions.md

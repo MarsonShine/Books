@@ -16,6 +16,7 @@
 - [向量化编程指南](vectorization-guidelines.md)
 - [编写高效安全的代码](Write_Safe_And_Efficient_Code.md)
 - [用 `InlineArray` 替代 `fixed` 缓冲区](inline-array.md)
+- [用 StringSyntax 让 IDE 读懂字符串](string-syntax.md) · 从正则、JSON 和格式串，到自定义分析器的编辑提示。
 
 ## 扩展主题
 
