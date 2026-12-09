@@ -2,9 +2,9 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFrameworks>net8.0;net7.0</TargetFrameworks>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15.0</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
-    <LangVersion>preview</LangVersion>
     <!-- https://andrewlock.net/creating-a-source-generator-part-6-saving-source-generator-output-in-source-control/ -->
     <!--以下设置在调试模式（开发阶段）设置比较方便，发布成nuget包建议取消-->
     <!-- 设置编译器生成文件，生成在 obj 文件夹中，如何想要将文件添加到项目中来（obj 文件夹一般会被 git ignore 排除），可以设置<CompilerGeneratedFilesOutputPath>属性 -->
@@ -26,11 +26,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EditorConfigFiles Remove="E:\repositories\Books\CSharpGuide\SourceGeneratorDemo\SourceGeneratorGuide\.editorconfig" />
+    <EditorConfigFiles Remove="$(MSBuildProjectDirectory)\.editorconfig" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="E:\repositories\Books\CSharpGuide\SourceGeneratorDemo\SourceGeneratorGuide\.editorconfig" />
+    <None Include="$(MSBuildProjectDirectory)\.editorconfig" />
+    <None Include="..\..\docs\string-syntax.md" Link="StringSyntax.md" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MySourceGenerator/MySourceGenerator.csproj" />
+  <Project Path="SourceGeneratorGuide/SourceGeneratorGuide.csproj" />
+  <Project Path="SourceGeneratorTests/SourceGeneratorTests.csproj" />
+</Solution>

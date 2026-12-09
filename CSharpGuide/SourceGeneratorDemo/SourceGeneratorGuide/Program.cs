@@ -10,6 +10,12 @@ partial class Program
 {
     static void Main(string[] args)
     {
+        if (args is ["string-syntax"])
+        {
+            StringSyntaxDemo.Run();
+            return;
+        }
+
         HelloFrom("Generated Code");
         // Console.ReadLine();
 
