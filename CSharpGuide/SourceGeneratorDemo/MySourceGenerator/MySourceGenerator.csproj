@@ -10,7 +10,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <AdditionalFiles Include="release/AnalyzerReleases.*.md" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Features" Version="4.8.0" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.3.4" PrivateAssets="all" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="all" GeneratePathProperty="true" />
     
@@ -24,8 +26,28 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
+  <!-- dotnet pack -c ChoiceTools 生成供业务项目引用的纯工具包。 -->
+  <PropertyGroup Condition="'$(Configuration)' == 'ChoiceTools'">
+    <PackageId>Books.StringSyntax.Choice</PackageId>
+    <AssemblyName>$(PackageId)</AssemblyName>
+    <Version>1.0.1</Version>
+    <Description>为标注 Books.Choice 的 C# 字符串提供候选值、诊断与修复。</Description>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Optimize>true</Optimize>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <!-- 两种产物共用规则清单，REFLIBGEN001 属于教学用生成器。 -->
+    <NoWarn>$(NoWarn);RS2002</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'ChoiceTools'">
+    <Compile Include="Choice*.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' != 'ChoiceTools'">
     <None Include="$(PkgNewtonsoft_Json)\lib\netstandard2.0\*.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
     <None Include="MyGenerator.props" Pack="true" PackagePath="build" Visible="false" />
   </ItemGroup>
