@@ -16,6 +16,7 @@
 
 - [Runtime Async：编译器不再生成状态机（Stephen Cleary 原文中译）](2026/runtime-async.md)
 - [C# 固定缓冲区的隐藏陷阱（Kevin Gosse 原文中译）](2026/the-hidden-trap-of-fixed-buffers-in-csharp-zh.md)
+- [好的写作，跟有没有 agent 无关（Addy Osmani）](2026/good-writing-with-or-without-an-agent-zh.md)
 - [用反射和动态方法消除 `IEnumerable` 上 `foreach` 的分配](2026/making-foreach-on-an-ienumerable-allocation-free-using-reflection-and-dynamic-methods.md)（Andrew Lock）
 - [在 .NET Framework 中用 `ReadOnlySpan<T>` 消除 `byte[]` 分配](2026/removingbyte-array-allocations-in-dotnet-framework-using-readonlyspan-t.md)（Andrew Lock）
 - 用 C# 编写 .NET 垃圾回收器（Kevin Gosse）
@@ -66,3 +67,4 @@
 
 - [并发解决方案模型——Actor 模型](2021/actor-model.md)
 - [循环对齐](2021/loop-alignment.md)
+
