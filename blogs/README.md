@@ -14,6 +14,7 @@
 
 ### 中文译文
 
+- [Harness、循环与图：如何构建真正能完成任务的 AI 智能体（Mori）](2026/harness-loop-and-graph-zh.md)
 - [Runtime Async：编译器不再生成状态机（Stephen Cleary 原文中译）](2026/runtime-async.md)
 - [C# 固定缓冲区的隐藏陷阱（Kevin Gosse 原文中译）](2026/the-hidden-trap-of-fixed-buffers-in-csharp-zh.md)
 - [好的写作，跟有没有 agent 无关（Addy Osmani）](2026/good-writing-with-or-without-an-agent-zh.md)
