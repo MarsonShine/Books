@@ -4,6 +4,10 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+2026-12-14 保留[本地翻译入口](../../.github/skills/translate-tech-en-zh/SKILL.md)和独立审校 Agent。隔离用户目录下 Copilot 离线发现翻译技能，已核对代码及注释原文约束。
+
+2026-12-14 更新项目指令和翻译入口。B01–B10 覆盖代码保留、缺失原文、审校与站点验收方案。配对回答和限制见 ai-skills 仓库 `workspaces/astra-63/README.md`。本轮未改业务代码、示例或文章。
+
 ## 最近完成
 
 2026-12-09 检查 VS 卡顿，缩小自定义选值的补全触发范围，减少诊断的临时分配（`T-CHOICE-PERF`）。[对照结果](../status.md#2026-12-09-bookschoice-编辑性能)

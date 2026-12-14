@@ -31,7 +31,7 @@
 
 ## Translation
 
-普通英译中使用 `translate-tech-en-zh`，默认只给完整译文。显式专业审校由 Translator Agent 处理。按用户指定的术语表、对照或直译格式交付。保留结构、链接和术语，代码及注释逐字保留。只有明确要求维护双语配对时才同步。缺原文时说明缺口，不能用摘要或登录页代替。
+普通英译中默认只给完整译文。优先使用 `ai-skills:translate-tech-en-zh`，不可用时按[仓库翻译技能](.github/skills/translate-tech-en-zh/SKILL.md)处理。一次翻译只用一个入口。显式专业审校由 Translator Agent 处理。按用户指定的术语表、对照或直译格式交付。保留结构、链接和术语，代码及注释逐字保留。未标围栏的代码块可补 Markdown 围栏和已知语言标签。只有明确要求维护双语配对时才同步。缺原文时说明缺口，不能用摘要或登录页代替。
 
 ## Documentation and Diagrams
 
