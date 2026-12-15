@@ -14,6 +14,9 @@
 
 ### 中文译文
 
+- [解锁 GPT-6.3 Astra：如何让每一条提示词都获得专家级输出（完整教程）（Ricker）](2026/gpt-63-astra-unlocked-zh.md)
+- [为什么你的多智能体系统会输给单个智能体？（Erwin）](2026/why-your-multi-agent-system-loses-to-a-single-agent-zh.md)
+- [Harness、循环、图：每一层修复了什么，又破坏了什么（m4lka）](2026/harness-loops-graphs-what-each-layer-fixes-zh.md)
 - [Harness、循环与图：如何构建真正能完成任务的 AI 智能体（Mori）](2026/harness-loop-and-graph-zh.md)
 - [Runtime Async：编译器不再生成状态机（Stephen Cleary 原文中译）](2026/runtime-async.md)
 - [C# 固定缓冲区的隐藏陷阱（Kevin Gosse 原文中译）](2026/the-hidden-trap-of-fixed-buffers-in-csharp-zh.md)
