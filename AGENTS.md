@@ -1,12 +1,12 @@
 # Books Writing and Engineering Guide
 
-<!-- harness:managed v2 sha256:42d3afbf18f5cd42f5eccda2780d359e6e568c3437aaa64259a87b2c2ed8d03f -->
+<!-- harness:managed v3 sha256:fe4fd1152324e4d42229614016cc731dd8334cfac522b74c45dc460322fac733 -->
 ## Working Agreement
 
 - Keep one current task per working tree. Give independent concurrent tasks separate Git worktrees and distinct task IDs; a new chat in the same directory shares that directory's changes.
-- Before editing, state the task's in-scope paths, out-of-scope work, and acceptance command.
-- A change outside the declared scope is a scope violation: revert it or split it into a new task.
-- Done means the acceptance command passed and its output is recorded. Code inspection is not evidence.
+- Before editing, identify the requested outcome, affected paths, existing changes and acceptance checks. Keep analysis and review read-only unless the user also requests implementation.
+- Preserve pre-existing and unrelated work. Isolate changes made by this task. If a necessary edit would exceed an explicit boundary or overwrite someone else's work, pause that edit and explain the conflict.
+- Match evidence to the claim. Inspect sources for static facts and exercise observable behavior for runtime claims. Record expected and actual outcomes, required checks and material gaps. A blocked or skipped check has not passed.
 - For a parallel task, keep its ID, status and next action in the worktree-root `HANDOFF.md`. Check that tree with `closeout --worktree-task`. Archive its result before retiring the tree.
 - The integrator owns `docs/status.md` and `docs/tasks/active.md`; single-task work keeps the existing workflow. A small single-task edit may report its acceptance check without a separate task card.
 - Project facts belong in `README.md` and the `## Project` section. Do not copy commands into this block.
@@ -19,7 +19,7 @@
 
 ## Task Intent and Scope
 
-分析、审查、总结、提案和等待确认的阶段只读，不创建任务卡、不更新状态、不运行自动修复。按用户指定的检查点停下。实现包含范围内的验证。提交、推送、部署、发布或对外发送需要相应授权。只访问必要的数据，输出与记录中隐去敏感信息。
+分析、审查、总结、提案和等待确认的阶段只读，不创建任务卡、不更新状态、不运行自动修复。按用户指定的检查点停下。实现包含范围内的验证。提交、推送、部署、发布或对外发送需要相应授权。核对已有差异，只处置本任务产生的越界改动，保留未提交的文章与配图。只访问必要的数据，输出与记录中隐去敏感信息。
 
 ## Outcome and Engineering Judgment
 
@@ -31,7 +31,9 @@
 
 ## Translation
 
-普通英译中默认只给完整译文。优先使用 `ai-skills:translate-tech-en-zh`，不可用时按[仓库翻译技能](.github/skills/translate-tech-en-zh/SKILL.md)处理。一次翻译只用一个入口。显式专业审校由 Translator Agent 处理。按用户指定的术语表、对照或直译格式交付。保留结构、链接和术语，代码及注释逐字保留。未标围栏的代码块可补 Markdown 围栏和已知语言标签。只有明确要求维护双语配对时才同步。缺原文时说明缺口，不能用摘要或登录页代替。
+普通英译中默认只给完整译文。优先使用 `ai-skills:translate-tech-en-zh`，不可用时按[仓库翻译技能](.github/skills/translate-tech-en-zh/SKILL.md)处理。一次翻译只用一个入口。显式专业审校按 [Translator Agent](.github/agents/translator.agent.md) 处理。该入口只用提供的原文，不调用工具。只审校时列问题、影响和建议。按用户指定的术语表、对照或直译格式交付。保留结构、链接和术语，代码及注释逐字保留。未标围栏的代码块可补 Markdown 围栏和已知语言标签。只有明确要求维护双语配对时才同步。
+
+普通网页翻译先确认分页和正文首尾。原文被截断时，先在允许范围内补取，仍有缺失就指出具体缺口，请求补充。交稿前对照标题、段落、数字、否定、链接和代码块。仅交译文时省去检查记录。
 
 ## Documentation and Diagrams
 
@@ -39,9 +41,11 @@
 
 ## Example Projects
 
-使用所属专题工具链，对照示例源码与真实运行结果核实文章说明。并发示例检查输出和退出行为。
+改动示例或文章中的运行结论时，使用所属专题工具链，对照源码与实际运行结果。并发示例检查输出和退出行为。
 
 ## Verification
+
+单篇译文只核正文和交付格式。若改动影响站点，按 README 执行 `mkdocs build --strict`，检查生成首页与实际文章路径，核对受影响的锚点、配图和本地附件。变更发现、导航或投影规则时，抽查真实的内部文件（如 `docs/tasks/active.md`）未出现在公开输出中。涉及热更新时实际验证刷新。源文变化后重新验证受影响的输出。
 
 按行为选择能发现回归的最小充分检查，保留明确测试要求、已有 TDD 和必需门禁。替代检查须在等价条件下证明相同契约。复用结果前确认源码、依赖、配置、产物、运行环境和验收目标仍适用。只补验失效或未覆盖的结论，保留失败输出及原因。
 
@@ -51,12 +55,9 @@
 
 暂时故障可在预算内重试。确定性失败先改变假设、输入或方法。重复失败且无新证据时停止原尝试，重新评估路径。权限限制和明确禁止的操作不可绕过。技能或依赖缺失时说明影响，继续独立且获授权的部分。证据充分后停止，仍有缺口时明确未完成项及原因。
 
-站点受影响时按 README 严格构建并检查首页，核实文章、配图、附件投影和公开边界。涉及热更新时实际验证刷新。源文变化后旧站点不能证明当前结果。
-
 ## Project
 
 - Stack: 中文 Markdown 笔记、MkDocs Material 站点和按专题独立维护的示例工程。
 - Build: 站点从根 README 的主题目录生成；各示例使用所属项目的工具链。
-- Test: 检查生成首页、文档投影与热更新，以及并发示例的源码、输出和退出行为。
-- Commands: `README.md`
+- 站点命令和生成规则见 [README](README.md) 与 [投影脚本](hooks/prepare_docs.py)。
 - Boundaries: 保留已有文章路径。维护记录和构建产物不属于公开站点。
