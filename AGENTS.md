@@ -31,7 +31,7 @@
 
 ## Translation
 
-普通英译中默认只给完整译文。优先使用 `ai-skills:translate-tech-en-zh`，不可用时按[仓库翻译技能](.github/skills/translate-tech-en-zh/SKILL.md)处理。一次翻译只用一个入口。显式专业审校按 [Translator Agent](.github/agents/translator.agent.md) 处理。该入口只用提供的原文，不调用工具。只审校时列问题、影响和建议。按用户指定的术语表、对照或直译格式交付。保留结构、链接和术语，代码及注释逐字保留。未标围栏的代码块可补 Markdown 围栏和已知语言标签。只有明确要求维护双语配对时才同步。
+普通英译中默认只给完整译文。优先使用 `ai-skills:translate-tech-en-zh`，不可用时按[仓库翻译技能](.github/skills/translate-tech-en-zh/SKILL.md)处理。一次翻译只用一个入口。显式专业审校按 [Translator Agent](.github/agents/translator.agent.md) 处理。该入口只用提供的原文，不调用工具。只审校时列问题、影响和建议。按用户指定的术语表、对照或直译格式交付。保留结构、链接和术语，代码及所有注释（包括解释性注释）逐字保留。未标围栏的代码块可补 Markdown 围栏和已知语言标签。只有明确要求维护双语配对时才同步。
 
 普通网页翻译先确认分页和正文首尾。原文被截断时，先在允许范围内补取，仍有缺失就指出具体缺口，请求补充。交稿前对照标题、段落、数字、否定、链接和代码块。仅交译文时省去检查记录。
 
