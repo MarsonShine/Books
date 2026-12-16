@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="196" viewBox="0 0 680 196" role="img" aria-labelledby="fig15-title fig15-desc">
+  <title id="fig15-title">一句“我们为什么要这样做？”</title>
+  <desc id="fig15-desc">对话气泡里问“我们为什么要这样做？”，下方小字写着：很多时候，其实没人知道。</desc>
+  <rect x="0.75" y="0.75" width="678.5" height="194.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <path d="M122 24 H558 Q570 24 570 36 V98 Q570 110 558 110 H246 L214 146 L212 110 H122 Q110 110 110 98 V36 Q110 24 122 24 Z" fill="#ffffff" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/>
+    <text x="340" y="74" font-size="18" text-anchor="middle">我们为什么要这样做？</text>
+    <text x="340" y="174" font-size="14" text-anchor="middle" fill="#46557e">很多时候，其实没人知道</text>
+  </g>
+</svg>

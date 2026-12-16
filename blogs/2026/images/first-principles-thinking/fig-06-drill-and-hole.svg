@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="336" viewBox="0 0 680 336" role="img" aria-labelledby="fig06-title fig06-desc">
+  <title id="fig06-title">三种办法都指向墙上的洞</title>
+  <desc id="fig06-desc">电钻、挂钩和找邻居借，三条路径都指向墙上的同一个洞。</desc>
+  <defs>
+    <marker id="fig06-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f1f1f"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="678.5" height="334.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <g font-size="18" text-anchor="end">
+      <text x="156" y="78">电钻</text>
+      <text x="156" y="168">挂钩</text>
+      <text x="156" y="258">找邻居借</text>
+    </g>
+    <rect x="548" y="38" width="64" height="240" rx="14" fill="#dfe3f2" stroke="#1f1f1f" stroke-width="2"/>
+    <circle cx="580" cy="162" r="15" fill="#ffffff" stroke="#3f559e" stroke-width="2"/>
+    <g stroke="#1f1f1f" stroke-width="1.9" fill="none" stroke-linecap="round">
+      <line x1="206" y1="70" x2="560" y2="156" marker-end="url(#fig06-arrow)"/>
+      <line x1="206" y1="160" x2="557" y2="161" marker-end="url(#fig06-arrow)"/>
+      <line x1="206" y1="252" x2="560" y2="168" marker-end="url(#fig06-arrow)"/>
+    </g>
+    <text x="580" y="310" font-size="16" text-anchor="middle" fill="#3f559e">墙上的洞</text>
+  </g>
+</svg>

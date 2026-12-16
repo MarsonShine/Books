@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="280" viewBox="0 0 680 280" role="img" aria-labelledby="fig17-title fig17-desc">
+  <title id="fig17-title">用放大镜审视信念</title>
+  <desc id="fig17-desc">放大镜镜片里写着“信念”，周围五个问号代表五个问题。</desc>
+  <rect x="0.75" y="0.75" width="678.5" height="278.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <line x1="382" y1="180" x2="444" y2="236" stroke="#1f1f1f" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="340" cy="132" r="62" fill="#ffffff" stroke="#1f1f1f" stroke-width="2.4"/>
+    <text x="340" y="140" font-size="20" text-anchor="middle">信念</text>
+    <g font-size="19" fill="#46557e" text-anchor="middle">
+      <text x="340" y="48">?</text>
+      <text x="268" y="92">?</text>
+      <text x="412" y="92">?</text>
+      <text x="264" y="184">?</text>
+      <text x="414" y="184">?</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="372" viewBox="0 0 560 372" role="img" aria-labelledby="fig05-title fig05-desc">
+  <title id="fig05-title">火箭的组成材料与成本比例</title>
+  <desc id="fig05-desc">火箭由钛、铝、碳纤维、铜和燃料组成，这些材料成本仅占售价约百分之二。</desc>
+  <rect x="0.75" y="0.75" width="558.5" height="370.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <path d="M250 224 L206 294 L250 294 Z" fill="#ffffff" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M310 224 L354 294 L310 294 Z" fill="#ffffff" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="249" y="150" width="62" height="144" rx="10" fill="#dfe3f2" stroke="#1f1f1f" stroke-width="2"/>
+    <path d="M280 44 C260 74 247 110 246 150 L314 150 C313 110 300 74 280 44 Z" fill="#ffffff" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/>
+    <g stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round">
+      <line x1="312" y1="92" x2="388" y2="92"/>
+      <line x1="214" y1="182" x2="247" y2="182"/>
+      <line x1="313" y1="216" x2="380" y2="216"/>
+      <line x1="218" y1="282" x2="248" y2="282"/>
+      <line x1="354" y1="282" x2="382" y2="282"/>
+    </g>
+    <g font-size="18">
+      <text x="398" y="98">钛</text>
+      <text x="202" y="188" text-anchor="end">铝</text>
+      <text x="390" y="222">碳纤维</text>
+      <text x="206" y="288" text-anchor="end">铜</text>
+      <text x="392" y="288">燃料</text>
+    </g>
+    <text x="280" y="346" font-size="17" text-anchor="middle" fill="#3f559e">材料成本仅占售价约 2%</text>
+  </g>
+</svg>

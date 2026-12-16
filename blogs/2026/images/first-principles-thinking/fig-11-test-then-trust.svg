@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="250" viewBox="0 0 680 250" role="img" aria-labelledby="fig11-title fig11-desc">
+  <title id="fig11-title">先测试再投入的流程</title>
+  <desc id="fig11-desc">计划先进入小测试，有效则投入，失败则停止。</desc>
+  <defs>
+    <marker id="fig11-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f1f1f"/>
+    </marker>
+    <marker id="fig11-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3f559e"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="678.5" height="248.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <g fill="#ffffff" stroke="#1f1f1f" stroke-width="1.9">
+      <rect x="40" y="108" width="84" height="52" rx="9"/>
+      <rect x="204" y="108" width="150" height="52" rx="9"/>
+      <rect x="470" y="38" width="110" height="52" rx="9"/>
+    </g>
+    <rect x="470" y="166" width="110" height="52" rx="9" fill="#ffffff" stroke="#3f559e" stroke-width="1.9"/>
+    <g font-size="18" text-anchor="middle">
+      <text x="82" y="142">计划</text>
+      <text x="279" y="142">小测试</text>
+      <text x="525" y="72">投入</text>
+      <text x="525" y="200" fill="#3f559e">停止</text>
+    </g>
+    <line x1="126" y1="134" x2="197" y2="134" stroke="#1f1f1f" stroke-width="1.9" stroke-linecap="round" marker-end="url(#fig11-arrow)"/>
+    <line x1="352" y1="124" x2="463" y2="68" stroke="#1f1f1f" stroke-width="1.9" stroke-linecap="round" marker-end="url(#fig11-arrow)"/>
+    <line x1="352" y1="146" x2="463" y2="196" stroke="#3f559e" stroke-width="1.9" stroke-linecap="round" marker-end="url(#fig11-blue)"/>
+    <text x="386" y="94" font-size="15" fill="#3f559e">有效</text>
+    <text x="380" y="192" font-size="15" fill="#3f559e">失败</text>
+  </g>
+</svg>

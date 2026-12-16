@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="260" viewBox="0 0 680 260" role="img" aria-labelledby="fig02-title fig02-desc">
+  <title id="fig02-title">信念金字塔与第一性原理</title>
+  <desc id="fig02-desc">五层砖块垒成金字塔，上面四层是信念，最底下一层标为第一性原理。</desc>
+  <rect x="0.75" y="0.75" width="678.5" height="258.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <g fill="#ffffff" stroke="#1f1f1f" stroke-width="1.9">
+      <rect x="280" y="22" width="64" height="30" rx="6"/>
+      <rect x="245.5" y="58" width="64" height="30" rx="6"/>
+      <rect x="314.5" y="58" width="64" height="30" rx="6"/>
+      <rect x="211" y="94" width="64" height="30" rx="6"/>
+      <rect x="280" y="94" width="64" height="30" rx="6"/>
+      <rect x="349" y="94" width="64" height="30" rx="6"/>
+      <rect x="176.5" y="130" width="64" height="30" rx="6"/>
+      <rect x="245.5" y="130" width="64" height="30" rx="6"/>
+      <rect x="314.5" y="130" width="64" height="30" rx="6"/>
+      <rect x="383.5" y="130" width="64" height="30" rx="6"/>
+    </g>
+    <g fill="#dfe3f2" stroke="#1f1f1f" stroke-width="1.9">
+      <rect x="142" y="166" width="64" height="30" rx="6"/>
+      <rect x="211" y="166" width="64" height="30" rx="6"/>
+      <rect x="280" y="166" width="64" height="30" rx="6"/>
+      <rect x="349" y="166" width="64" height="30" rx="6"/>
+      <rect x="418" y="166" width="64" height="30" rx="6"/>
+    </g>
+    <path d="M526 22 H536 V162 H526" fill="none" stroke="#1f1f1f" stroke-width="1.8"/>
+    <text x="554" y="98" font-size="17" fill="#3f559e">信念</text>
+    <text x="312" y="232" font-size="18" text-anchor="middle" fill="#3f559e">第一性原理</text>
+  </g>
+</svg>

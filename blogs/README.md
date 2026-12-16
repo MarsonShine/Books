@@ -14,6 +14,7 @@
 
 ### 中文译文
 
+- [如何用第一性原理思维解决任何问题（BookNote 图卡，Tz 中文版）](2026/first-principles-thinking-zh.md)
 - [解锁 GPT-6.3 Astra：如何让每一条提示词都获得专家级输出（完整教程）（Ricker）](2026/gpt-63-astra-unlocked-zh.md)
 - [为什么你的多智能体系统会输给单个智能体？（Erwin）](2026/why-your-multi-agent-system-loses-to-a-single-agent-zh.md)
 - [Harness、循环、图：每一层修复了什么，又破坏了什么（m4lka）](2026/harness-loops-graphs-what-each-layer-fixes-zh.md)

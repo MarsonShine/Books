@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="336" viewBox="0 0 680 336" role="img" aria-labelledby="fig09-title fig09-desc">
+  <title id="fig09-title">从散乱的事实重建新答案</title>
+  <desc id="fig09-desc">左边六块散乱倾斜的方块代表事实，蓝色箭头指向右边排成三乘三的整齐结果，表示新答案。</desc>
+  <defs>
+    <marker id="fig09-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3f559e"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="678.5" height="334.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <g fill="#ffffff" stroke="#1f1f1f" stroke-width="2">
+      <rect x="-32" y="-32" width="64" height="64" rx="11" transform="translate(122 112) rotate(-18)"/>
+      <rect x="-32" y="-32" width="64" height="64" rx="11" transform="translate(202 98) rotate(7)"/>
+      <rect x="-32" y="-32" width="64" height="64" rx="11" transform="translate(284 142) rotate(14)"/>
+      <rect x="-32" y="-32" width="64" height="64" rx="11" transform="translate(128 192) rotate(-8)"/>
+      <rect x="-32" y="-32" width="64" height="64" rx="11" transform="translate(96 222) rotate(-20)"/>
+      <rect x="-32" y="-32" width="64" height="64" rx="11" transform="translate(216 224) rotate(9)"/>
+    </g>
+    <line x1="344" y1="174" x2="434" y2="174" stroke="#3f559e" stroke-width="2.4" stroke-linecap="round" marker-end="url(#fig09-arrow)"/>
+    <g fill="#dfe3f2" stroke="#1f1f1f" stroke-width="2">
+      <rect x="452" y="96" width="46" height="46" rx="7"/>
+      <rect x="503" y="96" width="46" height="46" rx="7"/>
+      <rect x="554" y="96" width="46" height="46" rx="7"/>
+      <rect x="452" y="147" width="46" height="46" rx="7"/>
+      <rect x="503" y="147" width="46" height="46" rx="7"/>
+      <rect x="554" y="147" width="46" height="46" rx="7"/>
+      <rect x="452" y="198" width="46" height="46" rx="7"/>
+      <rect x="503" y="198" width="46" height="46" rx="7"/>
+      <rect x="554" y="198" width="46" height="46" rx="7"/>
+    </g>
+    <line x1="56" y1="274" x2="632" y2="274" stroke="#1f1f1f" stroke-width="1.8"/>
+    <text x="170" y="306" font-size="17" text-anchor="middle">事实</text>
+    <text x="526" y="306" font-size="17" text-anchor="middle" fill="#3f559e">新答案</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="372" viewBox="0 0 680 372" role="img" aria-labelledby="fig16-title fig16-desc">
+  <title id="fig16-title">一张纸拆开问题的清单样式</title>
+  <desc id="fig16-desc">一张右上角折起的纸：顶端一条粗线写问题，下面有被蓝线圈出的事实和代表看法的蓝色横线。</desc>
+  <rect x="0.75" y="0.75" width="678.5" height="370.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <path d="M232 20 H432 L470 58 V338 Q470 350 458 350 H232 Q220 350 220 338 V32 Q220 20 232 20 Z" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M432 20 V58 H470" fill="none" stroke="#1f1f1f" stroke-width="1.9" stroke-linejoin="round"/>
+    <line x1="262" y1="102" x2="368" y2="102" stroke="#1f1f1f" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="346" cy="148" rx="86" ry="11" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.8"/>
+    <line x1="262" y1="186" x2="408" y2="186" stroke="#3f559e" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="262" y1="218" x2="408" y2="218" stroke="#3f559e" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="346" cy="254" rx="86" ry="11" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.8"/>
+    <line x1="262" y1="290" x2="408" y2="290" stroke="#3f559e" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="346" cy="324" rx="86" ry="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.8"/>
+  </g>
+</svg>

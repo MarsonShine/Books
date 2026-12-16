@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="304" viewBox="0 0 680 304" role="img" aria-labelledby="fig01-title fig01-desc">
+  <title id="fig01-title">照搬与推理两条路径</title>
+  <desc id="fig01-desc">从问题到答案有两条路：上方虚线箭头标着“照搬”；下方实线弯路经过“事实”标着“推理”。</desc>
+  <defs>
+    <marker id="fig01-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f1f1f"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="678.5" height="302.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <circle cx="72" cy="96" r="6.5" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.8"/>
+    <circle cx="608" cy="96" r="6.5" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.8"/>
+    <text x="72" y="68" font-size="17" text-anchor="middle">问题</text>
+    <text x="608" y="68" font-size="17" text-anchor="middle">答案</text>
+    <path d="M84 96 H594" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-dasharray="8 6" marker-end="url(#fig01-arrow)"/>
+    <text x="340" y="82" font-size="16" text-anchor="middle">照搬</text>
+    <path d="M66 103 C68 240 205 240 340 240 C475 240 602 240 604 112" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" marker-end="url(#fig01-arrow)"/>
+    <text x="340" y="226" font-size="16" text-anchor="middle">推理</text>
+    <rect x="28" y="264" width="624" height="28" rx="8" fill="#dfe3f2" stroke="#3f559e" stroke-width="1.8"/>
+    <rect x="292" y="265" width="96" height="26" fill="#ffffff"/>
+    <text x="340" y="285" font-size="16" text-anchor="middle" fill="#3f559e">事实</text>
+  </g>
+</svg>

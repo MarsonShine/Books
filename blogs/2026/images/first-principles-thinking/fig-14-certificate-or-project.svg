@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="320" viewBox="0 0 680 320" role="img" aria-labelledby="fig14-title fig14-desc">
+  <title id="fig14-title">证书路径与做一个项目的路径</title>
+  <desc id="fig14-desc">从“现在”到“工作”有两条路：上方虚线经过资格证书，下方蓝色实线经过做一个项目。</desc>
+  <defs>
+    <marker id="fig14-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f1f1f"/>
+    </marker>
+    <marker id="fig14-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#3f559e"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="678.5" height="318.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <path d="M92 183 C92 112 150 63 244 63" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-dasharray="7 6" stroke-linecap="round"/>
+    <path d="M432 63 C530 63 588 112 588 182" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#fig14-dark)"/>
+    <path d="M88 194 C78 250 130 262 228 262" fill="none" stroke="#3f559e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M420 262 C520 262 594 248 590 197" fill="none" stroke="#3f559e" stroke-width="2" stroke-linecap="round" marker-end="url(#fig14-blue)"/>
+    <rect x="248" y="42" width="184" height="42" rx="8" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.8"/>
+    <text x="340" y="70" font-size="17" text-anchor="middle">资格证书</text>
+    <text x="340" y="108" font-size="14" text-anchor="middle" fill="#46557e">4 万美元，两年</text>
+    <rect x="232" y="240" width="188" height="44" rx="8" fill="#ffffff" stroke="#3f559e" stroke-width="1.8"/>
+    <text x="326" y="269" font-size="17" text-anchor="middle" fill="#3f559e">做一个项目</text>
+    <circle cx="92" cy="190" r="6.5" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.9"/>
+    <text x="80" y="196" font-size="16" text-anchor="end">现在</text>
+    <circle cx="588" cy="190" r="7" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.9"/>
+    <circle cx="588" cy="190" r="2.3" fill="#1f1f1f"/>
+    <text x="606" y="196" font-size="16" fill="#3f559e">工作</text>
+  </g>
+</svg>

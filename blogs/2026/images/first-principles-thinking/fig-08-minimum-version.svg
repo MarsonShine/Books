@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="270" viewBox="0 0 680 270" role="img" aria-labelledby="fig08-title fig08-desc">
+  <title id="fig08-title">现在的做法与最低限度的差距</title>
+  <desc id="fig08-desc">现在写周报的长条中，超过二十分钟的部分标为没人看的页面；最低限度只需二十分钟，一个短框。</desc>
+  <rect x="0.75" y="0.75" width="678.5" height="268.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <text x="128" y="104" font-size="17" text-anchor="end">现在</text>
+    <rect x="144" y="70" width="470" height="52" rx="14" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+    <rect x="222" y="77" width="382" height="38" rx="4" fill="#dfe3f2"/>
+    <text x="413" y="102" font-size="16" text-anchor="middle">没人看的页面</text>
+    <line x1="214" y1="44" x2="214" y2="230" stroke="#3f559e" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <text x="128" y="214" font-size="16" text-anchor="end">最低限度</text>
+    <rect x="150" y="174" width="48" height="52" rx="11" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+    <text x="224" y="208" font-size="15" fill="#3f559e">20 分钟</text>
+  </g>
+</svg>

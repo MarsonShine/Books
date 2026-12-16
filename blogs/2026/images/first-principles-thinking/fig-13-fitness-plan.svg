@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="220" viewBox="0 0 680 220" role="img" aria-labelledby="fig13-title fig13-desc">
+  <title id="fig13-title">健身房方案与重建后的时间安排</title>
+  <desc id="fig13-desc">健身房方案分成四段，每周约六小时；重建后只有三小段，一小时。</desc>
+  <rect x="0.75" y="0.75" width="678.5" height="218.5" rx="12" fill="#ffffff" stroke="#d6dbe6" stroke-width="1.5"/>
+  <g font-family="'Noto Serif CJK SC','Source Han Serif SC','Songti SC',SimSun,serif" fill="#1f1f1f">
+    <text x="196" y="76" font-size="16" text-anchor="end">健身房方案</text>
+    <rect x="212" y="44" width="370" height="48" rx="12" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+    <g stroke="#1f1f1f" stroke-width="2">
+      <line x1="305" y1="44" x2="305" y2="92"/>
+      <line x1="397" y1="44" x2="397" y2="92"/>
+      <line x1="490" y1="44" x2="490" y2="92"/>
+    </g>
+    <text x="397" y="116" font-size="15" text-anchor="middle" fill="#46557e">每周约六小时</text>
+    <text x="196" y="177" font-size="16" text-anchor="end">重建后</text>
+    <rect x="240" y="152" width="48" height="44" rx="9" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+    <g stroke="#1f1f1f" stroke-width="2">
+      <line x1="256" y1="152" x2="256" y2="196"/>
+      <line x1="272" y1="152" x2="272" y2="196"/>
+    </g>
+    <text x="306" y="181" font-size="16" fill="#3f559e">一小时</text>
+  </g>
+</svg>
