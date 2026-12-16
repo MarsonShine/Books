@@ -80,6 +80,22 @@ Then run our last 3 real tasks with the old rules and with the new ones, and sho
 
 ```
 
+中文版：
+
+```
+提示词 1 · 规则审计
+每个项目运行一次
+你现在运行在 GPT-6.3 Astra 上。审计每一条影响你在这里如何工作的指令：全局和项目级的 AGENTS.md、技能、保存的记忆、提示词模板。
+
+给每条规则贴上标签：
+保留（KEEP）    这个项目真正依赖的约定（格式、路径、API、命名、合规要求）
+删除（CUT）     为旧模型打的补丁（泛泛的风格规则、“一步一步思考”、“保持简洁”）
+改写（REWRITE） 意图是好的，措辞不对。把它改写成一条事实或一项检查，而不是一句命令。
+
+先给我看表格。在我批准之前什么都不要改。
+然后用旧规则和新规则分别运行我们最近 3 个真实任务，把差别给我看。
+```
+
 ---
 
 **02 - 框架**
@@ -105,6 +121,23 @@ PROOF: before you show me anything, check it by [test / render / reread as the a
 TIME: [Quick, I need this in 5 min] or [Take 30 min, I want it polished]
 JUDGMENT: if my approach is wrong, say so before you start.
           If your reasoning still holds after my reply, defend it.
+```
+
+七行的中文版，字段与上面英文逐行对应：
+
+```
+专家简报（The Expert Brief）
+适用任何任务
+成果（OUTCOME）：用一句话说明做完时会存在什么
+受众（AUDIENCE）：[谁来用它、他们已经知道什么、他们会拿它做什么]
+标杆（THE BAR）：[这个领域的顶尖专家会拒绝交付什么]
+      我希望达到的水平的参考：[2 到 3 个例子]
+约束（CONSTRAINTS）：[只写那些一旦被打破就会出问题的事项]
+证明（PROOF）：在给我看任何东西之前，先用 [测试 / 渲染 / 以受众身份重读] 检查一遍。
+      告诉我你检查了什么，哪些没能检查。
+时间（TIME）：[快，我 5 分钟内要] 或者 [可以花 30 分钟，我要打磨过的版本]
+判断（JUDGMENT）：如果我的做法是错的，在开始之前就说出来。
+      如果你的推理在听完我的回复之后依然成立，就坚持它。
 ```
 
 这七行里有两行直接来自源头。OpenAI 的指南建议告诉模型它可以表示不同意，用的正是这句话：**“如果你的推理在听完我的回复之后依然成立，那就坚持它。”**而 TIME 那一行来自 Codex 团队的一位成员。
@@ -138,6 +171,17 @@ Fix the top 3. For the rest, tell me if they're worth fixing.
 Then show me v2 and one line on what changed.
 ```
 
+中文版：
+
+```
+提示词 3 · 批评环节
+粘贴在任何初稿之后
+停下。以 [领域] 里最严苛的专家身份，审视你刚刚做出来的东西。
+列出他们会指出的 5 个问题，按每个问题对结果的伤害程度从大到小排序。
+修掉前 3 个。其余的，告诉我是否值得修。
+然后给我看 v2，并用一行说明改了什么。
+```
+
 ---
 
 **04 - 实操手册**
@@ -165,6 +209,18 @@ FINISH WITH: what changed, what you verified and how, what you did NOT verify.
 
 ```
 
+中文版：
+
+```
+提示词 4 · 代码简报
+成果：[功能] 在这个仓库里为 [用户] 正常工作。
+写代码之前，先阅读相关模块，用 5 行说明它目前是如何工作的。
+标杆：一位资深工程师（staff engineer）会合并的版本。用最小的 diff 解决真正的问题。
+不要顺手重构。如果干净的修法确实需要一次重构，提出来，别偷偷塞进去。
+证明：“完成”意味着 [测试命令] 通过，并且 [手动检查] 的表现符合 [预期]。
+结束时汇报：改了什么，验证了什么、怎么验证的，以及哪些没有验证。
+```
+
 ### 设计 - 先定系统，再动手构建
 
 设计品味是人们反馈中提升最大的一项。OpenAI 说 6.3 能产出更漂亮的布局、间距和排版，Lumina 则称它是“迄今为止最擅长 3D 的模型”。
@@ -181,6 +237,18 @@ No generic hero, no gradient blobs, no stock icon grid.
 First, decide the type scale, spacing system and palette. Show me in 6 lines, then build.
 PROOF: render at 390px and 1440px, screenshot both, list 5 things a senior designer
 would flag, fix them, then show me.
+```
+
+中文版：
+
+```
+提示词 5 · 设计简报
+成果：面向 [受众] 的 [页面 / 应用界面]。它唯一的任务：[你希望用户完成的动作]。
+标杆：看起来像顶尖工作室做的，而不是模板。感觉上的参考：[2 到 3 个网站]。
+不要千篇一律的 hero 区，不要渐变色团，不要现成图标网格。
+先确定字号阶梯、间距系统和配色。用 6 行给我看，然后再动手构建。
+证明：在 390px 和 1440px 下渲染，分别截图，列出资深设计师会指出的 5 个问题，
+修好它们，再拿给我看。
 ```
 
 ### 视频 - 先描述运动，再检查画面
@@ -202,6 +270,18 @@ check motion between frames, list what looks wrong, fix it, then deliver.
 
 ```
 
+中文版：
+
+```
+提示词 6 · 视频简报
+成果：一条关于 [主题] 的 [时长] [类型] 视频，面向 [平台]，带旁白。
+开始制作之前，描述每个镜头的运动：什么在动、多快、视线被引向哪里。
+用什么渲染器合适就用什么。WebGL、canvas 或 Blender 是选项，不是硬性要求。
+标杆：旁白恰好落在它所描述的画面上。没有死帧，没有抖动。
+证明：在每个场景边界和场景中段导出静帧，完整看一遍成片，
+检查帧与帧之间的运动，列出看起来不对的地方，修好，再交付。
+```
+
 ### 文档 - 为一个读者而写
 
 Matt 的评测说写作“大有改进”，但“常常需要大量编辑”。修法在 OpenAI 指南的“为他人写作”一节里：点明受众和目的，把内部的推敲过程排除在面向用户的文字之外。OpenAI 早先的指南也用大白话讲过同样的道理：答案先行，使用平实的英语，段落要短，给出具体例子。
@@ -217,6 +297,19 @@ PROOF: reread it as [reader] and list the 3 questions they'd still ask.
 Answer them in the doc, then hand it over.
 ```
 
+中文版：
+
+```
+提示词 7 · 文档与专业工作
+成果：给 [读者] 的 [备忘录 / 模型 / 报告]，他们会用它来做 [决策]。
+受众：他们懂 [x]。他们不懂 [y]。他们只有 3 分钟。
+标杆：把答案放在开头。用平实的语言，段落要短。
+每条论断都对应一个数字或一个来源。
+把推敲过程留在正文之外：不要出现“我考虑过”，不要出现内部备注。
+证明：以 [读者] 的身份重读一遍，列出他们仍然会问的 3 个问题。
+在文档里回答这些问题，然后再交给我。
+```
+
 ### 研究 - 让它亮出自己的把握程度
 
 Astra 拥有 105 万 token 的上下文窗口，能一次装下整整一摞报告。风险在于得到一份把强来源和弱来源混在一起的、语气自信的总结。要求它为每条论断标注把握程度，并把分歧摆出来。
@@ -227,6 +320,16 @@ QUESTION: [question]. I'll use the answer to [decision], so I care most about [c
 Primary sources first. For every claim: the source and your confidence (high / medium / low).
 Where sources disagree, show both and say which one you'd bet on and why.
 TIME: take 20 minutes. I prefer complete over fast.
+```
+
+中文版：
+
+```
+提示词 8 · 研究简报
+问题：[问题]。我会用这个答案来做 [决策]，所以我最看重 [标准]。
+优先使用一手来源。对每条论断都注明：来源，以及你的把握程度（高 / 中 / 低）。
+来源之间存在分歧时，把双方都列出来，并说明你会押注哪一方、为什么。
+时间：花 20 分钟。比起快，我更看重完整。
 ```
 
 ---
@@ -258,6 +361,21 @@ NEVER SUBSTITUTE: if the outcome turns out impossible, stop and tell me.
 Don't ship a smaller version as if it were the real one.
 ```
 
+中文版：
+
+```
+提示词 9 · 持久运行
+持久运行
+成果：[结束时会出现什么]
+完成条件：[可衡量：全部 40 个测试通过 / eval.py ≥ 0.8 / 以 60fps 渲染]
+预算：到 [N] 小时或完成即停，以先到者为准。
+探索：定稿之前至少尝试 2 种方法。
+把尝试过的做法以及落败原因记录在 PROGRESS.md 中。
+更新：在我旁观时，大约每 60 秒给一次简短的进度更新。
+绝不以次充好：如果结果证明无法实现，停下来告诉我。
+不要把缩水版当成真正的成果交付。
+```
+
 ---
 
 **06 - 直接复制**
@@ -272,6 +390,16 @@ end of every big task
 What did you learn about this project that would have made this task faster?
 Propose at most 5 lines for AGENTS.md. Facts and checks only, no style rules.
 Show me first. Don't write anything until I approve.
+```
+
+中文版：
+
+```
+提示词 10 · 复盘
+每个大任务结束时
+关于这个项目，你学到了什么能让这项任务下次更快完成的东西？
+为 AGENTS.md 提议至多 5 行。只写事实和检查，不写风格规则。
+先给我看。在我批准之前什么都不要写。
 ```
 
 ![提示词合集精简版：规则审计、专家简报、批评环节、代码、设计、视频、文档、研究、持久运行、复盘，各占一行](images/gpt-63-astra-unlocked-fig-16.jpg)
