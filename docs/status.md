@@ -1,9 +1,11 @@
 # 当前状态
 
-更新：2026-12-14
+更新：2026-12-16
 Status: idle
 Task: none
 Next: 等待下一项任务。
+
+2026-12-16 [项目指令](../AGENTS.md)和 Copilot 入口已同步 Harness v4。翻译和审校时保留原文中的提示词及命令。已核对 Codex 实际输入与 Copilot 指令来源，未改文章或站点。
 
 2026-12-14 保留[本地翻译入口](../.github/skills/translate-tech-en-zh/SKILL.md)和独立审校 Agent。隔离用户目录下 Copilot 离线发现翻译技能，已核对代码及注释原文约束。
 
