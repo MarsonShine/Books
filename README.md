@@ -66,7 +66,7 @@
 
 ### AI 与 Agent
 
-[Agent 评估笔记](AI-LLMs/Agent-Evaluation-Explained.md)讨论怎样判断一个任务是否真正完成。[智能体设计模式](Agentic-Design-Patterns/README.md)按问题组织了解法。
+[Agent 评估笔记](AI-LLMs/Agent-Evaluation-Explained.md)讨论怎样判断一个任务是否真正完成。[智能体设计模式](Agentic-Design-Patterns/README.md)按问题组织了解法。想弄明白 ChatGPT 怎么实时操作电脑，可以读[Skydive 与 Computer Use 拆解](AI-LLMs/Skydive-Computer-Use-Explained.md)。
 
 - [大语言模型与 Agent](AI-LLMs/README.md)
 - [智能体设计模式](Agentic-Design-Patterns/README.md)

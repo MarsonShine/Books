@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="452" viewBox="0 0 680 452" role="img" aria-labelledby="title desc">
+  <title id="title">Skydive 一次实时会话的三层结构</title>
+  <desc id="desc">本机 Skydive 引擎采集屏幕画面、无障碍树和麦克风音频，经 WebRTC 媒体流与 DataChannel 上行到云端推理栈和模型；模型生成的动作经安全栈检查后沿 DataChannel 下行到本地执行与共享控制，执行结果成为下一帧。用户物理输入拥有最高优先级，可随时抢占并作废旧指令。</desc>
+  <rect x="1" y="1" width="678" height="450" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <rect x="18" y="14" width="204" height="424" rx="10" fill="#f8fafc" stroke="#e2e9ef" stroke-width="1.5" />
+  <rect x="240" y="14" width="198" height="424" rx="10" fill="#f5f9fd" stroke="#e2e9ef" stroke-width="1.5" />
+  <rect x="456" y="14" width="206" height="424" rx="10" fill="#f8fafc" stroke="#e2e9ef" stroke-width="1.5" />
+  <text x="30" y="38" font-size="14.5" text-anchor="start" font-weight="650" fill="#35495c">本机 macOS</text>
+  <text x="339" y="38" font-size="14.5" text-anchor="middle" font-weight="650" fill="#245582">WebRTC 会话</text>
+  <text x="559" y="38" font-size="14.5" text-anchor="middle" font-weight="650" fill="#35495c">云端</text>
+  <rect x="30" y="50" width="180" height="90" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="120.0" y="72" font-size="14" text-anchor="middle" font-weight="650" fill="#245582">采集与观察</text>
+  <text x="120.0" y="92" font-size="12" text-anchor="middle" font-weight="400" fill="#245582">屏幕视频帧（H.264）</text>
+  <text x="120.0" y="112" font-size="12" text-anchor="middle" font-weight="400" fill="#245582">无障碍树 AX</text>
+  <text x="120.0" y="132" font-size="12" text-anchor="middle" font-weight="400" fill="#245582">麦克风原始音频</text>
+  <rect x="30" y="164" width="180" height="92" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+  <text x="120.0" y="186" font-size="14" text-anchor="middle" font-weight="650" fill="#176457">执行与共享控制</text>
+  <text x="120.0" y="205.8" font-size="11.8" text-anchor="middle" font-weight="400" fill="#176457">虚拟光标 / 多后端输入</text>
+  <text x="120.0" y="225.6" font-size="11.8" text-anchor="middle" font-weight="400" fill="#176457">用户输入抢占 + NACK</text>
+  <text x="120.0" y="245.4" font-size="11.8" text-anchor="middle" font-weight="400" fill="#176457">焦点的防抢与保护</text>
+  <rect x="30" y="270" width="180" height="54" rx="9" fill="#fff6e5" stroke="#e7c98a" stroke-width="1.5" />
+  <text x="120.0" y="290" font-size="13" text-anchor="middle" font-weight="650" fill="#8a5a12">你：鼠标 / 键盘 / 语音</text>
+  <text x="120.0" y="309.8" font-size="11.8" text-anchor="middle" font-weight="400" fill="#8a5a12">物理输入永远优先</text>
+  <rect x="30" y="340" width="180" height="56" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+  <text x="120.0" y="361" font-size="12.3" text-anchor="middle" font-weight="650" fill="#35495c">本地状态与笔记（逆向）</text>
+  <text x="120.0" y="380.2" font-size="11.2" text-anchor="middle" font-weight="400" fill="#35495c">加密存储 · 历史按需分片</text>
+  <text x="120" y="420" font-size="10.6" text-anchor="middle" font-weight="400" fill="#5c7184">三进程：宿主 / 热键 / 引擎</text>
+  <rect x="240" y="50" width="198" height="90" rx="9" fill="#ffffff" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="339.0" y="70" font-size="13.5" text-anchor="middle" font-weight="650" fill="#245582">① 上行：媒体与数据</text>
+  <text x="339.0" y="89.6" font-size="11.6" text-anchor="middle" font-weight="400" fill="#245582">H.264 视频 + Opus 语音</text>
+  <text x="339.0" y="109.2" font-size="11.6" text-anchor="middle" font-weight="400" fill="#245582">AX 树 / 状态 / 结果</text>
+  <text x="339.0" y="128.8" font-size="11.6" text-anchor="middle" font-weight="400" fill="#245582">都走同一条 WebRTC 连接</text>
+  <rect x="240" y="164" width="198" height="92" rx="9" fill="#ffffff" stroke="#a3cdbe" stroke-width="1.5" />
+  <text x="339.0" y="185" font-size="13.5" text-anchor="middle" font-weight="650" fill="#176457">② 下行：流式指令</text>
+  <text x="339.0" y="204.6" font-size="11.6" text-anchor="middle" font-weight="400" fill="#176457">begin → delta → ready</text>
+  <text x="339.0" y="224.2" font-size="11.6" text-anchor="middle" font-weight="400" fill="#176457">文字 / 点击 / 快捷键</text>
+  <text x="339.0" y="243.8" font-size="11.6" text-anchor="middle" font-weight="400" fill="#176457">结果与 NACK 回传</text>
+  <rect x="468" y="50" width="182" height="90" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="559.0" y="71" font-size="14" text-anchor="middle" font-weight="650" fill="#245582">推理栈 + 模型</text>
+  <text x="559.0" y="90.8" font-size="11.8" text-anchor="middle" font-weight="400" fill="#245582">GPT‑6.1 Terra</text>
+  <text x="559.0" y="110.6" font-size="11.8" text-anchor="middle" font-weight="400" fill="#245582">持续看画面、听语音</text>
+  <text x="559.0" y="130.4" font-size="11.8" text-anchor="middle" font-weight="400" fill="#245582">流式生成动作指令</text>
+  <rect x="468" y="164" width="182" height="92" rx="9" fill="#fff6e5" stroke="#e7c98a" stroke-width="1.5" />
+  <text x="559.0" y="186" font-size="14" text-anchor="middle" font-weight="650" fill="#8a5a12">实时安全栈</text>
+  <text x="559.0" y="205.2" font-size="11.2" text-anchor="middle" font-weight="400" fill="#8a5a12">动作/回复发出前检查</text>
+  <text x="559.0" y="224.4" font-size="11.2" text-anchor="middle" font-weight="400" fill="#8a5a12">发现风险就拦截</text>
+  <text x="559.0" y="243.6" font-size="11.2" text-anchor="middle" font-weight="400" fill="#8a5a12">Tier 1 快筛 → Tier 2 复核</text>
+  <rect x="468" y="270" width="182" height="66" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+  <text x="559.0" y="292" font-size="13" text-anchor="middle" font-weight="650" fill="#35495c">会话、上下文与额度</text>
+  <text x="559.0" y="311.5" font-size="11.5" text-anchor="middle" font-weight="400" fill="#35495c">历史 / 附件按需拉取</text>
+  <text x="559.0" y="331.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#35495c">模型路由与用量计量</text>
+  <text x="559" y="420" font-size="10.6" text-anchor="middle" font-weight="400" fill="#5c7184">云端细节未公开，此栏含推断</text>
+  <path d="M210 95 L238 95" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="238.00,95.00 230.00,99.20 230.00,90.80" fill="#486175" />
+  <path d="M438 95 L466 95" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="466.00,95.00 458.00,99.20 458.00,90.80" fill="#486175" />
+  <path d="M559 140 L559 162" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="559.00,162.00 554.80,154.00 563.20,154.00" fill="#486175" />
+  <path d="M468 210 L440 210" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="440.00,210.00 448.00,205.80 448.00,214.20" fill="#486175" />
+  <path d="M240 210 L212 210" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="212.00,210.00 220.00,205.80 220.00,214.20" fill="#486175" />
+  <path d="M194 164 L194 144" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" />
+  <polygon points="194.00,144.00 198.20,152.00 189.80,152.00" fill="#486175" />
+  <text x="108" y="157" font-size="10.8" text-anchor="middle" font-weight="400" fill="#5c7184">执行结果进入下一帧</text>
+  <path d="M120 270 L120 258" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="120.00,258.00 124.20,266.00 115.80,266.00" fill="#486175" />
+  </g>
+</svg>

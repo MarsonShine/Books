@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="336" viewBox="0 0 680 336" role="img" aria-labelledby="title desc">
+  <title id="title">模型怎么“看”屏幕：像素通道与结构通道</title>
+  <desc id="desc">桌面画面一方面作为视频帧（主屏高清、其余屏幕缩略图）带着采集时间戳进入模型；另一方面无障碍树经过裁剪、拍平和差分，作为结构化文本进入模型。两条通道互补：像素负责外观与位置，结构负责控件语义。</desc>
+  <rect x="1" y="1" width="678" height="334" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <rect x="20" y="66" width="110" height="190" rx="9" fill="#f2f5f9" stroke="#c6d1dd" stroke-width="1.5" />
+  <text x="75.0" y="96" font-size="14" text-anchor="middle" font-weight="650" fill="#35495c">你的桌面</text>
+  <text x="75.0" y="115.8" font-size="11.8" text-anchor="middle" font-weight="400" fill="#35495c">多个屏幕</text>
+  <text x="75.0" y="135.6" font-size="11.8" text-anchor="middle" font-weight="400" fill="#35495c">原生应用</text>
+  <text x="75.0" y="155.4" font-size="11.8" text-anchor="middle" font-weight="400" fill="#35495c">浏览器</text>
+  <text x="75.0" y="175.2" font-size="11.8" text-anchor="middle" font-weight="400" fill="#35495c">画布、视频、游戏</text>
+  <text x="156" y="38" font-size="14" text-anchor="start" font-weight="650" fill="#245582">像素通道：屏幕长什么样</text>
+  <text x="156" y="184" font-size="14" text-anchor="start" font-weight="650" fill="#176457">结构通道：控件是什么</text>
+  <rect x="156" y="50" width="140" height="72" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="226.0" y="70" font-size="13.5" text-anchor="middle" font-weight="650" fill="#245582">屏幕画面</text>
+  <text x="226.0" y="89.5" font-size="11.5" text-anchor="middle" font-weight="400" fill="#245582">H.264 视频帧</text>
+  <text x="226.0" y="109.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#245582">SEI 采集时间戳</text>
+  <path d="M296 86 L310 86" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="310.00,86.00 302.00,90.20 302.00,81.80" fill="#486175" />
+  <rect x="312" y="50" width="150" height="72" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="387.0" y="70" font-size="13.5" text-anchor="middle" font-weight="650" fill="#245582">多屏拼图</text>
+  <text x="387.0" y="89.2" font-size="11.2" text-anchor="middle" font-weight="400" fill="#245582">主屏高清 + 其余缩略</text>
+  <text x="387.0" y="108.4" font-size="11.2" text-anchor="middle" font-weight="400" fill="#245582">切屏时拦住旧坐标</text>
+  <rect x="156" y="196" width="140" height="74" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+  <text x="226.0" y="216" font-size="13.5" text-anchor="middle" font-weight="650" fill="#176457">无障碍树 AX</text>
+  <text x="226.0" y="235.5" font-size="11.5" text-anchor="middle" font-weight="400" fill="#176457">角色、标题、值</text>
+  <text x="226.0" y="255.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#176457">位置、可执行动作</text>
+  <path d="M296 233 L310 233" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="310.00,233.00 302.00,237.20 302.00,228.80" fill="#486175" />
+  <rect x="312" y="196" width="150" height="74" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+  <text x="387.0" y="217" font-size="13" text-anchor="middle" font-weight="650" fill="#176457">裁剪 + 拍平 + 差分</text>
+  <text x="387.0" y="236.2" font-size="11.2" text-anchor="middle" font-weight="400" fill="#176457">丢不可见、冗余容器</text>
+  <text x="387.0" y="255.4" font-size="11.2" text-anchor="middle" font-weight="400" fill="#176457">只留相对上一版的变化</text>
+  <path d="M130 105 L154 86" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="154.00,86.00 150.33,94.26 145.12,87.67" fill="#486175" />
+  <path d="M130 215 L154 233" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="154.00,233.00 145.08,231.56 150.12,224.84" fill="#486175" />
+  <path d="M462 86 L498 86" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="498.00,86.00 490.00,90.20 490.00,81.80" fill="#486175" />
+  <path d="M462 233 L498 233" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="498.00,233.00 490.00,237.20 490.00,228.80" fill="#486175" />
+  <rect x="500" y="50" width="160" height="220" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="580" y="78" font-size="14" text-anchor="middle" font-weight="650" fill="#245582">模型（同一时刻）</text>
+  <text x="580" y="112" font-size="12" text-anchor="middle" font-weight="650" fill="#245582">像素告诉它：</text>
+  <text x="580" y="133" font-size="11.5" text-anchor="middle" font-weight="400" fill="#245582">外观、位置、变化</text>
+  <text x="580" y="152" font-size="11" text-anchor="middle" font-weight="400" fill="#245582">菜单开没开、动画停没停</text>
+  <text x="580" y="190" font-size="12" text-anchor="middle" font-weight="650" fill="#245582">结构告诉它：</text>
+  <text x="580" y="211" font-size="11.5" text-anchor="middle" font-weight="400" fill="#245582">控件名、状态、角色</text>
+  <text x="580" y="230" font-size="11.5" text-anchor="middle" font-weight="400" fill="#245582">能不能点、做了什么</text>
+  <text x="580" y="253" font-size="11" text-anchor="middle" font-weight="400" fill="#5c7184">两条通道互相校验</text>
+  <rect x="20" y="286" width="640" height="34" rx="9" fill="#fff6e5" stroke="#e7c98a" stroke-width="1.5" />
+  <text x="340" y="307" font-size="12.2" text-anchor="middle" font-weight="400" fill="#6b4a12">互补：图表、画布、游戏只能靠像素；按钮叫什么、能不能点，无障碍树更省 token，也更准。</text>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="440" viewBox="0 0 680 440" role="img" aria-labelledby="title desc">
+  <title id="title">旧回合制与 Skydive 实时流的对比</title>
+  <desc id="desc">旧方案每一步都要等截屏、上传、推理、执行和界面稳定结束，再开始下一轮；Skydive 持续传输桌面画面与语音，模型边看边下发流式指令，执行结果直接成为下一帧。</desc>
+  <rect x="1" y="1" width="678" height="438" rx="12" fill="#ffffff" stroke="#d6dfe6" stroke-width="1.5" />
+  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <rect x="14" y="14" width="652" height="170" rx="10" fill="#f8fafc" stroke="#e2e9ef" stroke-width="1.5" />
+  <text x="24" y="38" font-size="15.5" text-anchor="start" font-weight="650" fill="#245582">旧方案：每做一步，停一次表</text>
+  <text x="656" y="38" font-size="11.5" text-anchor="end" font-weight="400" fill="#5c7184">一轮 = 一次完整往返</text>
+  <rect x="24" y="50" width="112" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="80" y="75" font-size="14.5" text-anchor="middle" font-weight="650" fill="#245582">截屏并上传</text>
+  <text x="80" y="97" font-size="11" text-anchor="middle" font-weight="400" fill="#245582">截图、编码、上传</text>
+  <path d="M136 83 L153 83" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="153.00,83.00 145.00,87.20 145.00,78.80" fill="#486175" />
+  <rect x="154" y="50" width="112" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="210" y="75" font-size="14.5" text-anchor="middle" font-weight="650" fill="#245582">模型看图</text>
+  <text x="210" y="97" font-size="11" text-anchor="middle" font-weight="400" fill="#245582">重新理解整张画面</text>
+  <path d="M266 83 L283 83" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="283.00,83.00 275.00,87.20 275.00,78.80" fill="#486175" />
+  <rect x="284" y="50" width="112" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="340" y="75" font-size="14.5" text-anchor="middle" font-weight="650" fill="#245582">返回动作</text>
+  <text x="340" y="97" font-size="11" text-anchor="middle" font-weight="400" fill="#245582">一次一个动作</text>
+  <path d="M396 83 L413 83" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="413.00,83.00 405.00,87.20 405.00,78.80" fill="#486175" />
+  <rect x="414" y="50" width="112" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="470" y="75" font-size="14.5" text-anchor="middle" font-weight="650" fill="#245582">本地执行</text>
+  <text x="470" y="97" font-size="11" text-anchor="middle" font-weight="400" fill="#245582">移动、点击、输入</text>
+  <path d="M526 83 L543 83" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="543.00,83.00 535.00,87.20 535.00,78.80" fill="#486175" />
+  <rect x="544" y="50" width="112" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="600" y="75" font-size="14.5" text-anchor="middle" font-weight="650" fill="#245582">等界面稳定</text>
+  <text x="600" y="97" font-size="11" text-anchor="middle" font-weight="400" fill="#245582">动画、加载、重绘</text>
+  <path d="M600 116 L600 142 L80 142 L80 119" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="80.00,119.00 84.20,127.00 75.80,127.00" fill="#486175" />
+  <rect x="232" y="126" width="216" height="17" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5" />
+  <text x="340" y="139" font-size="11.5" text-anchor="middle" font-weight="400" fill="#5c7184">下一轮：再截一张新图</text>
+  <text x="340" y="170" font-size="12.5" text-anchor="middle" font-weight="400" fill="#5c7184">动作越细，轮次越多：20 步操作，就是 20 次完整的上传、推理、等待。</text>
+  <rect x="14" y="198" width="652" height="228" rx="10" fill="#f8fafc" stroke="#e2e9ef" stroke-width="1.5" />
+  <text x="24" y="222" font-size="15.5" text-anchor="start" font-weight="650" fill="#176457">Skydive：画面不停，边看边做</text>
+  <text x="656" y="222" font-size="11.5" text-anchor="end" font-weight="400" fill="#5c7184">执行时，新画面仍在路上</text>
+  <rect x="24" y="234" width="116" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="82.0" y="259" font-size="14" text-anchor="middle" font-weight="650" fill="#245582">采集桌面</text>
+  <text x="82.0" y="282" font-size="10.8" text-anchor="middle" font-weight="400" fill="#245582">画面 + 语音</text>
+  <path d="M140 267 L160 267" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="160.00,267.00 152.00,271.20 152.00,262.80" fill="#486175" />
+  <rect x="162" y="234" width="132" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="228.0" y="259" font-size="14" text-anchor="middle" font-weight="650" fill="#245582">实时流</text>
+  <text x="228.0" y="282" font-size="10.8" text-anchor="middle" font-weight="400" fill="#245582">WebRTC 媒体 + 数据</text>
+  <path d="M294 267 L314 267" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="314.00,267.00 306.00,271.20 306.00,262.80" fill="#486175" />
+  <rect x="316" y="234" width="152" height="66" rx="9" fill="#eaf2fc" stroke="#aec8e6" stroke-width="1.5" />
+  <text x="392.0" y="259" font-size="14" text-anchor="middle" font-weight="650" fill="#245582">模型边看边想</text>
+  <text x="392.0" y="282" font-size="10.8" text-anchor="middle" font-weight="400" fill="#245582">持续看画面、听语音</text>
+  <path d="M468 267 L488 267" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="488.00,267.00 480.00,271.20 480.00,262.80" fill="#486175" />
+  <rect x="490" y="234" width="140" height="66" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+  <text x="560.0" y="259" font-size="14" text-anchor="middle" font-weight="650" fill="#176457">流式指令</text>
+  <text x="560.0" y="282" font-size="10.8" text-anchor="middle" font-weight="400" fill="#176457">begin → delta → ready</text>
+  <path d="M560 300 L560 326" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="560.00,326.00 555.80,318.00 564.20,318.00" fill="#486175" />
+  <rect x="474" y="328" width="160" height="54" rx="9" fill="#e9f6f2" stroke="#a3cdbe" stroke-width="1.5" />
+  <text x="554" y="351" font-size="14" text-anchor="middle" font-weight="650" fill="#176457">本地执行</text>
+  <text x="554" y="371" font-size="11" text-anchor="middle" font-weight="400" fill="#176457">移动 / 点击 / 输入</text>
+  <path d="M474 355 L82 355 L82 303" fill="none" stroke="#486175" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <polygon points="82.00,303.00 86.20,311.00 77.80,311.00" fill="#486175" />
+  <text x="278" y="346" font-size="12.2" text-anchor="middle" font-weight="400" fill="#5c7184">执行结果变成下一帧，继续进入实时流</text>
+  <text x="340" y="408" font-size="12.5" text-anchor="middle" font-weight="400" fill="#5c7184">没有“等界面稳定再截图”这一步：观察和动作重叠进行。</text>
+  </g>
+</svg>
