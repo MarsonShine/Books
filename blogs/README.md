@@ -14,6 +14,8 @@
 
 ### 中文译文
 
+- [如何用 AI 把任何技能学快 10 倍：一份基于研究的实操指南（Hasan Toor 图卡，中文译文）](2026/ai-learn-any-skill-10x-zh.md)
+    - [英文图卡逐页转写](2026/ai-learn-any-skill-10x.md)
 - [如何用第一性原理思维解决任何问题（BookNote 图卡，Tz 中文版）](2026/first-principles-thinking-zh.md)
 - [解锁 GPT-6.3 Astra：如何让每一条提示词都获得专家级输出（完整教程）（Ricker）](2026/gpt-63-astra-unlocked-zh.md)
 - [为什么你的多智能体系统会输给单个智能体？（Erwin）](2026/why-your-multi-agent-system-loses-to-a-single-agent-zh.md)
