@@ -5,6 +5,8 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+2026-12-18 修复 [CBOR 示例](../CSharpGuide/dotnet11-features/docs/cbor.md) 的 CVE-2026-128145（T-CBOR-SECURITY）。System.Formats.Cbor 升至 11.0.1。Debug 和 Release 均读出 10、20 并结束。项目直接和传递依赖审计、全站严格构建和页面版本核对通过。
+
 2026-12-18 [Agent 时间管理案例](../AI-LLMs/Agent-Time-Budget.md)（T-AGENT-TIME-BUDGET）。补全原题并单列推演假设。时间计算、首页与专题入口、生成页五张表和锚点通过。已将三篇译文的缺失转写稿链接改为作者原文入口，同步首页和 AI 专题索引。全站严格构建通过，已核对三篇译文的出处及 24 张配图。
 
 2026-12-18 [如何用斯坦福的方法构建 AI 智能体](../blogs/2026/how-to-build-ai-agents-stanford-zh.md)（T-STANFORD-AGENTS）。按英文原文迁移并润色汉化版 14 页图卡，新增文章、配图和博客索引。24 节、15 条规则、14 张图卡链接检查通过，`mkdocs build` 与首页检查通过；`mkdocs build --strict` 仍因既有 3 篇英文原文缺失报 6 个断链警告。

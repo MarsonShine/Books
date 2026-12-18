@@ -20,7 +20,7 @@ JSON 把数组写成文本 `[10,20]`，UTF-8 编码共七个字节。CBOR 直接
 
 假设网络中传来上面的 CBOR 数组，但第一批只包含数组开头和第一个元素。程序不一定要等整条数据都到齐才开始解析：.NET 11 的 `CborReader` 可以先读取已有内容，遇到数据不足时等待调用方提供下一批，再从之前的位置继续。
 
-需要 .NET 11 SDK 和 `System.Formats.Cbor` 11.0.0。第一次运行要从 nuget.org 的 HTTPS 源恢复包，包已缓存后可以离线运行。项目目录中的 `NuGet.Config` 单独配置了该源：
+需要 .NET 11 SDK 和 `System.Formats.Cbor` 11.0.1。第一次运行要从 nuget.org 的 HTTPS 源恢复包，包已缓存后可以离线运行。项目目录中的 `NuGet.Config` 单独配置了该源：
 
 ```powershell
 dotnet run --project CSharpGuide/dotnet11-features/cbor -c Release

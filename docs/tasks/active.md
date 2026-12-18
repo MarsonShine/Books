@@ -4,6 +4,8 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+2026-12-18 完成 CBOR 示例依赖安全更新（T-CBOR-SECURITY），验证见[状态](../status.md)。
+
 2026-12-18 已完成 [Agent 时间管理案例](../../AI-LLMs/Agent-Time-Budget.md)（T-AGENT-TIME-BUDGET）。补全原题、同步索引并修复博客六处断链。验证见[状态](../status.md)。
 
 2026-12-18 完成 [如何用斯坦福的方法构建 AI 智能体](../../blogs/2026/how-to-build-ai-agents-stanford-zh.md)（T-STANFORD-AGENTS）。14 页图卡迁移、两轮润色和索引同步完成，验证见[状态](../status.md)。
