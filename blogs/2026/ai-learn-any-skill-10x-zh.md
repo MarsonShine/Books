@@ -2,7 +2,7 @@
 
 > 原帖：[Hasan Toor（@hasantoxr）](https://x.com/hasantoxr/status/2133157908733125089)，2026 年 12 月 16 日
 >
-> 英文图卡逐页转写：[How to Use AI to Learn Any Skill 10x Faster](ai-learn-any-skill-10x.md)
+> 原题：How to Use AI to Learn Any Skill 10x Faster
 >
 > 按 10 页图卡逐页翻译，配图保留原图。
 

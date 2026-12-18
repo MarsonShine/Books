@@ -2,7 +2,7 @@
 
 > 原帖：[charu（@charureadss）](https://x.com/charureadss/status/2133196962732351905)，2026 年 12 月 16 日
 >
-> 英文图卡逐页转写：[How to Make Better Decisions When You Are Unsure](better-decisions-when-unsure.md)
+> 原题：How to Make Better Decisions When You Are Unsure
 >
 > 按 8 页图卡逐页翻译，配图保留原图。
 

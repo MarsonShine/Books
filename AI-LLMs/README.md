@@ -4,6 +4,8 @@
 
 ## AI Agent 与 Harness
 
+- [Agent 如何分配剩余时间](Agent-Time-Budget.md) 从交付前的 35 分钟理解时间预算、时间估计、Anytime Algorithm 和元推理。
+
 - [OpenAI Persistent 模式原理与 C# 实践](Persistent-Reasoning-Explained.md) 用同一道排程题对照 Python 原生 API 与 .NET Harness，讲解时间预算、Anytime Algorithm 和元推理，演示如何根据历史耗时和任务进展调整策略。
 
 - [第七章读书笔记：Agent 的评估](Agent-Evaluation-Explained.md)：成功与可靠性指标、评估环境、验证器、失败归因、统计判断和成本权衡。

@@ -5,8 +5,6 @@
 > 发布帖：[If you want to learn System Design, do not skip this.](https://x.com/anurag_gharat/status/2133451968312221815)
 >
 > 全文逐段翻译；封面和 5 张文中配图均保留在对应位置。
->
-> 英文原文转写：[System Design Patterns: Transactional Outbox](transactional-outbox.md)
 
 ![封面：Transactional Outbox Pattern 总览。服务在同一个事务里写入数据库和 Outbox 表，中继服务从 Outbox 表读取事件并发布到消息队列，失败时重试](images/transactional-outbox/cover.jpg)
 
