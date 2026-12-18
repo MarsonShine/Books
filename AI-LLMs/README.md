@@ -4,6 +4,8 @@
 
 ## AI Agent 与 Harness
 
+- [OpenAI Persistent 模式原理与 C# 实践](Persistent-Reasoning-Explained.md) 用同一道排程题对照 Python 原生 API 与 .NET Harness，讲解时间预算、Anytime Algorithm 和元推理，演示如何根据历史耗时和任务进展调整策略。
+
 - [第七章读书笔记：Agent 的评估](Agent-Evaluation-Explained.md)：成功与可靠性指标、评估环境、验证器、失败归因、统计判断和成本权衡。
 - [第八章读书笔记：模型后训练](Model-Post-Training-Explained.md)：参数更新、预训练与中期训练、SFT、强化学习、奖励设计和蒸馏。
 - [第九章读书笔记：Agent 的持续进化](Agent-Continual-Evolution-Explained.md)：从轨迹提炼经验，将经验写入知识、指令、程序或参数，并验证、发布和维护。

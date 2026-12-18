@@ -4,6 +4,14 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+2026-12-18 完成 [如何用斯坦福的方法构建 AI 智能体](../../blogs/2026/how-to-build-ai-agents-stanford-zh.md)（T-STANFORD-AGENTS）。14 页图卡迁移、两轮润色和索引同步完成，验证见[状态](../status.md)。
+
+2026-12-18 完成 [时间估计、元推理和 C# 动态调度](../../AI-LLMs/Persistent-Reasoning-Explained.md)（T-ADAPTIVE-HARNESS）。验证范围见[状态](../status.md)。
+
+2026-12-18 完成 [OpenAI Persistent 模式原理与 C# 实践](../../AI-LLMs/Persistent-Reasoning-Explained.md) 改题和 .NET 10 示例（T-PERSISTENT-HARNESS）。验证与限制见[状态](../status.md)。
+
+2026-12-18 完成 [Persistent 模式学习笔记](../../AI-LLMs/Persistent-Reasoning-Explained.md)、时序图和 Python 示例（T-PERSISTENT-REASONING）。离线验证和隔离构建通过，工作区博客断链及在线验证范围见[状态](../status.md)。
+
 2026-12-16 已完成不可信输入规则同步，验证范围见[当前状态](../status.md)。
 
 2026-12-14 保留[本地翻译入口](../../.github/skills/translate-tech-en-zh/SKILL.md)和独立审校 Agent。隔离用户目录下 Copilot 离线发现翻译技能，已核对代码及注释原文约束。

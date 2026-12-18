@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="536" viewBox="0 0 760 536" role="img" aria-labelledby="sched-title sched-desc" id="schedule-root">
+<title id="sched-title">三次响应共用一个截止时间</title>
+<desc id="sched-desc">宿主依次回传两次验算的结果。第一次耗时十一分钟，第二次为九分钟。每次只续接上一个响应。</desc>
+<defs>
+<marker id="schedule-tip0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#4f5d75"/></marker>
+<marker id="schedule-tip1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#bf4520"/></marker>
+</defs>
+<rect width="760" height="536" fill="#f5f5f5"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#2d3142">
+<rect x="16" y="18" width="148" height="44" rx="8" fill="#ececec" stroke="#4f5d75"/>
+<text x="90" y="46" font-weight="600">Responses API</text>
+<path d="M90 62V476" stroke="#4f5d75" stroke-dasharray="4 6"/>
+<rect x="306" y="18" width="148" height="44" rx="8" fill="#ececec" stroke="#4f5d75"/>
+<text x="380" y="46" font-weight="600">Agent 宿主</text>
+<path d="M380 62V476" stroke="#4f5d75" stroke-dasharray="4 6"/>
+<rect x="596" y="18" width="148" height="44" rx="8" fill="#ececec" stroke="#4f5d75"/>
+<text x="670" y="46" font-weight="600">排程检查器</text>
+<path d="M670 62V476" stroke="#4f5d75" stroke-dasharray="4 6"/>
+<path d="M380 102H93" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#schedule-tip0)"/>
+<text x="235" y="93">提交排程任务</text>
+<path d="M90 142H377" fill="none" stroke="#4f5d75" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#schedule-tip0)"/>
+<text x="235" y="133">r1 请求检查 c1，记录截止时间</text>
+<path d="M380 182H667" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#schedule-tip0)"/>
+<text x="525" y="173">检查 AC / BD</text>
+<path d="M670 222H383" fill="none" stroke="#4f5d75" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#schedule-tip0)"/>
+<text x="525" y="213">11 分钟，超出 2 分钟</text>
+<path d="M380 262H93" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#schedule-tip0)"/>
+<text x="235" y="253">续接 r1，回传 c1 的结果</text>
+<path d="M90 302H377" fill="none" stroke="#4f5d75" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#schedule-tip0)"/>
+<text x="235" y="293">r2 请求检查 c2</text>
+<path d="M380 342H667" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#schedule-tip0)"/>
+<text x="525" y="333">检查 AD / BC</text>
+<path d="M670 382H383" fill="none" stroke="#4f5d75" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#schedule-tip0)"/>
+<text x="525" y="373">9 分钟，满足全部约束</text>
+<path d="M380 422H93" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#schedule-tip0)"/>
+<text x="235" y="413">续接 r2，回传 c2 的结果</text>
+<path d="M90 462H377" fill="none" stroke="#bf4520" stroke-width="2" marker-end="url(#schedule-tip1)"/>
+<text x="235" y="453" fill="#bf4520" font-weight="600">r3 交付方案，宿主复核</text>
+<text x="380" y="510" font-weight="600" font-size="19" fill="#bf4520">r1 → r2 → r3　截止时间始终为次日 09:00 UTC</text>
+</g></svg>

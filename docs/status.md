@@ -1,9 +1,20 @@
 # 当前状态
 
-更新：2026-12-16
+更新：2026-12-18
 Status: idle
 Task: none
 Next: 等待下一项任务。
+
+2026-12-18 [如何用斯坦福的方法构建 AI 智能体](../blogs/2026/how-to-build-ai-agents-stanford-zh.md)（T-STANFORD-AGENTS）。按英文原文迁移并润色汉化版 14 页图卡，新增文章、配图和博客索引。24 节、15 条规则、14 张图卡链接检查通过，`mkdocs build` 与首页检查通过；`mkdocs build --strict` 仍因既有 3 篇英文原文缺失报 6 个断链警告。
+
+2026-12-18 [自适应调度](../AI-LLMs/Persistent-Reasoning-Explained.md)（T-ADAPTIVE-HARNESS）。.NET 编译、策略自测、附件运行、恢复和本地 HTTP 延迟对照通过。未连接真实模型。沿用上轮隔离基线，严格构建通过。当前工作区三篇博客英文原文缺失，六处断链导致严格构建失败。
+
+2026-12-18 [普通模型的 .NET Harness](../AI-LLMs/Persistent-Reasoning-Explained.md)（T-PERSISTENT-HARNESS）。编译、站点下载运行、超时与恢复通过。本地 HTTP 模拟验证反馈、错误及重试上限，未调用真实模型。沿用前述隔离基线，严格构建通过。当前工作区严格构建因两篇博客英文原文缺失出现 4 处断链（transactional-outbox、better-decisions-when-unsure）。
+
+2026-12-18 完成 [Persistent 模式与自研 Agent](../AI-LLMs/Persistent-Reasoning-Explained.md)（T-PERSISTENT-REASONING）。
+
+- 离线三响应演示、120 种排程枚举、超时、调用错配、未授权工具、托管时钟和交付版本检查通过。未调用付费 API。
+- 已预览站点 SVG，核对首页、专题、正文锚点和附件。工作区严格构建 FAIL，博客的两个链接指向缺失的 transactional-outbox.md。隔离的 Git 基线另缺 ai-learn-any-skill-10x.md，加入本地已有的该原文和本篇改动后，mkdocs build --strict 通过。
 
 2026-12-16 [项目指令](../AGENTS.md)和 Copilot 入口已同步 Harness v4。翻译和审校时保留原文中的提示词及命令。已核对 Codex 实际输入与 Copilot 指令来源，未改文章或站点。
 
