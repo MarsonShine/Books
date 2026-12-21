@@ -2,7 +2,9 @@
 
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L10–L15。
+Next: 按批推进 CS329Z L11–L15。
+
+2026-12-21 完成 [CS329Z 第 10 讲：What Data Do AI Agents Need?](../../Stanford-CS329Z-Engineering-AI-Agents/L10-What-Data-Do-AI-Agents-Need.essence.md)（T-CS329Z-L10），三份文档与索引已同步。验证见[状态](../status.md)。
 
 2026-12-21 完成 [CS329Z 第 9 讲：Optimizing AI Agents: Prompts vs. Weights (GEPA, GRPO)](../../Stanford-CS329Z-Engineering-AI-Agents/L09-Optimizing-AI-Agents-Prompts-vs-Weights.essence.md)（T-CS329Z-L09），三份文档与索引已同步。验证见[状态](../status.md)。
 

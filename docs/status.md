@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L10–L15。
+Next: 按批推进 CS329Z L11–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 10 讲：What Data Do AI Agents Need?](../Stanford-CS329Z-Engineering-AI-Agents/L10-What-Data-Do-AI-Agents-Need.essence.md)（T-CS329Z-L10）。188 段、13 节，覆盖轨迹/环境/验证、五种数据来源（人类演示、网络挖掘、LLM 合成、SWE-smith、模拟用户）与奖励黑客陷阱
 
 2026-12-21 新增 [Stanford CS329Z 第 9 讲：Optimizing AI Agents: Prompts vs. Weights (GEPA, GRPO)](../Stanford-CS329Z-Engineering-AI-Agents/L09-Optimizing-AI-Agents-Prompts-vs-Weights.essence.md)（T-CS329Z-L09）。210 段、16 节，覆盖 few-shot/反思式优化、GEPA、SFT、RL 与 GRPO、on-policy 蒸馏及策略选择
 
