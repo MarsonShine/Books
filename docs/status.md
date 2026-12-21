@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L14–L15。
+Next: 按批推进 CS329Z L15（最后一讲）。
+
+2026-12-21 新增 [Stanford CS329Z 第 14 讲：AI Agent Safety: Prompt Injection & Guardrails](../Stanford-CS329Z-Engineering-AI-Agents/L14-AI-Agent-Safety.essence.md)（T-CS329Z-L14）。160 段、14 节，覆盖事故四类（奖励黑客、错误行动、错误上下文、错误报告）、提示注入与投毒、滥用失配与多智能体共谋、防御与动作选择器/计划执行/双 LLM 设计模式
 
 2026-12-21 新增 [Stanford CS329Z 第 13 讲：LLM-as-a-Judge: How to Grade AI Agents](../Stanford-CS329Z-Engineering-AI-Agents/L13-LLM-as-a-Judge.essence.md)（T-CS329Z-L13）。174 段、14 节，覆盖验证质量、单元测试/人类/LLM 三类评分器、G-Eval 与 GPTScore、奖励模型与 RLHF、Chatbot Arena 与 Prometheus、智能体裁判、位置与长度偏见、pass@k 与 pass^k
 
