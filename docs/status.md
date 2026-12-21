@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L12–L15。
+Next: 按批推进 CS329Z L13–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 12 讲：How to Evaluate AI Agents: Benchmark Design](../Stanford-CS329Z-Engineering-AI-Agents/L12-How-to-Evaluate-AI-Agents.essence.md)（T-CS329Z-L12）。188 段、14 节，覆盖考试/聊天/安全基准、benchmaxing、任务表述与评估协议、文字游戏到 τ-bench/OSWorld/Code Clash 案例、好基准的七个性质
 
 2026-12-21 新增 [Stanford CS329Z 第 11 讲：Better Data for AI Agents: Data Selection & Quality](../Stanford-CS329Z-Engineering-AI-Agents/L11-Better-Data-for-AI-Agents.essence.md)（T-CS329Z-L11）。156 段、14 节，覆盖有效任务与 SWE-bench Verified、APIGen 与 CodeMidas 自动过滤、可学习任务与自演化课程、SWE-prime 动作屏蔽、失败轨迹学习、更多 vs. 更好数据
 
