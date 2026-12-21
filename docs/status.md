@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 等待下一项任务。
+Next: 按批推进 CS329Z L01–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 16 讲：Proactive AI Agents](../Stanford-CS329Z-Engineering-AI-Agents/L16-Proactive-AI-Agents.essence.md) 三份文档与课程索引（T-CS329Z-L16）。完成 129 段英文原文、中文译文与 19 节精华版，时间戳逐段对应；`mkdocs build --strict`、首页检查（69 个链接、61 个目标页面）与课程索引页通过。
 
 2026-12-21 新增[注意力机制](../AI-LLMs/attention-explained.md)与 [KV 缓存](../AI-LLMs/kv-cache-explained.md)两篇拓展阅读（T-AI-HANDBOOK-GUIDES）。三段 C# 示例输出与手算结果一致。严格构建与首页检查通过，已核对专题入口、手册与拓展双向链接、页码锚点和配图。
 

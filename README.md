@@ -74,6 +74,7 @@
 
 - [大语言模型与 Agent](AI-LLMs/README.md)
 - [智能体设计模式](Agentic-Design-Patterns/README.md)
+- [斯坦福 CS329Z：AI 智能体工程（16 讲）](Stanford-CS329Z-Engineering-AI-Agents/README.md)
 - [AI Harness 工程](AI-Harness-Engineering/image-prompt-workflow-analysis.md)
 - [Llama 论文笔记](LLAMA/llama2-paper.md)
 

@@ -2,7 +2,9 @@
 
 Status: idle
 Task: none
-Next: 等待下一项任务。
+Next: 按批推进 CS329Z L01–L15。
+
+2026-12-21 完成 [CS329Z 第 16 讲：Proactive AI Agents](../../Stanford-CS329Z-Engineering-AI-Agents/L16-Proactive-AI-Agents.essence.md)（T-CS329Z-L16），英文原文、中文译文、精华版与课程索引已同步。验证见[状态](../status.md)。
 
 2026-12-21 完成[注意力机制](../../AI-LLMs/attention-explained.md)和 [KV 缓存](../../AI-LLMs/kv-cache-explained.md)两篇拓展阅读（T-AI-HANDBOOK-GUIDES），已从专题目录与对应手册链接，验证见[状态](../status.md)。
 
