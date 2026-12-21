@@ -45,7 +45,7 @@
 | L05 | DSPy vs. LangGraph: AI Agent Frameworks Explained | Michael Ryan | 1:17:14 | [英](L05-DSPy-vs-LangGraph.en.md) · [中](L05-DSPy-vs-LangGraph.zh.md) · [精华](L05-DSPy-vs-LangGraph.essence.md) | 已完成 |
 | L06 | AI Agent Design Patterns: ReAct, CodeAct & More | Michael Ryan | 1:16:51 | [英](L06-AI-Agent-Design-Patterns.en.md) · [中](L06-AI-Agent-Design-Patterns.zh.md) · [精华](L06-AI-Agent-Design-Patterns.essence.md) | 已完成 |
 | L07 | How AI Agent Memory Works: MemGPT & Memory Types | Michael Ryan | 1:18:55 | [英](L07-How-AI-Agent-Memory-Works.en.md) · [中](L07-How-AI-Agent-Memory-Works.zh.md) · [精华](L07-How-AI-Agent-Memory-Works.essence.md) | 已完成 |
-| L08 | Multi-Agent Systems: When More Agents Help or Hurt | Michael Ryan | 1:18:56 | [英](L08-Multi-Agent-Systems.en.md) · [中](L08-Multi-Agent-Systems.zh.md) · [精华](L08-Multi-Agent-Systems.essence.md) | 待完成 |
+| L08 | Multi-Agent Systems: When More Agents Help or Hurt | Michael Ryan | 1:18:56 | [英](L08-Multi-Agent-Systems.en.md) · [中](L08-Multi-Agent-Systems.zh.md) · [精华](L08-Multi-Agent-Systems.essence.md) | 已完成 |
 | L09 | Optimizing AI Agents: Prompts vs. Weights (GEPA, GRPO) | Michael Ryan | 1:20:34 | [英](L09-Optimizing-AI-Agents-Prompts-vs-Weights.en.md) · [中](L09-Optimizing-AI-Agents-Prompts-vs-Weights.zh.md) · [精华](L09-Optimizing-AI-Agents-Prompts-vs-Weights.essence.md) | 待完成 |
 | L10 | What Data Do AI Agents Need? | John Yang | 1:24:38 | [英](L10-What-Data-Do-AI-Agents-Need.en.md) · [中](L10-What-Data-Do-AI-Agents-Need.zh.md) · [精华](L10-What-Data-Do-AI-Agents-Need.essence.md) | 待完成 |
 | L11 | Better Data for AI Agents: Data Selection & Quality | John Yang | 1:14:58 | [英](L11-Better-Data-for-AI-Agents.en.md) · [中](L11-Better-Data-for-AI-Agents.zh.md) · [精华](L11-Better-Data-for-AI-Agents.essence.md) | 待完成 |

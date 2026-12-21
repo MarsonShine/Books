@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L08–L15。
+Next: 按批推进 CS329Z L09–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 8 讲：Multi-Agent Systems: When More Agents Help or Hurt](../Stanford-CS329Z-Engineering-AI-Agents/L08-Multi-Agent-Systems.essence.md)（T-CS329Z-L08）。194 段、16 节，覆盖单/多智能体对比、四种编排架构、通信与 A2A、协调基础设施与失败模式
 
 2026-12-21 新增 [Stanford CS329Z 第 7 讲：How AI Agent Memory Works: MemGPT & Memory Types](../Stanford-CS329Z-Engineering-AI-Agents/L07-How-AI-Agent-Memory-Works.essence.md)（T-CS329Z-L07）。203 段、16 节，覆盖记忆类型、存储后端（文件系统/数据库/知识图谱）、四种架构模式（Voyager、MemGPT、Generative Agents、睡眠时间计算）、评估基准与开放挑战
 
