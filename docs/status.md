@@ -5,6 +5,8 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+2026-12-21 新增[注意力机制](../AI-LLMs/attention-explained.md)与 [KV 缓存](../AI-LLMs/kv-cache-explained.md)两篇拓展阅读（T-AI-HANDBOOK-GUIDES）。三段 C# 示例输出与手算结果一致。严格构建与首页检查通过，已核对专题入口、手册与拓展双向链接、页码锚点和配图。
+
 2026-12-21 [《读懂 AI》系列手册](../AI-LLMs/README.md)（T-AI-HANDBOOK-INDEX）。《读懂注意力机制》和《读懂 KV 缓存》归入 AI-LLMs，首页与专题按册次排列。仓库保留中文 Markdown、配图与英文原版 PDF。两册译文可以互相跳转。
 
 2026-12-21 [读懂 KV 缓存](../AI-LLMs/understanding-kv-cache-zh.md)（T-KV-CACHE-CARDS）。按 33 页 PDF 补齐中英文稿并校对两轮。30 节、20 张表、16 幅插图、13 条参考文献和算例已核对。严格构建、首页、双语页面与离线包检查通过。

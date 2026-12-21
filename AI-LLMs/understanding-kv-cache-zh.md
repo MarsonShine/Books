@@ -8,6 +8,8 @@
 
 [英文原版 PDF，共 33 页](asserts/understanding-kv-cache/understanding-kv-cache.pdf) · [导读](#page-02) · [参考文献](#page-33) · [X 原帖与封面图解](#post)
 
+> **拓展阅读 02**　[为什么要缓存 K 和 V？跟着模型生成一句话](kv-cache-explained.md) 从一次解码看哪些计算可以省去，再算算一段对话会占多少显存。
+
 [更多 AI 和技术手册 →](https://thecuriousmak.substack.com/p/my-ai-handbooks) <https://thecuriousmak.substack.com/p/my-ai-handbooks>
 
 ---

@@ -4,6 +4,8 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+2026-12-21 完成[注意力机制](../../AI-LLMs/attention-explained.md)和 [KV 缓存](../../AI-LLMs/kv-cache-explained.md)两篇拓展阅读（T-AI-HANDBOOK-GUIDES），已从专题目录与对应手册链接，验证见[状态](../status.md)。
+
 2026-12-21 完成[《读懂 AI》两册手册归档与索引同步](../../AI-LLMs/README.md)（T-AI-HANDBOOK-INDEX）。两册中文稿互链，英文入口统一指向原版 PDF，验证见[状态](../status.md)。
 
 2026-12-21 完成 [读懂 KV 缓存](../../AI-LLMs/understanding-kv-cache-zh.md)（T-KV-CACHE-CARDS）。按 33 页手册补齐双语 Markdown、插图和参考文献，完成两轮校对及离线打包。验证见[状态](../status.md)。

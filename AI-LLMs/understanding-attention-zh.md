@@ -8,6 +8,8 @@ Transformer 如何跨 token 组合信息：从第一次点积到下一步解码�
 
 [英文原版 PDF，共 33 页](asserts/understanding-attention/understanding-attention.pdf) · [阅读说明](#page-02) · [目录](#page-03) · [参考文献](#page-33)
 
+> **拓展阅读 01**　[小林点了什么？从两张小票读懂注意力机制](attention-explained.md) 从点单和 C# 字典讲起，一步步算出第 14 页的第二行。
+
 [更多 AI 与技术手册 →](https://thecuriousmak.substack.com/p/my-ai-handbooks) <https://thecuriousmak.substack.com/p/my-ai-handbooks>
 
 ---

@@ -7,8 +7,10 @@
 Tech with Mak 的《读懂 AI》系列手册，每册 33 页。
 
 - 第 01 册 [读懂注意力机制](understanding-attention-zh.md)　从 Q、K、V 和缩放点积讲起，介绍因果掩码、多头注意力、RoPE、KV 缓存、FlashAttention 及 PyTorch 实现。
+    - 拓展阅读 01　[小林点了什么？从两张小票读懂注意力机制](attention-explained.md)
     - [英文原版 PDF](asserts/understanding-attention/understanding-attention.pdf)
 - 第 02 册 [读懂 KV 缓存](understanding-kv-cache-zh.md)　从自回归解码中的重复计算讲起，推导缓存容量公式，比较 MHA、GQA、MQA 和 MLA 的内存用量，再看推理服务如何管理缓存。
+    - 拓展阅读 02　[为什么要缓存 K 和 V？跟着模型生成一句话](kv-cache-explained.md)
     - [英文原版 PDF](asserts/understanding-kv-cache/understanding-kv-cache.pdf) · [X 原帖](https://x.com/techNmak/status/2134636638584406192)
 
 ## AI Agent 与 Harness
