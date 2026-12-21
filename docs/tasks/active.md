@@ -2,7 +2,9 @@
 
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L13–L15。
+Next: 按批推进 CS329Z L14–L15。
+
+2026-12-21 完成 [CS329Z 第 13 讲：LLM-as-a-Judge: How to Grade AI Agents](../../Stanford-CS329Z-Engineering-AI-Agents/L13-LLM-as-a-Judge.essence.md)（T-CS329Z-L13），三份文档与索引已同步。验证见[状态](../status.md)。
 
 2026-12-21 完成 [CS329Z 第 12 讲：How to Evaluate AI Agents: Benchmark Design](../../Stanford-CS329Z-Engineering-AI-Agents/L12-How-to-Evaluate-AI-Agents.essence.md)（T-CS329Z-L12），三份文档与索引已同步。验证见[状态](../status.md)。
 

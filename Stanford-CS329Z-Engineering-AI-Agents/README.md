@@ -50,7 +50,7 @@
 | L10 | What Data Do AI Agents Need? | John Yang | 1:24:38 | [英](L10-What-Data-Do-AI-Agents-Need.en.md) · [中](L10-What-Data-Do-AI-Agents-Need.zh.md) · [精华](L10-What-Data-Do-AI-Agents-Need.essence.md) | 已完成 |
 | L11 | Better Data for AI Agents: Data Selection & Quality | John Yang | 1:14:58 | [英](L11-Better-Data-for-AI-Agents.en.md) · [中](L11-Better-Data-for-AI-Agents.zh.md) · [精华](L11-Better-Data-for-AI-Agents.essence.md) | 已完成 |
 | L12 | How to Evaluate AI Agents: Benchmark Design | John Yang | 1:21:11 | [英](L12-How-to-Evaluate-AI-Agents.en.md) · [中](L12-How-to-Evaluate-AI-Agents.zh.md) · [精华](L12-How-to-Evaluate-AI-Agents.essence.md) | 已完成 |
-| L13 | LLM-as-a-Judge: How to Grade AI Agents | John Yang | 1:20:02 | [英](L13-LLM-as-a-Judge.en.md) · [中](L13-LLM-as-a-Judge.zh.md) · [精华](L13-LLM-as-a-Judge.essence.md) | 待完成 |
+| L13 | LLM-as-a-Judge: How to Grade AI Agents | John Yang | 1:20:02 | [英](L13-LLM-as-a-Judge.en.md) · [中](L13-LLM-as-a-Judge.zh.md) · [精华](L13-LLM-as-a-Judge.essence.md) | 已完成 |
 | L14 | AI Agent Safety: Prompt Injection & Guardrails | Diyi Yang | 1:17:10 | [英](L14-AI-Agent-Safety.en.md) · [中](L14-AI-Agent-Safety.zh.md) · [精华](L14-AI-Agent-Safety.essence.md) | 待完成 |
 | L15 | How Coding Agents Work: SWE-agent & Claude Code | John Yang | 1:22:31 | [英](L15-How-Coding-Agents-Work.en.md) · [中](L15-How-Coding-Agents-Work.zh.md) · [精华](L15-How-Coding-Agents-Work.essence.md) | 待完成 |
 | L16 | Proactive AI Agents: When Should AI Act on Its Own? | Diyi Yang | 1:02:10 | [英](L16-Proactive-AI-Agents.en.md) · [中](L16-Proactive-AI-Agents.zh.md) · [精华](L16-Proactive-AI-Agents.essence.md) | 已完成 |
