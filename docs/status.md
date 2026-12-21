@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L04–L15。
+Next: 按批推进 CS329Z L05–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 4 讲：How AI Agents Use Tools: Function Calling & MCP](../Stanford-CS329Z-Engineering-AI-Agents/L04-How-AI-Agents-Use-Tools.essence.md)（T-CS329Z-L04）。167 段、15 节，覆盖 RAG 失败模式与位置偏差、引用幻觉、工具定义、Toolformer、ToolkenGPT、ToolLLM、Gorilla、REST/函数调用/MCP 与工具调用评估。
 
 2026-12-21 新增 [Stanford CS329Z 第 3 讲：RAG Explained: From BM25 to Agentic RAG](../Stanford-CS329Z-Engineering-AI-Agents/L03-RAG-Explained.essence.md)（T-CS329Z-L03）。158 段、14 节，覆盖 RAG 动机、检索器—阅读器到 RAG 流程、索引与分块、上下文检索与后分块、RAPTOR/GraphRAG、HNSW、BM25 与 DPR、检索指标、ColBERT、智能体式 RAG 与失败模式。
 

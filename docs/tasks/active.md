@@ -2,7 +2,9 @@
 
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L04–L15。
+Next: 按批推进 CS329Z L05–L15。
+
+2026-12-21 完成 [CS329Z 第 4 讲：How AI Agents Use Tools: Function Calling & MCP](../../Stanford-CS329Z-Engineering-AI-Agents/L04-How-AI-Agents-Use-Tools.essence.md)（T-CS329Z-L04），三份文档与索引已同步。验证见[状态](../status.md)。
 
 2026-12-21 完成 [CS329Z 第 3 讲：RAG Explained: From BM25 to Agentic RAG](../../Stanford-CS329Z-Engineering-AI-Agents/L03-RAG-Explained.essence.md)（T-CS329Z-L03），三份文档与索引已同步。验证见[状态](../status.md)。
 
