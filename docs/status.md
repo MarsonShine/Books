@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L11–L15。
+Next: 按批推进 CS329Z L12–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 11 讲：Better Data for AI Agents: Data Selection & Quality](../Stanford-CS329Z-Engineering-AI-Agents/L11-Better-Data-for-AI-Agents.essence.md)（T-CS329Z-L11）。156 段、14 节，覆盖有效任务与 SWE-bench Verified、APIGen 与 CodeMidas 自动过滤、可学习任务与自演化课程、SWE-prime 动作屏蔽、失败轨迹学习、更多 vs. 更好数据
 
 2026-12-21 新增 [Stanford CS329Z 第 10 讲：What Data Do AI Agents Need?](../Stanford-CS329Z-Engineering-AI-Agents/L10-What-Data-Do-AI-Agents-Need.essence.md)（T-CS329Z-L10）。188 段、13 节，覆盖轨迹/环境/验证、五种数据来源（人类演示、网络挖掘、LLM 合成、SWE-smith、模拟用户）与奖励黑客陷阱
 
