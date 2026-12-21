@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L15（最后一讲）。
+Next: 无（CS329Z 16 讲已全部迁入）。
+
+2026-12-21 新增 [Stanford CS329Z 第 15 讲：How Coding Agents Work: SWE-agent & Claude Code](../Stanford-CS329Z-Engineering-AI-Agents/L15-How-Coding-Agents-Work.essence.md)（T-CS329Z-L15）。186 段、16 节，覆盖 ReAct 到终端智能体、程序合成谱系、HumanEval 与 pass@k、InterCode 交互、SWE-bench 与 SWE-agent 接口设计、工作流与自主路线、mini/Live SWE-agent、评估谱系与未来
 
 2026-12-21 新增 [Stanford CS329Z 第 14 讲：AI Agent Safety: Prompt Injection & Guardrails](../Stanford-CS329Z-Engineering-AI-Agents/L14-AI-Agent-Safety.essence.md)（T-CS329Z-L14）。160 段、14 节，覆盖事故四类（奖励黑客、错误行动、错误上下文、错误报告）、提示注入与投毒、滥用失配与多智能体共谋、防御与动作选择器/计划执行/双 LLM 设计模式
 

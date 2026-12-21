@@ -2,7 +2,9 @@
 
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L15（最后一讲）。
+Next: 无（CS329Z 16 讲已全部迁入）。
+
+2026-12-21 完成 [CS329Z 第 15 讲：How Coding Agents Work: SWE-agent & Claude Code](../../Stanford-CS329Z-Engineering-AI-Agents/L15-How-Coding-Agents-Work.essence.md)（T-CS329Z-L15），三份文档与索引已同步。验证见[状态](../status.md)。
 
 2026-12-21 完成 [CS329Z 第 14 讲：AI Agent Safety: Prompt Injection & Guardrails](../../Stanford-CS329Z-Engineering-AI-Agents/L14-AI-Agent-Safety.essence.md)（T-CS329Z-L14），三份文档与索引已同步。验证见[状态](../status.md)。
 
