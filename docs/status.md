@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 完成批 1 构建后推进 CS329Z L06–L15。
+Next: 按批推进 CS329Z L07–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 6 讲：AI Agent Design Patterns: ReAct, CodeAct & More](../Stanford-CS329Z-Engineering-AI-Agents/L06-AI-Agent-Design-Patterns.essence.md)（T-CS329Z-L06）。192 段、14 节，覆盖工作流五种模式、STORM、Archon、ReAct、反思与 CRITIC、CodeAct、ReWOO/LLMCompiler、上下文管理与 Pi harness 案例。
 
 2026-12-21 新增 [Stanford CS329Z 第 5 讲：DSPy vs. LangGraph: AI Agent Frameworks Explained](../Stanford-CS329Z-Engineering-AI-Agents/L05-DSPy-vs-LangGraph.essence.md)（T-CS329Z-L05）。209 段、15 节，覆盖框架版图、DSPy 签名/模块/优化器、LangGraph 状态图与条件边、开源 harness、Temporal 编排、可观测性与最佳实践。
 
