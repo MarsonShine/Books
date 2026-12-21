@@ -2,7 +2,9 @@
 
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L07–L15。
+Next: 按批推进 CS329Z L08–L15。
+
+2026-12-21 完成 [CS329Z 第 7 讲：How AI Agent Memory Works: MemGPT & Memory Types](../../Stanford-CS329Z-Engineering-AI-Agents/L07-How-AI-Agent-Memory-Works.essence.md)（T-CS329Z-L07），三份文档与索引已同步。验证见[状态](../status.md)。
 
 2026-12-21 完成 [CS329Z 第 6 讲：AI Agent Design Patterns: ReAct, CodeAct & More](../../Stanford-CS329Z-Engineering-AI-Agents/L06-AI-Agent-Design-Patterns.essence.md)（T-CS329Z-L06），三份文档与索引已同步。验证见[状态](../status.md)。
 

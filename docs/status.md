@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L07–L15。
+Next: 按批推进 CS329Z L08–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 7 讲：How AI Agent Memory Works: MemGPT & Memory Types](../Stanford-CS329Z-Engineering-AI-Agents/L07-How-AI-Agent-Memory-Works.essence.md)（T-CS329Z-L07）。203 段、16 节，覆盖记忆类型、存储后端（文件系统/数据库/知识图谱）、四种架构模式（Voyager、MemGPT、Generative Agents、睡眠时间计算）、评估基准与开放挑战
 
 2026-12-21 新增 [Stanford CS329Z 第 6 讲：AI Agent Design Patterns: ReAct, CodeAct & More](../Stanford-CS329Z-Engineering-AI-Agents/L06-AI-Agent-Design-Patterns.essence.md)（T-CS329Z-L06）。192 段、14 节，覆盖工作流五种模式、STORM、Archon、ReAct、反思与 CRITIC、CodeAct、ReWOO/LLMCompiler、上下文管理与 Pi harness 案例。
 
