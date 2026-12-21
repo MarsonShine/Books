@@ -66,6 +66,8 @@
 
 ### AI 与 Agent
 
+先读[《读懂注意力机制》](AI-LLMs/understanding-attention-zh.md)，了解查询、键和值如何参与计算。再读[《读懂 KV 缓存》](AI-LLMs/understanding-kv-cache-zh.md)，看解码器如何复用之前算出的键和值，以及怎样估算推理所需的内存。
+
 [Agent 评估笔记](AI-LLMs/Agent-Evaluation-Explained.md)讨论怎样判断一个任务是否真正完成。[智能体设计模式](Agentic-Design-Patterns/README.md)按问题组织了解法。想弄明白 ChatGPT 怎么实时操作电脑，可以读[Skydive 与 Computer Use 拆解](AI-LLMs/Skydive-Computer-Use-Explained.md)。
 
 想了解 Agent 如何安排长任务，可以先看[交付前 35 分钟的决策案例](AI-LLMs/Agent-Time-Budget.md)，再运行 [OpenAI Persistent 模式与 C# 实践](AI-LLMs/Persistent-Reasoning-Explained.md)中的示例。

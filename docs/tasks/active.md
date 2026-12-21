@@ -4,6 +4,10 @@ Status: idle
 Task: none
 Next: 等待下一项任务。
 
+2026-12-21 完成[《读懂 AI》两册手册归档与索引同步](../../AI-LLMs/README.md)（T-AI-HANDBOOK-INDEX）。两册中文稿互链，英文入口统一指向原版 PDF，验证见[状态](../status.md)。
+
+2026-12-21 完成 [读懂 KV 缓存](../../AI-LLMs/understanding-kv-cache-zh.md)（T-KV-CACHE-CARDS）。按 33 页手册补齐双语 Markdown、插图和参考文献，完成两轮校对及离线打包。验证见[状态](../status.md)。
+
 2026-12-18 完成 CBOR 示例依赖安全更新（T-CBOR-SECURITY），验证见[状态](../status.md)。
 
 2026-12-18 已完成 [Agent 时间管理案例](../../AI-LLMs/Agent-Time-Budget.md)（T-AGENT-TIME-BUDGET）。补全原题、同步索引并修复博客六处断链。验证见[状态](../status.md)。

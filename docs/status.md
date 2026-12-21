@@ -1,9 +1,13 @@
 # 当前状态
 
-更新：2026-12-18
+更新：2026-12-21
 Status: idle
 Task: none
 Next: 等待下一项任务。
+
+2026-12-21 [《读懂 AI》系列手册](../AI-LLMs/README.md)（T-AI-HANDBOOK-INDEX）。《读懂注意力机制》和《读懂 KV 缓存》归入 AI-LLMs，首页与专题按册次排列。仓库保留中文 Markdown、配图与英文原版 PDF。两册译文可以互相跳转。
+
+2026-12-21 [读懂 KV 缓存](../AI-LLMs/understanding-kv-cache-zh.md)（T-KV-CACHE-CARDS）。按 33 页 PDF 补齐中英文稿并校对两轮。30 节、20 张表、16 幅插图、13 条参考文献和算例已核对。严格构建、首页、双语页面与离线包检查通过。
 
 2026-12-18 修复 [CBOR 示例](../CSharpGuide/dotnet11-features/docs/cbor.md) 的 CVE-2026-128145（T-CBOR-SECURITY）。System.Formats.Cbor 升至 11.0.1。Debug 和 Release 均读出 10、20 并结束。项目直接和传递依赖审计、全站严格构建和页面版本核对通过。
 
