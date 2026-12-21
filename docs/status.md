@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L09–L15。
+Next: 按批推进 CS329Z L10–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 9 讲：Optimizing AI Agents: Prompts vs. Weights (GEPA, GRPO)](../Stanford-CS329Z-Engineering-AI-Agents/L09-Optimizing-AI-Agents-Prompts-vs-Weights.essence.md)（T-CS329Z-L09）。210 段、16 节，覆盖 few-shot/反思式优化、GEPA、SFT、RL 与 GRPO、on-policy 蒸馏及策略选择
 
 2026-12-21 新增 [Stanford CS329Z 第 8 讲：Multi-Agent Systems: When More Agents Help or Hurt](../Stanford-CS329Z-Engineering-AI-Agents/L08-Multi-Agent-Systems.essence.md)（T-CS329Z-L08）。194 段、16 节，覆盖单/多智能体对比、四种编排架构、通信与 A2A、协调基础设施与失败模式
 
