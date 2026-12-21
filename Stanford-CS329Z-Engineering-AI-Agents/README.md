@@ -42,7 +42,7 @@
 | L02 | LLMs for Agent Builders: Context Engineering | Michael Ryan | 1:17:53 | [英](L02-LLMs-for-Agent-Builders-Context-Engineering.en.md) · [中](L02-LLMs-for-Agent-Builders-Context-Engineering.zh.md) · [精华](L02-LLMs-for-Agent-Builders-Context-Engineering.essence.md) | 已完成 |
 | L03 | RAG Explained: From BM25 to Agentic RAG | Diyi Yang | 1:16:31 | [英](L03-RAG-Explained.en.md) · [中](L03-RAG-Explained.zh.md) · [精华](L03-RAG-Explained.essence.md) | 已完成 |
 | L04 | How AI Agents Use Tools: Function Calling & MCP | Diyi Yang | 1:19:16 | [英](L04-How-AI-Agents-Use-Tools.en.md) · [中](L04-How-AI-Agents-Use-Tools.zh.md) · [精华](L04-How-AI-Agents-Use-Tools.essence.md) | 已完成 |
-| L05 | DSPy vs. LangGraph: AI Agent Frameworks Explained | Michael Ryan | 1:17:14 | [英](L05-DSPy-vs-LangGraph.en.md) · [中](L05-DSPy-vs-LangGraph.zh.md) · [精华](L05-DSPy-vs-LangGraph.essence.md) | 待完成 |
+| L05 | DSPy vs. LangGraph: AI Agent Frameworks Explained | Michael Ryan | 1:17:14 | [英](L05-DSPy-vs-LangGraph.en.md) · [中](L05-DSPy-vs-LangGraph.zh.md) · [精华](L05-DSPy-vs-LangGraph.essence.md) | 已完成 |
 | L06 | AI Agent Design Patterns: ReAct, CodeAct & More | Michael Ryan | 1:16:51 | [英](L06-AI-Agent-Design-Patterns.en.md) · [中](L06-AI-Agent-Design-Patterns.zh.md) · [精华](L06-AI-Agent-Design-Patterns.essence.md) | 待完成 |
 | L07 | How AI Agent Memory Works: MemGPT & Memory Types | Michael Ryan | 1:18:55 | [英](L07-How-AI-Agent-Memory-Works.en.md) · [中](L07-How-AI-Agent-Memory-Works.zh.md) · [精华](L07-How-AI-Agent-Memory-Works.essence.md) | 待完成 |
 | L08 | Multi-Agent Systems: When More Agents Help or Hurt | Michael Ryan | 1:18:56 | [英](L08-Multi-Agent-Systems.en.md) · [中](L08-Multi-Agent-Systems.zh.md) · [精华](L08-Multi-Agent-Systems.essence.md) | 待完成 |

@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L05–L15。
+Next: 完成批 1 构建后推进 CS329Z L06–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 5 讲：DSPy vs. LangGraph: AI Agent Frameworks Explained](../Stanford-CS329Z-Engineering-AI-Agents/L05-DSPy-vs-LangGraph.essence.md)（T-CS329Z-L05）。209 段、15 节，覆盖框架版图、DSPy 签名/模块/优化器、LangGraph 状态图与条件边、开源 harness、Temporal 编排、可观测性与最佳实践。
 
 2026-12-21 新增 [Stanford CS329Z 第 4 讲：How AI Agents Use Tools: Function Calling & MCP](../Stanford-CS329Z-Engineering-AI-Agents/L04-How-AI-Agents-Use-Tools.essence.md)（T-CS329Z-L04）。167 段、15 节，覆盖 RAG 失败模式与位置偏差、引用幻觉、工具定义、Toolformer、ToolkenGPT、ToolLLM、Gorilla、REST/函数调用/MCP 与工具调用评估。
 
