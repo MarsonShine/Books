@@ -3,7 +3,9 @@
 更新：2026-12-21
 Status: idle
 Task: none
-Next: 按批推进 CS329Z L03–L15。
+Next: 按批推进 CS329Z L04–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 3 讲：RAG Explained: From BM25 to Agentic RAG](../Stanford-CS329Z-Engineering-AI-Agents/L03-RAG-Explained.essence.md)（T-CS329Z-L03）。158 段、14 节，覆盖 RAG 动机、检索器—阅读器到 RAG 流程、索引与分块、上下文检索与后分块、RAPTOR/GraphRAG、HNSW、BM25 与 DPR、检索指标、ColBERT、智能体式 RAG 与失败模式。
 
 2026-12-21 新增 [Stanford CS329Z 第 2 讲：LLMs for Agent Builders: Context Engineering](../Stanford-CS329Z-Engineering-AI-Agents/L02-LLMs-for-Agent-Builders-Context-Engineering.essence.md)（T-CS329Z-L02）。193 段、14 节，覆盖语言模型概率与采样、Transformer 与线性注意力、预训练/中期训练/后训练、推理预填充解码与 KV 缓存、测试时扩展、结构化输出、上下文工程与递归语言模型。
 
