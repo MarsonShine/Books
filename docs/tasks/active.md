@@ -2,7 +2,11 @@
 
 Status: idle
 Task: none
-P26-12-21 完成 [CS329Z 第 1 讲：What Are AI Agents?](../../Stanford-CS329Z-Engineering-AI-Agents/L01-What-Are-AI-Agents.essence.md)（T-CS329Z-L01），三份文档与索引已同步。验证见[状态](../status.md)。
+Next: 按批推进 CS329Z L03–L15。
+
+2026-12-21 完成 [CS329Z 第 2 讲：LLMs for Agent Builders: Context Engineering](../../Stanford-CS329Z-Engineering-AI-Agents/L02-LLMs-for-Agent-Builders-Context-Engineering.essence.md)（T-CS329Z-L02），三份文档与索引已同步。验证见[状态](../status.md)。
+
+2026-12-21 完成 [CS329Z 第 1 讲：What Are AI Agents?](../../Stanford-CS329Z-Engineering-AI-Agents/L01-What-Are-AI-Agents.essence.md)（T-CS329Z-L01），三份文档与索引已同步。验证见[状态](../status.md)。
 
 2026-12-21 完成 [CS329Z 第 16 讲：Proactive AI Agents](../../Stanford-CS329Z-Engineering-AI-Agents/L16-Proactive-AI-Agents.essence.md)（T-CS329Z-L16），英文原文、中文译文、精华版与课程索引已同步。验证见[状态](../status.md)。
 

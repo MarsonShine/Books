@@ -3,7 +3,11 @@
 更新：2026-12-21
 Status: idle
 Task: none
-P26-12-21 新增 [Stanford CS329Z 第 1 讲：What Are AI Agents?](../Stanford-CS329Z-Engineering-AI-Agents/L01-What-Are-AI-Agents.essence.md)（T-CS329Z-L01）。140 段、14 节；中文约 1.35 万字，时间戳逐段对应。
+Next: 按批推进 CS329Z L03–L15。
+
+2026-12-21 新增 [Stanford CS329Z 第 2 讲：LLMs for Agent Builders: Context Engineering](../Stanford-CS329Z-Engineering-AI-Agents/L02-LLMs-for-Agent-Builders-Context-Engineering.essence.md)（T-CS329Z-L02）。193 段、14 节，覆盖语言模型概率与采样、Transformer 与线性注意力、预训练/中期训练/后训练、推理预填充解码与 KV 缓存、测试时扩展、结构化输出、上下文工程与递归语言模型。
+
+2026-12-21 新增 [Stanford CS329Z 第 1 讲：What Are AI Agents?](../Stanford-CS329Z-Engineering-AI-Agents/L01-What-Are-AI-Agents.essence.md)（T-CS329Z-L01）。140 段、14 节；中文约 1.35 万字，时间戳逐段对应。
 
 2026-12-21 新增 [Stanford CS329Z 第 16 讲：Proactive AI Agents](../Stanford-CS329Z-Engineering-AI-Agents/L16-Proactive-AI-Agents.essence.md) 三份文档与课程索引（T-CS329Z-L16）。完成 129 段英文原文、中文译文与 19 节精华版，时间戳逐段对应；`mkdocs build --strict`、首页检查（69 个链接、61 个目标页面）与课程索引页通过。
 

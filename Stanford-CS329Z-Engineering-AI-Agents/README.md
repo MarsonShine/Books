@@ -39,7 +39,7 @@
 | 讲次 | 主题 | 主讲 | 时长 | 文档 | 状态 |
 | --- | --- | --- | --- | --- | --- |
 | L01 | What Are AI Agents? | Diyi Yang | 1:09:36 | [英](L01-What-Are-AI-Agents.en.md) · [中](L01-What-Are-AI-Agents.zh.md) · [精华](L01-What-Are-AI-Agents.essence.md) | 已完成 |
-| L02 | LLMs for Agent Builders: Context Engineering | Michael Ryan | 1:17:53 | [英](L02-LLMs-for-Agent-Builders-Context-Engineering.en.md) · [中](L02-LLMs-for-Agent-Builders-Context-Engineering.zh.md) · [精华](L02-LLMs-for-Agent-Builders-Context-Engineering.essence.md) | 待完成 |
+| L02 | LLMs for Agent Builders: Context Engineering | Michael Ryan | 1:17:53 | [英](L02-LLMs-for-Agent-Builders-Context-Engineering.en.md) · [中](L02-LLMs-for-Agent-Builders-Context-Engineering.zh.md) · [精华](L02-LLMs-for-Agent-Builders-Context-Engineering.essence.md) | 已完成 |
 | L03 | RAG Explained: From BM25 to Agentic RAG | Diyi Yang | 1:16:31 | [英](L03-RAG-Explained.en.md) · [中](L03-RAG-Explained.zh.md) · [精华](L03-RAG-Explained.essence.md) | 待完成 |
 | L04 | How AI Agents Use Tools: Function Calling & MCP | Diyi Yang | 1:19:16 | [英](L04-How-AI-Agents-Use-Tools.en.md) · [中](L04-How-AI-Agents-Use-Tools.zh.md) · [精华](L04-How-AI-Agents-Use-Tools.essence.md) | 待完成 |
 | L05 | DSPy vs. LangGraph: AI Agent Frameworks Explained | Michael Ryan | 1:17:14 | [英](L05-DSPy-vs-LangGraph.en.md) · [中](L05-DSPy-vs-LangGraph.zh.md) · [精华](L05-DSPy-vs-LangGraph.essence.md) | 待完成 |
