@@ -268,13 +268,13 @@
 
 ![图 8-12：Customer Notification 组件与其他组件之间是传入耦合关系](images/ch08/fig-8-12.png)
 
-*图 8-12　`Customer Notification` 组件与其他组件之间是传入耦合关系*
+*图 8-12　Customer Notification 组件与其他组件之间是传入耦合关系*
 
 传出耦合（efferent coupling，也叫出向耦合或扇出耦合）是某个目标组件对其他组件的依赖程度。比如，如图 8-13 所示，`Order Placement` 组件依赖于 `Order Fulfillment` 组件，因此它与后者之间是传出耦合关系，传出耦合级别为 1（即出向依赖的数量）。传出耦合通常记作 CE。
 
 ![图 8-13：Order Placement 组件与 Order Fulfillment 组件之间是传出耦合关系](images/ch08/fig-8-13.png)
 
-*图 8-13　`Order Placement` 组件与 `Order Fulfillment` 组件之间是传出耦合关系*
+*图 8-13　Order Placement 组件与 Order Fulfillment 组件之间是传出耦合关系*
 
 ### 时间耦合
 
@@ -294,7 +294,7 @@
 
 ![图 8-14：由于掌握的知识太多，Order Placement 组件与系统其余部分高度耦合](images/ch08/fig-8-14.png)
 
-*图 8-14　由于掌握的知识太多，`Order Placement` 组件与系统其余部分高度耦合*
+*图 8-14　由于掌握的知识太多，Order Placement 组件与系统其余部分高度耦合*
 
 注意，在这套架构中，`Order Placement` 组件与其他组件高度耦合。虽然它并不负责执行那些动作，但它知道这些动作需要发生——知道得越多，耦合就越紧。
 
@@ -306,7 +306,7 @@
 
 ![图 8-15：掌握的知识更少时，Order Placement 组件与系统的耦合也更松](images/ch08/fig-8-15.png)
 
-*图 8-15　掌握的知识更少时，`Order Placement` 组件与系统的耦合也更松*
+*图 8-15　掌握的知识更少时，Order Placement 组件与系统的耦合也更松*
 
 敏锐的读者会注意到，应用迪米特法则虽然降低了 `Order Placement` 组件的耦合级别，却也提高了 `Inventory Management` 组件的耦合级别。应用迪米特法则并不一定能降低整个系统的耦合水平；它通常只是把耦合重新分配到系统的不同部分。
 
