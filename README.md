@@ -72,8 +72,11 @@
 
 想了解 Agent 如何安排长任务，可以先看[交付前 35 分钟的决策案例](AI-LLMs/Agent-Time-Budget.md)，再运行 [OpenAI Persistent 模式与 C# 实践](AI-LLMs/Persistent-Reasoning-Explained.md)中的示例。
 
+想看清智能体循环内部怎样组织指令、切换行为和回退重做，可以读 [AI 智能体设计模式](Design Patterns for AI Agents/README.md)，它把 [aipatterns.io](https://www.aipatterns.io/design-patterns) 的系列文章按 Backlog、Gearbox、Behavior Policy 等模式逐篇译出。
+
 - [大语言模型与 Agent](AI-LLMs/README.md)
 - [智能体设计模式](Agentic-Design-Patterns/README.md)
+- [AI 智能体设计模式（Design Patterns for AI Agents）](Design Patterns for AI Agents/README.md)
 - [斯坦福 CS329Z：AI 智能体工程（16 讲）](Stanford-CS329Z-Engineering-AI-Agents/README.md)
 - [AI Harness 工程](AI-Harness-Engineering/image-prompt-workflow-analysis.md)
 - [Llama 论文笔记](LLAMA/llama2-paper.md)
