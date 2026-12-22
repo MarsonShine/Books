@@ -1,6 +1,6 @@
 # Backlog：Loop 待办队列
 
-> 系列：[AI 智能体设计模式](README.md)｜原文：[Backlog](https://www.aipatterns.io/design-patterns/backlog)｜[英文原文](backlog.en.md)
+> 系列：[AI 智能体设计模式](README.md)｜原文：[Backlog](https://www.aipatterns.io/design-patterns/backlog)
 >
 > 作者：[Miodrag Vilotijevic (@Mijuraaa)](https://x.com/Mijuraaa)
 >

@@ -1,7 +1,7 @@
 # Backlog 校对记录
 
 - 原文：<https://www.aipatterns.io/design-patterns/backlog>
-- 英文：`Design Patterns for AI Agents/backlog.en.md`
+- 原文文件：定稿后已删除英文原文，阅读见上方原站链接
 - 中文：`Design Patterns for AI Agents/backlog.zh.md`
 - 日期：2026-12-22
 
@@ -19,4 +19,4 @@
 - 统一 `hold` 为「暂存」，与 Intent 及协作小节兼图注一致；`in progress` 统一为「进行中」，`done` 统一为「已完成」。
 - 合并协作小节中重复的「它」，拆成「在指令真正运行之前……运行结束后……」两分句，明确指代。
 - 复核专名与代码标识：Loop、Harness、Instruction、Inference、ToolCall、Gearbox、Mozaik Agent 保持原样；代码注释未翻译。
-- 复核相对链接：`gearbox.zh.md`、`backlog.en.md` 指向新专题中的对应文件，4 张本地图片路径存在。
+- 复核相对链接：`gearbox.zh.md` 指向新专题中的对应译文，4 张本地图片路径存在。
