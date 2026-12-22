@@ -1,9 +1,13 @@
 # 当前状态
 
-更新：2026-12-21
+更新：2026-12-22
 Status: idle
 Task: none
-Next: 无（CS329Z 16 讲已全部迁入）。
+Next: 无。
+
+2026-12-22 修复[软件架构基础](../FundamentalsOfSoftwareArchitecture/README.md)的公式、列表、代码块和资源链接，以及 [AI 智能体设计模式](../Design%20Patterns%20for%20AI%20Agents/README.md)的入口、目录和 Gearbox 断链（T-BOOKS-PAGES-LINKS）。[Pages 构建失败](https://github.com/MarsonShine/Books/actions/runs/50960933688)源于 CS329Z 链到未发布的根 README，改为返回上级目录并实测到达 `/Books/`。
+
+在 `41bd107` 的站点源文件上仅叠加本次 7 份公开文档，使用与该次 Actions 相同的依赖版本。4 项站点测试、`mkdocs build --strict` 和 `python scripts/check_homepage.py site` 均通过（71 个本地链接和锚点、63 个目标页面）。对照 GitHub 风格 Markdown 和站点 HTML，核对两个专题的 34 页、45 条本地文章链接、566 个页内链接和 254 张图片。推送后的构建与部署记录见 [Pages 工作流](https://github.com/MarsonShine/Books/actions/workflows/pages.yml)。
 
 2026-12-21 新增 [Stanford CS329Z 第 15 讲：How Coding Agents Work: SWE-agent & Claude Code](../Stanford-CS329Z-Engineering-AI-Agents/L15-How-Coding-Agents-Work.essence.md)（T-CS329Z-L15）。186 段、16 节，覆盖 ReAct 到终端智能体、程序合成谱系、HumanEval 与 pass@k、InterCode 交互、SWE-bench 与 SWE-agent 接口设计、工作流与自主路线、mini/Live SWE-agent、评估谱系与未来
 

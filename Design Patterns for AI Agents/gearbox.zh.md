@@ -65,7 +65,9 @@ Gearbox 有两个操作：用 `shift()` 选择一个模式，用 `steer()` 决�
 
 ## 实现
 
-下面的代码来自一个用 TypeScript 编写的[可运行的示例](https://github.com/Mijura/gearbox-pattern)。这里的 Loop 就是一个 [Backlog](backlog.zh.md)：它保存着进行中的指令和已经完成的指令。
+下面的 [TypeScript 代码](https://www.aipatterns.io/design-patterns/gearbox#implementation)取自一个可运行的示例。[^gearbox]
+
+这里的 Loop 就是一个 [Backlog](backlog.zh.md)：它保存着进行中的指令和已经完成的指令。
 
 ```typescript
 abstract class Instruction<Params = unknown, Result = unknown> {
@@ -218,3 +220,5 @@ Gearbox 让你能在智能体运行时切换这几种方式。智能体原本即
 ## 参考
 
 [Mozaik Agent](https://github.com/jigjoy-ai/mozaik-agent) 和 [Mozaik Network](https://github.com/jigjoy-ai/mozaik-network) 启发了这个模式。Mozaik Network 把各个智能体连接起来，让它们能够并发工作；Gearbox 则源自一个想法：让一个智能体在等待另一个智能体时，不丢失自己当前的位置。文中的代码片段不依赖框架 API，也能说明这套设计。
+
+[^gearbox]: （译注）原文引用的示例仓库 `Mijura/gearbox-pattern` 目前无法公开访问。可在[原文的示例部分](https://www.aipatterns.io/design-patterns/gearbox#example)查看运行过程，也可参考 [Mozaik Agent 的 Gearbox 实现](https://github.com/jigjoy-ai/mozaik-agent/tree/24c38d71acfeb74c4de04d78e320462abb37eed1/src/domain/gearbox)。后者的接口与文中示例略有不同。

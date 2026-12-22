@@ -6,13 +6,13 @@
 
 ## 文章列表
 
-| 模式 | 标注 | 译文 | 简介 |
-| --- | --- | --- | --- |
-| **Backlog**（Loop 待办队列） | Original | [中文](backlog.zh.md) | 把智能体的指令放进待办队列，使循环在运行时可被观察和操控。 |
-| **Behavior Policy**（行为策略） | Original | [中文](behavior-policy.zh.md) | 让 AI 智能体随上下文变化，在运行时切换行为。 |
-| **Gearbox**（AI Harness 模式） | Original | [中文](gearbox.zh.md) | 在智能体循环运行期间改变其推进方式。 |
-| **LLM Gateway**（大模型网关） | — | [中文](llm-gateway.zh.md) | 为调用不同提供商的语言模型提供统一接口。 |
-| **Loop Checkpoints**（循环检查点） | Original | [中文](loop-checkpoints.zh.md) | 为 AI 智能体的执行过程提供版本控制。 |
+| 模式（中文译文） | 标注 | 简介 |
+| --- | --- | --- |
+| [**Backlog**（Loop 待办队列）](backlog.zh.md) | Original | 把智能体的指令放进待办队列，使循环在运行时可被观察和操控。 |
+| [**Behavior Policy**（行为策略）](behavior-policy.zh.md) | Original | 让 AI 智能体随上下文变化，在运行时切换行为。 |
+| [**Gearbox**（AI Harness 模式）](gearbox.zh.md) | Original | 在智能体循环运行期间改变其推进方式。 |
+| [**LLM Gateway**（大模型网关）](llm-gateway.zh.md) | — | 为调用不同提供商的语言模型提供统一接口。 |
+| [**Loop Checkpoints**（循环检查点）](loop-checkpoints.zh.md) | Original | 为 AI 智能体的执行过程提供版本控制。 |
 
 ## 阅读建议
 

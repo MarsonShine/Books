@@ -2,7 +2,9 @@
 
 Status: idle
 Task: none
-Next: 无（CS329Z 16 讲已全部迁入）。
+Next: 无。
+
+2026-12-22 完成软件架构基础、AI 智能体设计模式的 Markdown 修复和 CS329Z 返回首页链接修复（T-BOOKS-PAGES-LINKS）。已复验 Pages 构建和生成页面，详见[状态](../status.md)。
 
 2026-12-21 完成 [CS329Z 第 15 讲：How Coding Agents Work: SWE-agent & Claude Code](../../Stanford-CS329Z-Engineering-AI-Agents/L15-How-Coding-Agents-Work.essence.md)（T-CS329Z-L15），三份文档与索引已同步。验证见[状态](../status.md)。
 
