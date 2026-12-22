@@ -1,6 +1,6 @@
 # LLM Gateway：大模型网关
 
-> 系列：[AI 智能体设计模式](README.md)｜原文：[LLM Gateway](https://www.aipatterns.io/design-patterns/llm-gateway)｜[英文原文](llm-gateway.en.md)
+> 系列：[AI 智能体设计模式](README.md)｜原文：[LLM Gateway](https://www.aipatterns.io/design-patterns/llm-gateway)
 >
 > 作者：[Miodrag Vilotijevic (@Mijuraaa)](https://x.com/Mijuraaa)
 >
