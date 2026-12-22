@@ -39,6 +39,7 @@
 从[数据分片](DDIA/data-sharding.md)入手，再看[怎样设计键值存储](SystemDesignInterview/Design-KV-Store.md)，可以把分布式系统的概念放回一个具体设计中。
 
 - [架构整洁之道](CleanArchitecture/README.md)
+- [软件架构基础（第 2 版）](FundamentalsOfSoftwareArchitecture/README.md)
 - [代码整洁之道](CleanCode/README.md)
 - [设计模式](DesignPattern/DesignPatternCore/README.md)
 - [函数式设计](FunctionalDesign/README.md)
