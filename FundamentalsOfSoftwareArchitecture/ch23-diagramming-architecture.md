@@ -58,7 +58,7 @@
 
 #### UML
 
-Grady Booch、Ivar Jacobson 和 Jim Rumbaugh 在 20 世纪 80 年代创建了统一建模语言（Unified Modeling Language，UML）标准，以统一他们各自竞争的设计哲学。它本应集各家之大成，但就像许多由委员会设计出来的东西一样，除了在强制要求使用它的组织之外，并没有产生多大影响。架构师和开发者仍在用 UML 类图和时序图来沟通结构与工作流，但大多数其他类型的 UML 图已被弃用。
+Grady Booch、Ivar Jacobson 和 Jim Rumbaugh 在 20 世纪 80 年代创建了统一建模语言（Unified Modeling Language，UML）标准，以统一他们各自相互竞争的设计哲学。它本应集各家之大成，但就像许多由委员会设计出来的东西一样，除了在强制要求使用它的组织之外，并没有产生多大影响。架构师和开发者仍在用 UML 类图和时序图来沟通结构与工作流，但大多数其他类型的 UML 图已被弃用。
 
 #### C4
 
