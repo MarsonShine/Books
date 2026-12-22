@@ -1,7 +1,7 @@
 # Behavior Policy 校对记录
 
 - 原文：<https://www.aipatterns.io/design-patterns/behavior-policy>
-- 英文：`Design Patterns for AI Agents/behavior-policy.en.md`
+- 原文文件：定稿后已删除英文原文，阅读见上方原站链接
 - 中文：`Design Patterns for AI Agents/behavior-policy.zh.md`
 - 日期：2026-12-22
 

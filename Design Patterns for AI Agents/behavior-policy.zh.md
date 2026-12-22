@@ -1,6 +1,6 @@
 # Behavior Policy：行为策略
 
-> 系列：[AI 智能体设计模式](README.md)｜原文：[Behavior Policy](https://www.aipatterns.io/design-patterns/behavior-policy)｜[英文原文](behavior-policy.en.md)
+> 系列：[AI 智能体设计模式](README.md)｜原文：[Behavior Policy](https://www.aipatterns.io/design-patterns/behavior-policy)
 >
 > 作者：[Miodrag Vilotijevic (@Mijuraaa)](https://x.com/Mijuraaa)
 >
