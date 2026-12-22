@@ -8,66 +8,66 @@
 >
 > 标注：Original（原创）
 
-![带有 Manual、Cruise 和 Conditional 三个挡位的 Gearbox 操控着一个智能体循环。循环保存着进行中的指令，并在推理与工具调用之间循环。](images/gearbox/thumbnail.png)
+![Gearbox 有 Manual、Cruise 和 Conditional 三个挡位，用来控制智能体循环。循环在模型推理和工具调用之间交替进行，并记录当前正在处理的指令。](images/gearbox/thumbnail.png)
 
-*一种行为型设计模式，用于在智能体循环运行期间改变其推进方式。*
+*这是一种行为型设计模式。智能体运行时，可以随时切换模式，决定下一步是自动执行，还是先停下来等候指令。*
 
 ## 意图
 
-把推进循环的规则封装为可以相互替换的模式。在运行时切换模式，同时保留循环的状态和待处理的指令。
+把控制循环何时继续执行的规则封装成几种可以切换的模式。切换时，循环的当前状态和下一条待执行的指令都会保留下来。
 
 ## 问题
 
-两个智能体同时在一个项目上工作。一个负责构建 API 端点，另一个负责构建调用该端点的界面。
+两个智能体正在合作开发一个项目。一个负责实现后端 API，另一个负责开发调用这个 API 的前端界面。
 
-到了某个时刻，前端智能体需要用到这个端点，但它还没有准备好。前端智能体必须等待后端智能体，然后从停下的地方继续。之后，两个智能体继续同时工作。
+前端智能体写到需要调用 API 的地方时，后端智能体还没把接口做好。前端智能体得先停下来，等接口就绪后从刚才停下的地方继续。之后，两个智能体又可以并行工作了。
 
-怎样才能让智能体暂停自己的循环，稍后再继续，同时又不丢失它原本即将执行的那一步？
+怎样才能让智能体暂停循环，稍后恢复时还记得接下来该做什么？
 
 ## 解决方案
 
-把下一条指令留在 Loop 上，由 Gearbox 控制它何时运行。Loop 来自 [Backlog](backlog.zh.md) 模式，这个模式会把循环的指令作为数据保存下来。
+让 Loop 保存下一条指令，由 Gearbox 决定何时执行。这里的 Loop 沿用了 [Backlog](backlog.zh.md) 模式的做法，把循环中的指令当作数据保存下来。
 
-Gearbox 有两个操作：用 `shift()` 选择一个模式，用 `steer()` 决定循环如何响应命令或事件。
+Gearbox 提供两个操作。用 `shift()` 切换模式，用 `steer()` 根据当前模式决定循环收到命令或事件后该怎么做。
 
-一个模式定义了循环如何响应一次操控输入（steering input）。设想一下：当一次推理结束、有一个工具调用待处理时，会出现哪三种可能的响应。
+传给 `steer()` 的命令和事件统称为控制输入（steering input）。同样的输入，在不同模式下可能触发不同的动作。比如，模型刚完成一次推理，下一步要调用工具。收到推理完成的通知后，三种模式会怎么做？
 
-| 模式 | 待处理的工具调用如何处理？ |
+| 模式 | 何时调用工具？ |
 | --- | --- |
-| **Manual** | 等待显式的推进命令。 |
-| **Cruise Control** | 立即执行该调用。 |
-| **Conditional** | 在继续前检查条件。例如，如果该调用会修改配置文件，就暂停。 |
+| **Manual（手动）** | 等收到明确的“继续”命令后再调用。 |
+| **Cruise Control（自动巡航）** | 立即调用。 |
+| **Conditional（条件控制）** | 先检查条件，再决定是否调用。例如，如果这次调用会修改配置文件，就先暂停。 |
 
-这些模式用来说明这套设计。harness 可以通过同一个接口引入其他模式。切换模式后，对下一条输入的解读方式也会改变，而待处理的指令依然留在原地。
+这三种模式只是示例。智能体的运行框架（harness）还可以通过同一接口添加其他模式。切换模式时，待执行的指令依然保存在 Loop 中。下一次收到命令或事件时，Gearbox 就会按新模式做决定。
 
 ## 结构
 
-![Gearbox 模式的类图。Gearbox 读取 Loop，并持有当前激活的 GearboxMode。CruiseControlMode、ManualMode 和 ConditionalMode 实现 GearboxMode 接口。](images/gearbox/class-diagram.png)
+![Gearbox 模式的类图。Gearbox 读取 Loop 的状态，记录当前使用的 GearboxMode。CruiseControlMode、ManualMode 和 ConditionalMode 都实现了 GearboxMode 接口。](images/gearbox/class-diagram.png)
 
 ## 参与者
 
 | 参与者 | 职责 |
 | --- | --- |
-| **Loop** | 保存进行中的指令（例如一次推理请求或一次工具调用），以及已经完成的指令。 |
-| **Gearbox** | 检查是否有可用的指令，并把决定委托给当前模式。 |
-| **GearboxMode** | 决定如何响应输入，并且可以检查待处理的指令。 |
+| **Loop** | 保存当前正在处理的指令（例如推理请求或工具调用），以及所有已完成的指令。 |
+| **Gearbox** | 检查 Loop 中有没有待执行的指令。如果有，就交给当前模式决定是否执行。 |
+| **GearboxMode** | 根据收到的命令或事件决定是执行还是等待，必要时还可以检查待执行的指令。 |
 | **CruiseControlMode** | 每条指令完成后自动继续。 |
-| **ManualMode** | 每条指令都需要显式推进。 |
-| **ConditionalMode** | 按条件检查待处理指令。该条件可以由 Specification（规约）独立于模式来表达。 |
+| **ManualMode** | 每收到一次“继续”命令，就执行一条指令。 |
+| **ConditionalMode** | 检查待执行的指令是否满足指定条件。可以用 Specification（规约模式）单独定义条件，让它独立于模式本身。 |
 
 ## 协作
 
-记录结果之后，harness 把下一条指令放到 Loop 上。完成事件到达时，Gearbox 会询问当前激活的模式，由它决定下一步该怎么做。
+harness 记录上一条指令的执行结果后，会把下一条指令存入 Loop。Gearbox 收到上一条指令已完成的通知时，就按当时生效的模式决定是否执行下一条指令。
 
-![一次操控决策的时序图。harness 开始处理下一条指令，并请求 Gearbox 进行操控。Gearbox 读取进行中的指令，请当前激活的模式作出决定，然后返回一个 Loop 指示。harness 要么运行该指令并完成它，要么继续把它留在进行中状态。](images/gearbox/sequence-diagram.png)
+![Gearbox 决定是否执行下一条指令的时序图。harness 将下一条指令标记为处理中，再调用 Gearbox。Gearbox 读出这条指令，按当前模式返回执行或等待的指示。harness 据此执行指令并记录结果，或保留这条指令继续等待。](images/gearbox/sequence-diagram.png)
 
-如果循环选择等待，控制器可以在发出下一条命令之前选择另一个模式。随后，harness 便能按照新规则重新评估同一条指令。
+如果循环暂停了，控制器可以先切换模式，再发出下一条命令。这样，harness 就能按新规则重新判断是否执行同一条指令。
 
 ## 实现
 
 下面的 [TypeScript 代码](https://www.aipatterns.io/design-patterns/gearbox#implementation)取自一个可运行的示例。[^gearbox]
 
-这里的 Loop 就是一个 [Backlog](backlog.zh.md)：它保存着进行中的指令和已经完成的指令。
+这里的 Loop 就是一个 [Backlog](backlog.zh.md)。它用 `inProgress` 保存当前正在处理的指令，用 `done` 保存已完成的指令。指令一旦放入 `inProgress`，就算进入了处理流程，但此时可能还没开始执行。
 
 ```typescript
 abstract class Instruction<Params = unknown, Result = unknown> {
@@ -103,7 +103,7 @@ class Loop {
 }
 ```
 
-每个模式只回答一个问题：现在执行待处理的指令，还是等待？
+下一条指令是现在执行，还是先等一等？每种模式只需回答这个问题。
 
 ```typescript
 type SteeringInput = "advance" | "instruction_completed"
@@ -125,7 +125,7 @@ const ConditionalMode: GearboxMode = (input, next) =>
   input === "advance" || !editsAFile(next) ? "execute" : "wait"
 ```
 
-Gearbox 保存着当前模式：`shift()` 用来替换它，`steer()` 用来向它询问下一步该怎么做。
+Gearbox 记录当前模式。调用 `shift()` 会返回一个使用新模式的 Gearbox。调用 `steer()` 时，如果 Loop 中有待执行的指令，就由当前模式决定是否执行，否则返回 `"wait"`。
 
 ```typescript
 class Gearbox {
@@ -148,7 +148,7 @@ class Gearbox {
 
 ## 示例
 
-智能体从 Cruise Control 模式开始，按照自己的节奏运行。
+智能体一开始采用自动巡航模式（Cruise Control）。它会自行分析测试失败的原因、读取测试文件，接着发现 `config.json` 中的超时时间太短。
 
 ```typescript
 let gearbox = new Gearbox(CruiseControlMode)
@@ -160,7 +160,7 @@ gearbox.steer(loop, "advance") // "execute"
 // ▶ inference  "The timeout in config.json is too short."
 ```
 
-切换到 Manual。进行中的步骤会先执行完，随后智能体进入等待；此时下一条指令已成为进行中的指令，停在那里等待下一次推进。
+这时切换到手动模式（Manual）。智能体会先做完手头这一步，再停下来。下一步要执行的工具调用 `edit_file(config.json)` 已经存入 `loop.inProgress`，但文件还没改。
 
 ```typescript
 gearbox = gearbox.shift(ManualMode)
@@ -171,7 +171,7 @@ gearbox.steer(loop, "instruction_completed") // "wait"
 // ⏸ waiting  tool_call  edit_file(config.json)
 ```
 
-每次推进只执行一条指令。
+在手动模式下，每发出一次 `advance` 命令，智能体就执行一条指令。这一次，它改完配置文件就停下来，等下一次命令才会继续推理。
 
 ```typescript
 gearbox.steer(loop, "advance") // "execute"
@@ -180,7 +180,7 @@ gearbox.steer(loop, "advance") // "execute"
 // ⏸ waiting  inference  "Let me run the tests again."
 ```
 
-切回 Cruise Control 并推进一次。智能体会执行刚才停在等待状态的那条指令，再把后面所有指令一并执行完。
+切回自动巡航模式，再发一次 `advance` 命令。智能体就会继续推理，决定再跑一次测试。接下来，它会自动运行测试并确认任务是否完成。
 
 ```typescript
 gearbox = gearbox.shift(CruiseControlMode)
@@ -193,32 +193,32 @@ gearbox.steer(loop, "advance") // "execute"
 
 ## 影响
 
-同一个循环可以从自主执行切换到单步执行，无需把产生待处理工具调用的那次推理再跑一遍。新模式也可以复用同一个执行器。
+同一个循环可以从自动运行切换到单步执行。下一次工具调用已经保存在 Loop 中，恢复时无须让模型再推理一遍。增加新模式时，也可以沿用原来的执行器。
 
-现在，harness 必须在恢复过程中保留当前激活的模式、暂停状态以及任何断点确认信息。如果某个 harness 始终连续运行，也没有操控方面的需求，那么一个简单的执行循环可能就足够了。
+代价是，harness 在恢复运行时，必须记得之前用的是哪种模式、循环是否暂停，以及哪些断点已经确认。如果智能体始终连续运行，无须在途中干预，一个简单的执行循环可能就够了。
 
 ## 适用场景
 
-当同一个循环在任务执行过程中需要不同的推进规则时，就使用 Gearbox。这些规则可能取决于控制器的命令、待处理工作的类型，或任务当前所处的阶段。
+如果同一个任务有时需要自动执行，有时需要停下来等待，就可以考虑使用 Gearbox。具体何时继续，可能取决于控制器发出的命令、下一步要做的事，或任务所处的阶段。
 
-一个有效的检验方法是：保持待处理的指令不变，然后问自己：换一个模式，接下来发生的事情是否应该有所不同。如果答案是肯定的，Gearbox 就为这些规则提供了一个落脚点。如果一个循环总是以同样的方式推进，那么它从中获益甚微。
+假设待执行的指令不变，只切换模式，循环接下来的行为应该跟着变吗？如果应该，就可以把这些不同的执行规则交给 Gearbox 管理。如果循环始终按同一种方式运行，引入 Gearbox 的好处就不大。
 
 ## 相关模式
 
-- [Backlog](backlog.zh.md)。把循环的指令作为数据保存：哪一条正在进行中，哪些已经完成。Backlog 让下一条指令有地方等待，Gearbox 则决定它何时运行。两者成对配合，[Mozaik Agent](https://github.com/jigjoy-ai/mozaik-agent) 同时使用了它们。
-- Strategy。提供了一种让模式可以相互替换的实现方式。每个模式封装一种不同的推进规则，Gearbox 则把具体工作委托给选中的策略。
-- Human-in-the-Loop（HITL）。让人可以在推进之前审阅或修改待处理的指令。
-- Loop Handoff。把循环的控制权交给另一个参与者，后者可以保留或更改它的模式。
-- Automatic Gearbox。通过工具或 MCP 服务器对外提供操控能力，使运行中的系统能够自行选择模式。
+- [Backlog](backlog.zh.md) 把指令当作数据保存，记录哪一条正在处理、哪些已经完成。下一条指令可以留在 Backlog 里等待，由 Gearbox 决定何时执行。[Mozaik Agent](https://github.com/jigjoy-ai/mozaik-agent) 就把这两种模式配合起来使用。
+- Strategy（策略模式）可以用来实现这些可切换的模式。每种模式封装一套执行规则，Gearbox 把决定权交给当前选中的策略。
+- Human-in-the-Loop（HITL）让人有机会在指令执行前审阅或修改它。
+- Loop Handoff 把循环的控制权交给另一个参与者。接手的一方可以沿用当前模式，也可以切换模式。
+- Automatic Gearbox 通过工具或 MCP 服务器提供控制接口，让系统在运行时自行选择模式。
 
 ## 结论
 
-智能体循环不必只有一种固定的前进方式。有时它应该自主运行，有时它应该等待另一个智能体或一个人，有时它应该一步一步地前进。
+智能体有时可以自主运行，有时得等另一个智能体或人做完手头的事，有时又需要一次只执行一步。
 
-Gearbox 让你能在智能体运行时切换这几种方式。智能体原本即将迈出的那一步会留在原地，因此当它获准继续时，会从这一步接着往前走，而不是重新开始。正是这一点，让两个智能体能够同时工作、在必要时互相等待，然后再继续执行。
+有了 Gearbox，智能体可以在运行中随时切换这几种模式。暂停时，Loop 会保留下一条指令。等到可以继续时，智能体就从那条指令接着执行。这样，两个智能体平时可以并行工作，需要配合时可以停下来等对方，等条件具备了再继续。
 
 ## 参考
 
-[Mozaik Agent](https://github.com/jigjoy-ai/mozaik-agent) 和 [Mozaik Network](https://github.com/jigjoy-ai/mozaik-network) 启发了这个模式。Mozaik Network 把各个智能体连接起来，让它们能够并发工作；Gearbox 则源自一个想法：让一个智能体在等待另一个智能体时，不丢失自己当前的位置。文中的代码片段不依赖框架 API，也能说明这套设计。
+[Mozaik Agent](https://github.com/jigjoy-ai/mozaik-agent) 和 [Mozaik Network](https://github.com/jigjoy-ai/mozaik-network) 启发了这个模式。Mozaik Network 把多个智能体连接起来，让它们能并行工作。设计 Gearbox 的初衷，是让一个智能体在等待另一个智能体时，仍然记得自己做到了哪一步。文中的代码片段不依赖具体框架的 API。
 
 [^gearbox]: （译注）原文引用的示例仓库 `Mijura/gearbox-pattern` 目前无法公开访问。可在[原文的示例部分](https://www.aipatterns.io/design-patterns/gearbox#example)查看运行过程，也可参考 [Mozaik Agent 的 Gearbox 实现](https://github.com/jigjoy-ai/mozaik-agent/tree/24c38d71acfeb74c4de04d78e320462abb37eed1/src/domain/gearbox)。后者的接口与文中示例略有不同。
