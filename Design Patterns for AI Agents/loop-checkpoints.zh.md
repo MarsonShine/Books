@@ -1,6 +1,6 @@
 # Loop Checkpoints：循环检查点
 
-> 系列：[AI 智能体设计模式](README.md)｜原文：[Loop Checkpoints](https://www.aipatterns.io/design-patterns/loop-checkpoints)｜[英文原文](loop-checkpoints.en.md)
+> 系列：[AI 智能体设计模式](README.md)｜原文：[Loop Checkpoints](https://www.aipatterns.io/design-patterns/loop-checkpoints)
 >
 > 作者：[Miodrag Vilotijevic (@Mijuraaa)](https://x.com/Mijuraaa)
 >
