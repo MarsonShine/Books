@@ -1,0 +1,40 @@
+version: 1
+language:
+  output: zh-CN
+  sources: multilingual
+  preserve_english_terms: true
+goals:
+- knowledge_breadth
+- discover_blind_spots
+- track_emerging_technologies
+- improve_architecture_skills
+discovery:
+  strategy: breadth-first
+  allocation:
+    current_stack: 20
+    adjacent_domains: 30
+    unfamiliar_domains: 35
+    frontier_research: 15
+  include_classic_technologies: true
+  include_research_papers: true
+  include_engineering_practices: true
+  include_cross_language_ideas: true
+  include_negative_evidence: true
+  preferred_domains: []
+  excluded_domains: []
+report:
+  reading_budget_minutes: 30
+  min_highlights: 5
+  max_highlights: 8
+  deep_dives: 1
+  blind_spots: 1
+  classic_topics: 1
+  preferred_code_language: CSharp
+  require_sources: true
+schedule:
+  weekly: true
+  monthly: true
+  quarterly: true
+git:
+  auto_commit: false
+  auto_push: false
